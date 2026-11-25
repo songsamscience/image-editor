@@ -508,6 +508,23 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
 .pad-preview canvas{display:block;max-width:100%;background:repeating-conic-gradient(#e7e5ee 0% 25%,#fff 0% 50%) 0 0/12px 12px}
 @media (pointer:coarse){.sign-pick{height:84px}.sign-item-foot .batch-mini-btn{width:34px;height:34px}.ink-dot{width:34px;height:34px}}
 @media (max-width:640px){#signPad{height:180px}.font-choice{font-size:26px}}
+/* 문서 스캔 */
+.scan-preview{display:flex;align-items:center;justify-content:center;min-height:132px;padding:12px;border-radius:12px;background:var(--bg-soft)}
+.scan-preview canvas{display:block;max-width:100%;max-height:300px;border-radius:2px;background:#fff;box-shadow:0 4px 16px #1c123a33,0 0 0 1px #1c123a14}
+.scan-preview.empty canvas{display:none}
+.scan-preview.empty::before{content:attr(data-empty);font-size:11.5px;line-height:1.7;color:var(--text-sub);text-align:center}
+.scan-out{margin-left:auto;font-size:11px;font-weight:500;color:var(--text-sub);font-variant-numeric:tabular-nums}
+.scan-status b{color:var(--accent)}
+.zoom-ctrl #scanBarApply{margin-right:8px;padding:6px 12px;gap:6px;white-space:nowrap}
+.zoom-ctrl #scanBarApply svg{width:16px;height:16px}
+#scanBarApply kbd{padding:0 5px;font-family:inherit;font-size:10px;font-weight:600;line-height:1.5;background:#ffffff26;border-color:#ffffff4d;color:#fff}
+@media (pointer:coarse){#scanBarApply kbd{display:none}}
+/* 얼굴 찾기 옵션 */
+.face-sens{margin:10px 0 0}
+.face-sens .seg button{font-size:12.5px}
+.face-sens-note{margin:6px 2px 0;font-size:11.5px;line-height:1.5;color:var(--text-sub)}
+.face-review .face-add{margin:0 0 10px}
+.face-review-head span b{display:inline;font-size:inherit;color:var(--text-main);margin:0}
 
 /* ---------- 스크롤 막대 ---------- */
 @media (pointer:fine){
@@ -670,7 +687,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
 </header>
 <div class="app-body">
 <nav class="tool-rail tabs" id="toolRail" aria-label="편집 도구">
-  <div class="rail-heading"><span class="rail-title">편집 도구 <span class="rail-count">8</span></span><button class="rail-toggle" id="railToggle" type="button" aria-controls="toolRail" aria-expanded="true" aria-label="편집 도구 접기" title="편집 도구 접기 ( [ )"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg></button></div>
+  <div class="rail-heading"><span class="rail-title">편집 도구 <span class="rail-count">9</span></span><button class="rail-toggle" id="railToggle" type="button" aria-controls="toolRail" aria-expanded="true" aria-label="편집 도구 접기" title="편집 도구 접기 ( [ )"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg></button></div>
   <div class="tool-group"><p class="group-label">지우고 가리기</p>
     <button class="tab rail-item active" data-tab="bg" title="배경 지우기 (단축키 1)" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg><span>배경 지우기</span><span class="key">1</span><span class="active-dot"></span></button>
     <button class="tab rail-item" data-tab="mosaic" title="모자이크·흐림으로 가리기 (단축키 2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg><span>모자이크</span><span class="key">2</span><span class="active-dot"></span></button>
@@ -678,6 +695,9 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
   <div class="tool-group"><p class="group-label">모양 바꾸기</p>
     <button class="tab rail-item" data-tab="crop" title="자르기·회전·반전 (단축키 3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg><span>자르기·회전</span><span class="key">3</span><span class="active-dot"></span></button>
     <button class="tab rail-item" data-tab="resize" title="해상도 크기 조정 · 여백·테두리 넣기 (단축키 4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg><span>크기·여백</span><span class="key">4</span><span class="active-dot"></span></button>
+  </div>
+  <div class="tool-group"><p class="group-label">문서</p>
+    <button class="tab rail-item" data-tab="scan" title="찍은 문서를 스캔한 것처럼 반듯하게 펴고 또렷하게 (단축키 9)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/></svg><span>문서 스캔</span><span class="key">9</span><span class="active-dot"></span></button>
   </div>
   <div class="tool-group"><p class="group-label">꾸미기</p>
     <button class="tab rail-item" data-tab="adjust" title="밝기·대비·채도 보정 (단축키 5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg><span>밝기·색 보정</span><span class="key">5</span><span class="active-dot"></span></button>
@@ -816,11 +836,19 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9h.01M15 9h.01M8.5 14.5a4 4 0 0 0 7 0"/></svg>
           사진 속 얼굴 찾기
         </button>
+        <div class="face-sens">
+          <div class="seg" id="faceSens" role="group" aria-label="얼굴 찾기 꼼꼼함">
+            <button type="button" class="active" data-sens="normal" aria-pressed="true" title="확실한 얼굴만 찾아요 (빠름)">보통</button>
+            <button type="button" data-sens="fine" aria-pressed="false" title="옆얼굴·숙인 얼굴·마스크 쓴 얼굴까지 찾아요. 조금 더 걸리고, 얼굴이 아닌 곳이 잡힐 수 있어요">꼼꼼히</button>
+          </div>
+          <div class="face-sens-note" id="faceSensNote">확실한 얼굴만 빠르게 찾아요.</div>
+        </div>
         <div class="face-review" id="faceReview" hidden>
-          <div class="face-review-head"><b id="faceReviewCount">찾은 얼굴 0개</b><span>잘못 잡힌 곳은 사진에서 눌러 빼고, 놓친 얼굴은 원형 선택으로 더 가리세요.</span></div>
+          <div class="face-review-head"><b id="faceReviewCount">찾은 얼굴 0개</b><span>잘못 잡힌 곳은 사진에서 <b>눌러 빼고</b>, 놓친 얼굴은 그 자리를 <b>눌러 더하세요</b>.</span></div>
+          <div class="field face-add"><label for="faceAddSize">직접 더할 표시 크기 <span class="val" id="faceAddSizeVal"></span></label><input type="range" id="faceAddSize" min="2" max="50" step="0.5" value="8" /></div>
           <div class="fx-buttons"><button class="btn" id="faceCancelBtn" type="button">취소</button><button class="btn primary" id="faceApplyBtn" type="button">가리기 적용</button></div>
         </div>
-        <div class="hint">AI가 얼굴을 찾아 표시하면 확인한 뒤 위에서 고른 <b>모양·강도</b>로 한 번에 가려요. 단체 사진도 작은 얼굴까지 나눠서 찾아요.</div>
+        <div class="hint">AI가 얼굴을 찾아 표시하면 확인한 뒤 위에서 고른 <b>모양·강도</b>로 한 번에 가려요. 단체 사진은 작은 얼굴까지 나눠서 찾고, 놓친 얼굴은 <b>꼼꼼히</b>로 다시 찾거나 사진에서 직접 눌러 더할 수 있어요.</div>
       </div>
       <hr class="divider" />
       <div class="group">
@@ -916,7 +944,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
             칠판 사진 또렷하게
           </button>
         </div>
-        <div class="hint">휴대폰으로 찍은 학습지·책·칠판 사진의 그림자와 종이색을 고르게 지워 글씨를 또렷하게 만들어요. 비스듬하게 찍혔다면 먼저 <b>자르기·회전</b>으로 맞추면 더 좋아요. 마음에 들지 않으면 <b>Ctrl+Z</b>.</div>
+        <div class="hint">휴대폰으로 찍은 학습지·책·칠판 사진의 그림자와 종이색을 고르게 지워 글씨를 또렷하게 만들어요. 비스듬하게 찍혔거나 책상까지 같이 찍혔다면 <b>문서 스캔</b> 메뉴에서 반듯하게 펴 보세요. 마음에 들지 않으면 <b>Ctrl+Z</b>.</div>
       </div>
       <hr class="divider" />
       <div class="field">
@@ -936,6 +964,74 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
         <button class="btn primary" id="adjApply">적용하기</button>
       </div>
       <div class="hint" style="margin-top:12px;">슬라이더를 움직이면 미리보기로 보여요. <b>적용하기</b>를 누르거나 다른 도구로 넘어가면 사진에 반영되고, 마음에 들지 않으면 <b>Ctrl+Z</b>로 되돌릴 수 있어요. 100%가 원래 상태예요.</div>
+    </div>
+
+    <!-- ===== 문서 스캔 ===== -->
+    <div class="panel" data-panel="scan">
+      <div class="panel-intro"><h2>문서 스캔</h2><p>휴대폰으로 찍은 학습지·책·안내문 사진을 스캐너로 읽은 것처럼 반듯하게 펴고, 그림자를 지워 글씨를 또렷하게 만들어요.</p></div>
+      <div class="group">
+        <div class="group-title">① 문서 모서리 맞추기</div>
+        <div class="hint scan-status" id="scanStatus" style="margin-top:0;">사진을 불러오면 문서의 네 모서리를 자동으로 찾아요.</div>
+        <div class="fx-buttons" style="margin-top:8px;">
+          <button class="btn" id="scanAuto" type="button" title="문서의 네 모서리를 자동으로 다시 찾기">자동으로 다시 찾기</button>
+          <button class="btn" id="scanFull" type="button" title="사진 전체를 문서로 잡기">사진 전체</button>
+        </div>
+      </div>
+      <div class="group">
+        <div class="group-title">스캔 결과 미리보기 <span class="scan-out" id="scanOutInfo"></span></div>
+        <div class="scan-preview empty" id="scanPreviewBox" data-empty="사진을 불러오면 스캔 결과가 여기에 보여요"><canvas id="scanPreview" aria-label="스캔 결과 미리보기"></canvas></div>
+      </div>
+      <hr class="divider" />
+      <div class="group">
+        <div class="group-title">② 화질 고르기</div>
+        <div class="tool-grid" id="scanFx">
+          <button class="tool active" data-scanfx="color" type="button" title="그림자·누런 종이색을 지우고 색은 그대로 (색연필·형광펜·도장이 있는 문서)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h8M8 17h5"/></svg>
+            컬러 문서
+          </button>
+          <button class="tool" data-scanfx="mono" type="button" title="복사기로 스캔한 것처럼 흰 바탕·검은 글씨로 (인쇄·복사용)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 12h8v6H8z" fill="currentColor" stroke="none"/></svg>
+            흑백 문서
+          </button>
+          <button class="tool" data-scanfx="soft" type="button" title="그림자만 고르게 펴고 사진·그림의 색은 살려요 (그림이 많은 책)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg>
+            그림 살리기
+          </button>
+          <button class="tool" data-scanfx="none" type="button" title="색·밝기는 그대로 두고 반듯하게 펴기만">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+            펴기만
+          </button>
+        </div>
+        <div class="field" id="scanInkField" style="margin-top:14px;">
+          <label for="scanInk">글씨 진하기 <span class="val" id="scanInkVal">50</span></label>
+          <input type="range" id="scanInk" min="0" max="100" step="5" value="50" />
+        </div>
+        <label class="check"><input type="checkbox" id="scanSharp" checked /> 글씨 윤곽을 또렷하게</label>
+      </div>
+      <hr class="divider" />
+      <div class="group">
+        <div class="group-title">③ 종이 모양</div>
+        <div class="field">
+          <label for="scanRatio">종이 비율</label>
+          <select id="scanRatio">
+            <option value="auto">자동 (사진에서 계산)</option>
+            <option value="a4">A4·B5 용지 (1 : 1.414)</option>
+            <option value="1.3333">4 : 3</option>
+            <option value="1.7778">16 : 9 (TV·화면)</option>
+            <option value="1">1 : 1 (정사각형)</option>
+          </select>
+        </div>
+        <div class="fx-buttons">
+          <button class="btn" id="scanRotL" type="button" title="결과를 왼쪽으로 90° 돌리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>왼쪽 90°</button>
+          <button class="btn" id="scanRotR" type="button" title="결과를 오른쪽으로 90° 돌리기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>오른쪽 90°</button>
+        </div>
+        <div class="hint">사진 위의 <b>▲ 위</b> 표시가 결과의 위쪽이에요. 종이가 길쭉하거나 납작하게 나오면 <b>종이 비율</b>을 A4·B5로 바꿔 보세요.</div>
+      </div>
+      <button class="btn primary block" id="scanApply" type="button" style="min-height:44px;" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        스캔 적용하기
+      </button>
+      <div class="hint" style="margin-top:12px;">적용한 뒤 마음에 들지 않으면 <b>Ctrl+Z</b>로 되돌려 모서리·화질을 다시 맞출 수 있어요. 사진을 열자마자 스캔하면 <b>원본 해상도</b>로 펴서 글씨가 더 또렷해요.</div>
     </div>
 
     <!-- ===== 크기 조정 ===== -->
@@ -1241,6 +1337,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
       <span class="stage-tip" id="stageTip"></span>
       <span class="mobile-help">두 손가락 확대·축소</span>
       <div class="zoom-ctrl">
+        <button class="btn primary" id="scanBarApply" type="button" title="맞춘 네 모서리로 문서 스캔 적용 (Enter)" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>스캔 적용<kbd>Enter</kbd></button>
         <button class="btn ghost icon" id="zoomOut" title="축소 (−)" aria-label="축소"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
         <span class="z" id="zoomVal" aria-live="polite">100%</span>
         <button class="btn ghost icon" id="zoomIn" title="확대 (+)" aria-label="확대"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -1254,7 +1351,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
           <h2>편집할 사진을 올려 주세요</h2>
           <p>사진을 이곳에 끌어다 놓거나 눌러서 파일을 고르세요.<br>복사한 사진은 <b>Ctrl+V</b>로 바로 붙여넣을 수 있어요.</p>
           <button class="btn primary" type="button" tabindex="-1">파일 선택하기</button>
-          <div class="drop-chips"><span>배경 지우기</span><span>얼굴 자동 가리기</span><span>자르기·회전</span><span>화살표·번호·글씨</span><span>서명·도장</span></div>
+          <div class="drop-chips"><span>배경 지우기</span><span>얼굴 자동 가리기</span><span>자르기·회전</span><span>문서 스캔</span><span>화살표·번호·글씨</span><span>서명·도장</span></div>
           <p class="drop-multi-hint">여러 장을 한꺼번에 고르면 <b>일괄 편집</b> 창이 열려요.</p>
         </div>
         <button class="btn empty-sign-btn" id="emptySignBtn" type="button" title="그리기·글씨·도장으로 서명을 만들어 투명 PNG 파일로 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284"/><path d="M3 21h18"/></svg>사진 없이 서명·도장 PNG만 만들기</button>
@@ -1360,7 +1457,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
 
     <div class="help-steps">
       <div class="help-step"><span class="help-step-num">1</span><div><b>사진 불러오기</b><br>가운데 칸을 누르거나 사진을 끌어다 놓아요. 복사한 사진은 <b>Ctrl+V</b>로 붙여넣고, 여러 장을 고르면 <b>일괄 편집</b> 창이 열려요.</div></div>
-      <div class="help-step"><span class="help-step-num">2</span><div><b>왼쪽 편집 도구 고르기</b><br>도구를 고르면 바로 옆 칸에 설정이 나와요. 숫자 키 <b>1~8</b>로도 바꿀 수 있고, 실수하면 <b>Ctrl+Z</b>.</div></div>
+      <div class="help-step"><span class="help-step-num">2</span><div><b>왼쪽 편집 도구 고르기</b><br>도구를 고르면 바로 옆 칸에 설정이 나와요. 숫자 키 <b>1~9</b>로도 바꿀 수 있고, 실수하면 <b>Ctrl+Z</b>.</div></div>
       <div class="help-step"><span class="help-step-num">3</span><div><b>저장하기</b><br>오른쪽 위 <b>[PNG 저장]</b>으로 바로 저장하거나, <b>저장·내보내기</b>에서 형식·크기·워터마크를 정해 저장해요.</div></div>
     </div>
 
@@ -1369,9 +1466,10 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
         <div class="group-title">편집 도구</div>
         <ul class="help-list">
           <li><b>배경 지우기</b> — AI 자동 제거, 테두리 단색 배경 제거, 색으로·손으로 지우기, 되살리기</li>
-          <li><b>모자이크</b> — 흐림·네모 픽셀·동그라미·단색으로 가리기, 사진 속 얼굴 자동 가리기</li>
+          <li><b>모자이크</b> — 흐림·네모 픽셀·동그라미·단색으로 가리기, 사진 속 얼굴 자동 가리기(잘못 잡힌 곳은 눌러 빼고 놓친 얼굴은 눌러 더하기)</li>
           <li><b>자르기·회전</b> — 비율 고정 자르기, 90° 회전, 좌우·상하 뒤집기</li>
           <li><b>크기·여백</b> — 2배·4배 키우기(선명하게), 비율로 줄이기, 여백·테두리·둥근 모서리, 1:1·16:9 맞추기</li>
+          <li><b>문서 스캔</b> — 찍은 문서의 모서리를 자동으로 찾아 반듯하게 펴기, 그림자 지우고 글씨 또렷하게</li>
           <li><b>밝기·색 보정</b> — 사진 분석 추천 보정, 밝기·대비·채도, 학습지·칠판 사진 깨끗하게</li>
           <li><b>그리기·글씨</b> — 사각형·원·선·화살표·펜(형광펜)·번호 붙이기·글씨, 스포이트로 색 고르기</li>
           <li><b>서명·도장</b> — 그리기·글씨·도장으로 서명 PNG 파일 만들기(투명·흰 바탕, 크기 선택), 사진 서명, 사진에 찍기, 로고 겹쳐 넣기</li>
@@ -1386,12 +1484,12 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
           <tr><td><kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>다시 실행</td></tr>
           <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>PNG로 바로 저장</td></tr>
           <tr><td><kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>복사한 사진 붙여넣기</td></tr>
-          <tr><td><kbd>1</kbd>~<kbd>8</kbd></td><td>편집 도구 바꾸기</td></tr>
+          <tr><td><kbd>1</kbd>~<kbd>9</kbd></td><td>편집 도구 바꾸기</td></tr>
           <tr><td><kbd>[</kbd></td><td>편집 도구 레일 접기·펼치기</td></tr>
           <tr><td><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd></td><td>확대 · 축소 · 화면에 맞추기</td></tr>
           <tr><td><kbd>Ctrl</kbd>+휠</td><td>마우스 위치를 중심으로 확대·축소</td></tr>
           <tr><td><kbd>Space</kbd>+끌기</td><td>화면 이동</td></tr>
-          <tr><td><kbd>Enter</kbd></td><td>고른 영역 자르기 · 놓인 서명 찍기</td></tr>
+          <tr><td><kbd>Enter</kbd></td><td>고른 영역 자르기 · 놓인 서명 찍기 · 문서 스캔 적용</td></tr>
           <tr><td><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></td><td>놓인 서명 조금씩 옮기기 (Shift: 크게)</td></tr>
           <tr><td><kbd>Esc</kbd></td><td>열린 창 닫기 · 선택·서명·스포이트 취소</td></tr>
           <tr><td><kbd>F1</kbd></td><td>이 도움말</td></tr>
@@ -1459,7 +1557,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
           <option value="square">네모 픽셀로 가리기</option>
           <option value="emoji">단색으로 가리기</option>
         </select>
-        <div class="hint">AI가 사진마다 얼굴을 찾아 가려요. 얼굴을 못 찾은 사진은 <b>확인 필요</b>로 표시돼요.</div>
+        <div class="hint">AI가 사진마다 얼굴을 찾아 가려요. 얼굴을 못 찾은 사진은 <b>확인 필요</b>로 표시돼요. 찾는 꼼꼼함(보통·꼼꼼히)은 <b>모자이크</b> 메뉴에서 고른 대로예요.</div>
       </div>
       <div class="batch-opt">
         <div class="batch-opt-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>저장 설정</div>
@@ -1656,7 +1754,12 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
     touchGesture:null,
     pinchStart:null,
     touchStartCanvas:null,
+    hiFile:null, hiW:0, hiH:0,   // 작업용으로 줄이기 전의 원본 파일(문서 스캔을 원본 해상도로 펼 때 씀)
   };
+  // 문서 스캔 상태: quad = 사진 위 네 점(왼쪽 위부터 시계 방향), rot = 결과를 90°씩 돌린 횟수
+  const SC = { quad:null, rot:0, fx:'color', note:'', drag:null, busy:false,
+               cacheSig:null, cacheQuad:null, cacheRot:0, cacheNote:'', resultSig:null,
+               pvSrc:null, pvSig:null, pvK:1, pvRaf:0 };
 
   // ============================================================
   //  공용 픽셀 처리 — 사파리(아이폰·아이패드)는 캔버스 filter를 지원하지 않으므로
@@ -1859,14 +1962,16 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
     if(typeof B!=='undefined' && B.editing){ B.editing=null; $('batchReturnBtn').hidden=true; }
     const url = URL.createObjectURL(file);
     const img = new Image();
-    img.onload = ()=>{ S.fileName = (file.name && !/^image\.(png|jpe?g|gif|webp)$/i.test(file.name)) ? file.name : '붙여넣은 사진'; setupImage(img); URL.revokeObjectURL(url); };
+    img.onload = ()=>{ S.fileName = (file.name && !/^image\.(png|jpe?g|gif|webp)$/i.test(file.name)) ? file.name : '붙여넣은 사진'; setupImage(img, file); URL.revokeObjectURL(url); };
     img.onerror = ()=>{ toast('이미지를 불러오지 못했어요','error'); URL.revokeObjectURL(url); };
     img.src = url;
   }
 
-  function setupImage(img){
+  function setupImage(img, file){
     let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
     const scale = Math.min(1, MAX_DIM/Math.max(w,h));
+    // 줄여서 여는 큰 사진은 원본 파일을 기억해 둠 (문서 스캔이 원본 해상도로 펼 수 있게)
+    if(file && scale<0.95){ S.hiFile=file; S.hiW=w; S.hiH=h; } else { S.hiFile=null; S.hiW=S.hiH=0; }
     w = Math.max(1, Math.round(w*scale)); h = Math.max(1, Math.round(h*scale));
     if(scale<1) toast('큰 이미지라 편집을 위해 '+w+'×'+h+'로 조정했어요','ok');
     canvas.width=w; canvas.height=h;
@@ -1887,6 +1992,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
     empty.style.display='none'; inner.style.display='block'; $('stageBar').style.display='flex';
     fitToScreen();
     pushHistory();
+    if(S.history[S.hIndex]) S.history[S.hIndex].pristine=true; // 불러온 그대로인 단계
     S.dirty=false;
     S.userZoomed=false;
     refreshAdjBase();
@@ -1936,6 +2042,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
     overlay.style.height = (canvas.height*S.zoom)+'px';
     $('zoomVal').textContent = Math.round(S.zoom*100)+'%';
     if(P.active) signRender(); // 테두리·손잡이 굵기는 화면 기준이라 다시 그림
+    if(S.mode==='scan') scanRender();
     updateCropFloat();
   }
   function fitToScreen(){
@@ -2085,6 +2192,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
     syncOverlay();
     rebuildBaseline();
     pushHistory();
+    if(S.history[S.hIndex]) S.history[S.hIndex].pristine=true;
     fitToScreen();
     updateSizeInfo();
     refreshAdjBase();
@@ -2152,6 +2260,11 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
        && S.mode==='crop' && !S.drawing && cropReady() && !kbButton){
       e.preventDefault(); applyCrop(); return;
     }
+    // 문서 스캔: Enter로 적용
+    if(e.key==='Enter' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && !e.isComposing && !textEntry && !modalOpen
+       && S.mode==='scan' && SC.quad && !SC.drag && !kbButton && !(el && el.tagName==='SELECT')){
+      e.preventDefault(); scanApply(); return;
+    }
     // 서명 놓기: Enter로 찍기, 화살표로 조금씩 옮기기
     if(S.mode==='sign' && P.active && !P.drag && !modalOpen && !e.ctrlKey && !e.metaKey && !e.altKey && !e.isComposing){
       if(e.key==='Enter' && !e.shiftKey && !textEntry && !kbButton){ e.preventDefault(); placeCommit(); return; }
@@ -2165,10 +2278,11 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
       if(S.loaded) $('quickSaveBtn').click();
       else toast('먼저 이미지를 불러오세요','error');
     }
-    else if(!typing && !e.ctrlKey && !e.metaKey && !e.altKey && e.key>='1' && e.key<='8'){
+    else if(!typing && !e.ctrlKey && !e.metaKey && !e.altKey && e.key>='1' && e.key<='9'){
       if(document.querySelector('.modal-backdrop.show')) return; // 창이 열려 있으면 무시
-      const tabs=document.querySelectorAll('.tabs .tab');
-      const t=tabs[+e.key-1]; if(t) t.click();
+      // 레일 순서가 아니라 단추에 적힌 번호로 찾음 (도구가 늘어도 기존 번호는 그대로)
+      const t=Array.from(document.querySelectorAll('.tabs .tab')).find(x=>{ const k=x.querySelector('.key'); return k && k.textContent.trim()===e.key; });
+      if(t) t.click();
     }
     else if(!typing && !e.ctrlKey && !e.metaKey && !e.altKey && S.loaded && !document.querySelector('.modal-backdrop.show')){
       if(e.key==='+' || e.key==='='){ e.preventDefault(); $('zoomIn').click(); }
@@ -2196,6 +2310,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
       // 그리기 모드를 벗어나면 미리보기/시작점/글씨 입력 창 정리
       if(prev==='draw' && name!=='draw'){ S.shapeStart=null; setPickColor(false); if(textCommit()) auto.push('글씨'); closeTextEditor(); octx2.clearRect(0,0,overlay.width,overlay.height); }
       if(prev==='sign' && name!=='sign'){ const lbl=P.label; if(placeCommit(true)) auto.push(lbl); placeLeave(); }
+      if(prev==='scan' && name!=='scan') scanLeave();
       if(auto.length) toastAuto(auto);
       if(name==='export'){ updateSizeInfo(); scheduleEstimate(); }
       if(name==='crop' && prev!=='crop'){ S.cropRect=null; renderCrop(); updateSizeInfo(); }
@@ -2203,6 +2318,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
       if(name==='sign'){ renderSignList(); }
       if(name==='adjust' && prev!=='adjust'){ adjResetSliders(); adjSnapshot(); }
       if(name==='draw'){ updateDrawUI(); }
+      if(name==='scan' && prev!=='scan') scanRefresh();
       hideRing();
     });
   });
@@ -3384,7 +3500,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
   function showRing(e){
     if(S.mode==='bg' && S.tool==='wand'){ hideRing(); return; }
     if(S.mode==='mosaic' && !(S.applyMode==='brush'||S.applyMode==='restore')){ hideRing(); return; }
-    if(S.mode==='export' || S.mode==='crop' || S.mode==='resize' || S.mode==='adjust' || S.mode==='draw' || S.mode==='sign'){ hideRing(); return; }
+    if(S.mode==='export' || S.mode==='crop' || S.mode==='resize' || S.mode==='adjust' || S.mode==='draw' || S.mode==='sign' || S.mode==='scan'){ hideRing(); return; }
     const r=canvas.getBoundingClientRect();
     const px = curBrush()*(r.width/canvas.width);
     ring.style.display='block';
@@ -3585,116 +3701,250 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
   //  * tfhub.dev 폐쇄로 blazeface 기본 경로가 죽어 MediaPipe로 교체.
   //  * 모델은 구글이 현재도 유지하는 storage.googleapis.com 에서 받음.
   //  * 인터넷 연결 필요(로컬 파일 단독 실행 시 동작 안 함).
+  //  * 모델: 넓은 범위용(full range, 입력 192×192) — 단체 사진의 작은 얼굴·마스크·옆얼굴에 강하고
+  //    손·무늬를 얼굴로 잘못 잡는 일이 적다. 못 받으면 예전 가까운 얼굴용(short range)으로.
   // ============================================================
   const MP_VER='0.10.35';
+  const FACE_MODELS=[
+    'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_full_range/float16/1/blaze_face_full_range.tflite',
+    'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite'
+  ];
+  let faceModelFull=true;
   async function getFaceDetector(){
     if(faceDetector) return faceDetector;
     const mp = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+MP_VER+'/vision_bundle.mjs');
     const vision = await mp.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+MP_VER+'/wasm');
-    faceDetector = await mp.FaceDetector.createFromOptions(vision, {
-      baseOptions:{ modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite' },
-      runningMode:'IMAGE', minDetectionConfidence:0.5
-    });
-    return faceDetector;
+    let lastErr=null;
+    for(let i=0;i<FACE_MODELS.length;i++){
+      try{
+        // 점수는 낮게(0.25) 받아 두고, 고른 꼼꼼함에 따라 아래에서 걸러 씀
+        faceDetector = await mp.FaceDetector.createFromOptions(vision, {
+          baseOptions:{ modelAssetPath:FACE_MODELS[i] }, runningMode:'IMAGE', minDetectionConfidence: i===0 ? 0.25 : 0.5
+        });
+        faceModelFull = i===0;
+        return faceDetector;
+      }catch(e){ lastErr=e; console.warn('face model load failed:', FACE_MODELS[i], e); }
+    }
+    throw lastErr || new Error('face model');
   }
   // 얼굴 상자 → 머리카락·턱까지 넉넉히 덮는 타원
   function faceEllipse(b){ const ex=b.width*0.18, ey=b.height*0.32; return { cx:b.originX+b.width/2, cy:b.originY+b.height/2, rx:b.width/2+ex, ry:b.height/2+ey }; }
   function paintFaces(g, fxCv, boxes){
     boxes.forEach(b=>{ const e=faceEllipse(b); g.save(); g.beginPath(); g.ellipse(e.cx,e.cy,e.rx,e.ry,0,0,7); g.clip(); g.drawImage(fxCv,0,0); g.restore(); });
   }
-  // ---- 찾은 얼굴 확인 단계: 눌러서 빼기 → [가리기 적용] ----
+  // ---- 찾은 얼굴 확인 단계: 눌러서 빼기·놓친 얼굴 눌러 더하기 → [가리기 적용] ----
+  //  S.faceBoxes = [{box, on, score, manual}] · 보라 = 찾은 얼굴, 노랑 = 덜 확실한 얼굴, 초록 = 직접 더한 표시
   function drawFaceReview(){
     octx2.clearRect(0,0,overlay.width,overlay.height);
     if(!S.faceBoxes) return;
     const lw=Math.max(2, canvas.width/400), fs=Math.max(14, canvas.width/55);
-    S.faceBoxes.forEach((f,i)=>{
-      const e=faceEllipse(f.box);
+    let num=0;
+    S.faceBoxes.forEach(f=>{
+      const e=faceEllipse(f.box), col=f.manual?'#1f9d6b':(f.score<0.5?'#d99a00':'#7a63d6');
       octx2.save();
       octx2.beginPath(); octx2.ellipse(e.cx,e.cy,e.rx,e.ry,0,0,7);
-      if(f.on){ octx2.fillStyle='rgba(122,99,214,.22)'; octx2.fill(); octx2.setLineDash([]); octx2.strokeStyle='#7a63d6'; }
+      if(f.on){ octx2.fillStyle=f.manual?'rgba(31,157,107,.24)':(f.score<0.5?'rgba(217,154,0,.22)':'rgba(122,99,214,.22)'); octx2.fill(); octx2.setLineDash([]); octx2.strokeStyle=col; }
       else { octx2.setLineDash([lw*3,lw*2.5]); octx2.strokeStyle='rgba(255,255,255,.9)'; }
       octx2.lineWidth=lw; octx2.stroke();
-      const tx=e.cx, ty=e.cy-e.ry-fs*0.2;
-      octx2.font='700 '+fs+'px Pretendard, sans-serif'; octx2.textAlign='center'; octx2.textBaseline='bottom';
-      octx2.lineWidth=Math.max(3,fs*0.18); octx2.strokeStyle='rgba(0,0,0,.6)'; octx2.setLineDash([]);
-      const label=f.on?String(i+1):'빼기';
+      const sz=Math.max(fs*0.6, Math.min(fs, e.rx*1.1)), tx=e.cx, ty=e.cy-e.ry-sz*0.2;   // 작은 얼굴은 번호도 작게
+      octx2.font='700 '+sz+'px Pretendard, sans-serif'; octx2.textAlign='center'; octx2.textBaseline='bottom';
+      octx2.lineWidth=Math.max(3,sz*0.18); octx2.strokeStyle='rgba(0,0,0,.6)'; octx2.setLineDash([]);
+      const label=f.on?String(++num):'빼기';
       octx2.strokeText(label,tx,ty); octx2.fillStyle=f.on?'#fff':'#ffd2c6'; octx2.fillText(label,tx,ty);
       octx2.restore();
     });
-    const n=S.faceBoxes.filter(f=>f.on).length;
-    $('faceReviewCount').textContent='가릴 얼굴 '+n+'개 / 찾은 얼굴 '+S.faceBoxes.length+'개';
-    $('faceApplyBtn').disabled = n===0;
+    const found=S.faceBoxes.filter(f=>!f.manual).length, added=S.faceBoxes.length-found;
+    $('faceReviewCount').textContent='가릴 얼굴 '+num+'개 · 찾은 얼굴 '+found+'개'+(added?' + 직접 더한 '+added+'개':'');
+    $('faceApplyBtn').disabled = num===0;
+  }
+  const faceAddMin = ()=> Math.max(12, Math.min(canvas.width,canvas.height)*0.02);
+  const faceAddMax = ()=> Math.min(canvas.width,canvas.height)*0.5;
+  function faceAddSync(){ // 슬라이더 ↔ 직접 더할 표시의 크기(사진 짧은 변에 대한 %)
+    const m=Math.min(canvas.width,canvas.height);
+    S.faceAddW=Math.max(faceAddMin(), Math.min(faceAddMax(), S.faceAddW||m*0.08));
+    $('faceAddSize').value=(S.faceAddW/m*100).toFixed(1);
+    $('faceAddSizeVal').textContent=Math.round(S.faceAddW)+'px';
   }
   function startFaceReview(dets){
-    S.faceBoxes=dets.map(d=>({box:d.boundingBox, on:true}));
+    S.faceBoxes=dets.map(d=>({box:d.boundingBox, on:true, score:(typeof d.score==='number'?d.score:1), manual:false}));
+    S.faceLastAdd=null;
+    // 직접 더할 표시의 처음 크기 = 찾은 얼굴들의 가운데 크기 (하나도 없으면 사진의 8%)
+    const ws=dets.map(d=>d.boundingBox.width).sort((a,b)=>a-b);
+    S.faceAddW = ws.length ? ws[ws.length>>1] : Math.min(canvas.width,canvas.height)*0.08;
+    faceAddSync();
     $('faceReview').hidden=false;
     drawFaceReview();
-    toast('얼굴 '+dets.length+'개를 찾았어요. 표시를 확인한 뒤 [가리기 적용]을 누르세요','ok');
+    try{ $('faceReview').scrollIntoView({block:'nearest'}); }catch(e){}   // [가리기 적용]이 보이게
+    const low=S.faceBoxes.filter(f=>f.score<0.5).length;
+    if(dets.length) toast('얼굴 '+dets.length+'개를 찾았어요'+(low?' · 노란 표시 '+low+'개는 덜 확실해요':'')+' · 확인 뒤 [가리기 적용]','ok');
+    else toast('얼굴을 찾지 못했어요. 얼굴이 있는 곳을 눌러 직접 표시하거나 [꼼꼼히]로 다시 찾아 보세요.','error');
   }
   function clearFaceReview(){
     if(!S.faceBoxes) return;
-    S.faceBoxes=null; $('faceReview').hidden=true;
+    S.faceBoxes=null; S.faceLastAdd=null; $('faceReview').hidden=true;
     octx2.clearRect(0,0,overlay.width,overlay.height);
   }
   function toggleFaceAt(p){
     let hit=-1, best=Infinity;
     S.faceBoxes.forEach((f,i)=>{ const e=faceEllipse(f.box); const d=((p.x-e.cx)/e.rx)**2+((p.y-e.cy)/e.ry)**2; if(d<=1.15 && d<best){ best=d; hit=i; } });
-    if(hit<0){ toast('얼굴 표시 안쪽을 눌러 빼거나 다시 넣을 수 있어요','error'); return; }
-    S.faceBoxes[hit].on=!S.faceBoxes[hit].on; drawFaceReview();
+    if(hit<0){ // 빈 곳 = 놓친 얼굴을 직접 더하기
+      if(p.x<0||p.y<0||p.x>canvas.width||p.y>canvas.height) return;
+      const w=S.faceAddW, f={box:{originX:p.x-w/2, originY:p.y-w/2, width:w, height:w}, on:true, score:1, manual:true};
+      S.faceBoxes.push(f); S.faceLastAdd=f;
+      drawFaceReview();
+      if(!S.faceAddTipShown){ S.faceAddTipShown=true; toast('표시를 더했어요. 크기는 왼쪽의 [직접 더할 표시 크기]로 맞추고, 다시 누르면 지워져요.','ok'); }
+      return;
+    }
+    const f=S.faceBoxes[hit];
+    if(f.manual){ S.faceBoxes.splice(hit,1); if(S.faceLastAdd===f) S.faceLastAdd=null; }   // 직접 더한 표시는 누르면 지움
+    else f.on=!f.on;
+    drawFaceReview();
   }
+  $('faceAddSize').addEventListener('input', ()=>{
+    if(!S.loaded) return;
+    S.faceAddW=Math.max(faceAddMin(), Math.min(faceAddMax(), +$('faceAddSize').value/100*Math.min(canvas.width,canvas.height)));
+    $('faceAddSizeVal').textContent=Math.round(S.faceAddW)+'px';
+    const f=S.faceLastAdd; // 방금 더한 표시는 크기를 바로 따라 바꿈
+    if(f && S.faceBoxes && S.faceBoxes.indexOf(f)>=0){ const cx=f.box.originX+f.box.width/2, cy=f.box.originY+f.box.height/2, w=S.faceAddW; f.box={originX:cx-w/2, originY:cy-w/2, width:w, height:w}; drawFaceReview(); }
+  });
   $('faceApplyBtn').addEventListener('click', ()=>{
     if(!S.faceBoxes) return;
     const boxes=S.faceBoxes.filter(f=>f.on).map(f=>f.box);
     if(!boxes.length) return;
     octx2.clearRect(0,0,overlay.width,overlay.height);
     buildEffect(); paintFaces(ctx, S.fxCanvas, boxes);
-    S.faceBoxes=null; $('faceReview').hidden=true;
+    S.faceBoxes=null; S.faceLastAdd=null; $('faceReview').hidden=true;
     pushHistory();
-    toast('얼굴 '+boxes.length+'개를 가렸어요. 빠진 얼굴은 원형 선택으로 더 가려 주세요','ok');
+    toast('얼굴 '+boxes.length+'개를 가렸어요. 빠진 얼굴이 있으면 [사진 속 얼굴 찾기]를 다시 누르거나 원형 선택으로 더 가려 주세요','ok');
   });
   $('faceCancelBtn').addEventListener('click', ()=>{ clearFaceReview(); toast('얼굴 가리기를 취소했어요','ok'); });
-  // 단체 사진은 얼굴이 작아 한 번에 못 찾으므로 여러 크기의 칸으로 나눠 찾고 겹친 것을 합침
-  function detectFacesTiled(src){
-    const W=src.width, H=src.height, boxes=[];
+  // 얼굴 찾기의 꼼꼼함: normal(확실한 얼굴만) | fine(작은·옆·마스크 얼굴까지)
+  function faceSens(){ return S.faceSens==='fine' ? 'fine' : 'normal'; }
+  function faceSensSet(v, save){
+    S.faceSens = v==='fine' ? 'fine' : 'normal';
+    document.querySelectorAll('#faceSens button').forEach(b=>{ const on=b.dataset.sens===S.faceSens; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on?'true':'false'); });
+    $('faceSensNote').textContent = S.faceSens==='fine' ? '옆얼굴·숙인 얼굴·마스크 쓴 얼굴까지 찾아요. 조금 더 걸리고, 덜 확실한 곳은 노란색으로 표시돼요.' : '확실한 얼굴만 빠르게 찾아요.';
+    if(save){ try{ localStorage.setItem('ssFaceSens', S.faceSens); }catch(e){} }
+  }
+  (function(){ let v=null; try{ v=localStorage.getItem('ssFaceSens'); }catch(e){} faceSensSet(v, false); })();
+  document.querySelectorAll('#faceSens button').forEach(b=> b.addEventListener('click', ()=>{
+    faceSensSet(b.dataset.sens, true);
+    if(S.faceBoxes) toast('꼼꼼함을 바꿨어요. [사진 속 얼굴 찾기]를 다시 누르면 새로 찾아요.','ok');
+  }));
+  // 얼굴 찾기 본체
+  //  · 사진을 여러 크기의 정사각 칸으로 겹치게 나눠 찾음(모델 입력이 192×192라 단체 사진의 작은 얼굴은 통짜로는 안 보임)
+  //  · 겹친 것은 점수 높은 순으로 정리 — 예전엔 넓이 큰 순이라 크게 잘못 잡힌 것이 그 안의 진짜 얼굴을 지웠음
+  //  · 얼굴이 많거나 작으면(단체 사진) 더 잘게 한 번 더, 하나도 없으면 사진을 돌려서 다시(누운 사진)
+  async function detectFacesTiled(src, sens, noRotate){
+    const fine = sens==='fine';
+    const conf = !faceModelFull ? 0.5 : fine ? 0.3 : 0.5;
     const t=document.createElement('canvas'), tc=t.getContext('2d');
-    const grids=[...new Set([1,2,3,Math.min(8,Math.ceil(Math.max(W,H)/360))])].filter(n=>n>=1);
-    grids.forEach(n=>{
-      const tw=Math.min(W,Math.ceil(W/n*1.25)), th=Math.min(H,Math.ceil(H/n*1.25));
-      for(let gy=0;gy<n;gy++) for(let gx=0;gx<n;gx++){
-        const x0=n===1?0:Math.round((W-tw)*gx/(n-1)), y0=n===1?0:Math.round((H-th)*gy/(n-1));
-        t.width=tw; t.height=th; tc.clearRect(0,0,tw,th); tc.drawImage(src,x0,y0,tw,th,0,0,tw,th);
-        let r=null; try{ r=faceDetector.detect(t); }catch(e){}
-        ((r&&r.detections)||[]).forEach(d=>{ const b=d.boundingBox; if(b && b.width>4 && b.height>4) boxes.push({originX:b.originX+x0, originY:b.originY+y0, width:b.width, height:b.height}); });
+    let lastYield=performance.now();
+    const breathe=async()=>{ if(performance.now()-lastYield>70){ await new Promise(r=>setTimeout(r,0)); lastYield=performance.now(); } }; // 화면이 굳지 않게
+    const runTile=(from,x0,y0,Sz,out)=>{
+      const W=from.width, H=from.height;
+      t.width=Sz; t.height=Sz; tc.fillStyle='#808080'; tc.fillRect(0,0,Sz,Sz); tc.drawImage(from,-x0,-y0);
+      let r=null; try{ r=faceDetector.detect(t); }catch(e){}
+      ((r&&r.detections)||[]).forEach(d=>{
+        const b=d.boundingBox, s=(d.categories&&d.categories[0]) ? d.categories[0].score : 0.5;
+        if(!b || b.width<5 || b.height<5 || s<conf) return;
+        const x=b.originX+x0, y=b.originY+y0;
+        if(x+b.width<2 || y+b.height<2 || x>W-2 || y>H-2) return;
+        // 칸 가장자리에 걸려 잘린 얼굴은 버림(겹친 옆 칸에서 온전히 잡힘) — 사진 가장자리는 예외
+        const e=Math.max(2,Sz*0.01);
+        if((b.originX<e && x0>0) || (b.originY<e && y0>0) || (b.originX+b.width>Sz-e && x0+Sz<W) || (b.originY+b.height>Sz-e && y0+Sz<H)) return;
+        const bx=Math.max(0,x), by=Math.max(0,y);
+        out.push({x:bx, y:by, w:Math.min(W,x+b.width)-bx, h:Math.min(H,y+b.height)-by, s});
+      });
+    };
+    const level=async(from,Sz,whole,out)=>{
+      const W=from.width, H=from.height;
+      if(whole){ runTile(from, Math.round((W-Sz)/2), Math.round((H-Sz)/2), Sz, out); return; }
+      const st=Sz*0.6, nx=Math.max(1,Math.ceil((W-Sz)/st)+1), ny=Math.max(1,Math.ceil((H-Sz)/st)+1);
+      for(let iy=0;iy<ny;iy++) for(let ix=0;ix<nx;ix++){
+        runTile(from, nx===1?Math.round((W-Sz)/2):Math.round((W-Sz)*ix/(nx-1)), ny===1?Math.round((H-Sz)/2):Math.round((H-Sz)*iy/(ny-1)), Sz, out);
+        await breathe();
       }
-    });
+    };
+    const pass=async(from, fracs)=>{
+      const M=Math.max(from.width,from.height), out=[];
+      for(let i=0;i<fracs.length;i++){ const Sz=Math.round(M*fracs[i]); if(i>0 && Sz<160) break; await level(from,Sz,i===0,out); }
+      return out;
+    };
+    const inter=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
+    const tidy=list=>{
+      const keep=[];
+      list.slice().sort((a,b)=>b.s-a.s).forEach(b=>{
+        const ab=b.w*b.h;
+        for(const k of keep){
+          const ak=k.w*k.h, i=inter(k,b);
+          if(i/(ak+ab-i)>0.3) return;                      // 같은 얼굴
+          if(i>0.6*Math.min(ak,ab)) return;                // 한쪽이 다른 쪽에 거의 들어감 = 같은 얼굴을 다른 크기로 잡았거나, 더 확실한 얼굴을 품은 큰 오검출
+          // 한쪽 상자의 한가운데가 다른 상자 안에 있고 크기가 비슷하면 같은 얼굴(조금 어긋나게 두 번 잡힌 것)
+          { const bx=b.x+b.w/2, by=b.y+b.h/2, kx=k.x+k.w/2, ky=k.y+k.h/2;
+            if(ab<4*ak && ak<4*ab && ((bx>k.x && bx<k.x+k.w && by>k.y && by<k.y+k.h) || (kx>b.x && kx<b.x+b.w && ky>b.y && ky<b.y+b.h))) return; }
+          // 큰 얼굴 바로 둘레(귀·목·머리카락)에 잡힌 작은 조각 — 어차피 그 얼굴을 가릴 때 함께 덮임
+          if(ab<0.2*ak){ const cx=b.x+b.w/2, cy=b.y+b.h/2; if(cx>k.x-k.w*0.3 && cx<k.x+k.w*1.3 && cy>k.y-k.h*0.4 && cy<k.y+k.h*1.4) return; }
+        }
+        keep.push(b);
+      });
+      return keep;
+    };
+    const W=src.width, H=src.height, M=Math.max(W,H);
+    let raw=await pass(src, [1,0.5,0.25]);
+    let keep=tidy(raw);
+    { // 얼굴이 작게 찍힌 사진(단체 사진)이면 더 잘게 한 번 더 — 얼굴이 큰 사진에서는 잘게 볼수록 잘못 잡는 것만 늘어남
+      const sure=keep.filter(b=>b.s>=0.5), ws=(sure.length?sure:keep).map(b=>b.w).sort((a,b)=>a-b), q=ws.length ? ws[ws.length>>2] : 0, Sz=Math.round(M*0.125); // 판단은 확실한 얼굴로
+      if((keep.length ? q<M*0.045 : fine) && Sz>=160){ await level(src,Sz,false,raw); keep=tidy(raw); }
+    }
+    if(!keep.length && !noRotate){ // 누웠거나 뒤집힌 사진: 돌려서 다시 찾고 좌표를 되돌림
+      let bestK=0, bestSum=0, bestList=null;
+      for(const k of [1,3,2]){
+        const sw=k%2?H:W, sh=k%2?W:H, c=document.createElement('canvas'); c.width=sw; c.height=sh;
+        const g=c.getContext('2d'); g.translate(sw/2,sh/2); g.rotate(k*Math.PI/2); g.drawImage(src,-W/2,-H/2);
+        const list=tidy(await pass(c, [1,0.5,0.25])), sum=list.reduce((a,b)=>a+b.s,0);
+        c.width=c.height=0;
+        if(sum>bestSum){ bestSum=sum; bestK=k; bestList=list; }
+      }
+      if(bestList) keep=bestList.map(b=> bestK===1 ? {x:b.y, y:H-(b.x+b.w), w:b.h, h:b.w, s:b.s} : bestK===3 ? {x:W-(b.y+b.h), y:b.x, w:b.h, h:b.w, s:b.s} : {x:W-(b.x+b.w), y:H-(b.y+b.h), w:b.w, h:b.h, s:b.s});
+    }
     t.width=t.height=0;
-    const iou=(a,b)=>{ const iw=Math.max(0,Math.min(a.originX+a.width,b.originX+b.width)-Math.max(a.originX,b.originX)), ih=Math.max(0,Math.min(a.originY+a.height,b.originY+b.height)-Math.max(a.originY,b.originY)), i=iw*ih; return i/Math.max(1,(a.width*a.height+b.width*b.height-i)); };
-    const inside=(a,b)=>{ const iw=Math.max(0,Math.min(a.originX+a.width,b.originX+b.width)-Math.max(a.originX,b.originX)), ih=Math.max(0,Math.min(a.originY+a.height,b.originY+b.height)-Math.max(a.originY,b.originY)); return iw*ih > 0.6*Math.min(a.width*a.height,b.width*b.height); };
-    boxes.sort((a,b)=>b.width*b.height-a.width*a.height);
-    const keep=[]; boxes.forEach(b=>{ if(!keep.some(k=>iou(k,b)>0.3 || inside(k,b))) keep.push(b); });
-    return keep.map(b=>({boundingBox:b}));
+    if(fine){ // 덜 확실한 것 가운데 확실한 얼굴들보다 훨씬 작은 것은 버림(손·무늬를 잘못 잡은 것이 대부분)
+      const cw=keep.filter(b=>b.s>=0.5).map(b=>b.w).sort((a,b)=>a-b);
+      if(cw.length>=3){ const med=cw[cw.length>>1]; keep=keep.filter(b=> b.s>=0.5 || b.w>=med*0.38); }
+    }
+    // 번호가 읽기 쉽게: 위에서 아래, 같은 줄은 왼쪽부터
+    const rowH=keep.length ? keep.map(b=>b.h).sort((a,b)=>a-b)[keep.length>>1] : 1;
+    keep.sort((a,b)=>{ const ra=Math.round((a.y+a.h/2)/rowH), rb=Math.round((b.y+b.h/2)/rowH); return ra-rb || a.x-b.x; });
+    return keep.map(b=>({boundingBox:{originX:b.x, originY:b.y, width:b.w, height:b.h}, score:b.s}));
   }
   let faceDetector=null;
   $('faceBtn').addEventListener('click', async ()=>{
     if(!S.loaded){ toast('먼저 이미지를 불러오세요','error'); return; }
+    if(S.faceBusy) return;
+    S.faceBusy=true;
+    clearFaceReview();
     showLoading('AI가 얼굴을 찾는 중…\n(처음엔 모델 다운로드로 시간이 걸려요)');
     try{
       try{ await getFaceDetector(); }
       catch(loadErr){
-        hideLoading();
+        hideLoading(); S.faceBusy=false;
         toast('AI 모델을 불러오지 못했어요. 인터넷 연결을 확인하거나, 사각형·원형 선택으로 직접 가려 주세요.','error');
         console.warn('MediaPipe load failed:', loadErr); return;
       }
+      showLoading(faceSens()==='fine' ? 'AI가 얼굴을 꼼꼼히 찾는 중…\n(작은 얼굴까지 살펴 조금 더 걸려요)' : 'AI가 얼굴을 찾는 중…');
       await new Promise(r=>setTimeout(r,30));
-      const dets = detectFacesTiled(canvas);
+      const sig=S.history[S.hIndex];
+      const dets = await detectFacesTiled(canvas, faceSens());
       hideLoading();
-      if(!dets.length){ toast('얼굴을 찾지 못했어요. 사각형·원형 선택으로 직접 가려 주세요.','error'); return; }
+      if(S.history[S.hIndex]!==sig || S.mode!=='mosaic'){ S.faceBusy=false; return; } // 찾는 사이 사진·메뉴가 바뀜
       startFaceReview(dets);
     }catch(err){
       hideLoading();
       toast('얼굴 인식 처리 중 문제가 생겼어요. 직접 가려 주세요.','error');
       console.warn('face detect failed:', err);
     }
+    S.faceBusy=false;
   });
 
   // ============================================================
@@ -3860,7 +4110,8 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
       else { P.x=P.drag.start.x; P.y=P.drag.start.y; P.w=P.drag.start.w; P.h=P.w*P.ar; }
       P.drag=null;
     }
-    if(S.faceBoxes) drawFaceReview(); else if(S.rotBase) rotDrawGrid(); else if(T.open) teRender(); else if(P.active) signRender();
+    if(SC.drag){ SC.quad=SC.drag.start; SC.drag=null; } // 끌던 모서리는 원래 자리로
+    if(S.faceBoxes) drawFaceReview(); else if(S.rotBase) rotDrawGrid(); else if(T.open) teRender(); else if(P.active) signRender(); else if(S.mode==='scan') scanRender();
     const center=pointerCenter(pts[0],pts[1]);
     S.touchGesture='pinch';
     S.pinchStart={
@@ -3932,6 +4183,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
     const p=evtToImg(e);
     if(S.mode==='draw' && S.pickColor){ pickColorAt(p); S.touchStartCanvas=null; return; }
     if(S.mode==='sign'){ signPointerDown(p, e); S.touchStartCanvas=null; return; }
+    if(S.mode==='scan'){ scanPointerDown(p, e); S.touchStartCanvas=null; return; }
     const tapKind = (S.mode==='mosaic' && S.faceBoxes) ? 'face' : (S.mode==='draw' && S.drawShape==='number') ? 'num' : (S.mode==='crop' && S.rotBase) ? 'rot' : null;
     if(tapKind && e.pointerType==='touch'){ S.pendingTap={kind:tapKind, p, id:e.pointerId}; return; } // 손을 뗄 때 실행(두 손가락 확대와 구분)
     if(tapKind){ runTap(tapKind, p); S.touchStartCanvas=null; return; }
@@ -3984,6 +4236,8 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
     if(trackPointerMove(e)) return;
     if(T.dragging){ e.preventDefault(); const tp=evtToImg(e); T.x=tp.x; T.y=tp.y; teRender(); return; }
     if(P.drag){ e.preventDefault(); placeDragTo(evtToImg(e)); return; }
+    if(SC.drag){ e.preventDefault(); scanDragTo(evtToImg(e)); return; }
+    if(S.mode==='scan'){ if(S.loaded && e.pointerType!=='touch') scanHover(evtToImg(e)); return; }
     if(S.mode==='sign' && S.loaded && e.pointerType!=='touch'){ signHover(evtToImg(e)); return; }
     if(!S.drawing) return;
     e.preventDefault();
@@ -4067,6 +4321,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
   function handlePointerEnd(e){
     T.dragging=false;
     if(P.drag && P.drag.id===e.pointerId){ P.drag=null; signRender(); updateSignFloat(); }
+    if(SC.drag && SC.drag.id===e.pointerId) scanDragEnd();
     const pt=S.pendingTap;
     if(pt && pt.id===e.pointerId){
       S.pendingTap=null; trackPointerEnd(e); S.touchStartCanvas=null;
@@ -4478,6 +4733,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
     if(S.mode==='adjust'){ adjResetSliders(); adjSnapshot(); }
     else S.adjBase=null;
     clearFaceReview(); rotDiscard(); // 캔버스가 바뀌면 미리보기 단계도 정리
+    scanRefresh();                    // 문서 스캔: 바뀐 사진에 맞춰 모서리를 다시 잡음
   }
   ['brightness','contrast','saturate'].forEach((id,i)=>{
     const vid=['brVal','coVal','saVal'][i];
@@ -4628,7 +4884,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
     t.width=t.height=b.width=b.height=out.width=out.height=0;
     return res;
   }
-  function docScanCanvas(src, mode){ // mode: color | mono | board
+  function docScanCanvas(src, mode, opt){ // mode: color | mono | soft | board · opt.ink(0~1): 글씨 진하기(문서 스캔 메뉴)
     const W=src.width, H=src.height;
     const c=document.createElement('canvas'); c.width=W; c.height=H;
     const g=c.getContext('2d',{willReadFrequently:true}); g.drawImage(src,0,0);
@@ -4649,7 +4905,9 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
         for(let ch=0;ch<3;ch++){ const df=d[i+ch]-bg[i+ch]; d[i+ch]=base[ch]+(df>7 ? (df-7)*2.3 : 0); }
       }
     } else {
-      const mono=mode==='mono', lo=mono?0.55:0.42, hi=mono?0.9:0.93, gm=mono?1.5:1.3, lut=new Uint8ClampedArray(1001);
+      const mono=mode==='mono', soft=mode==='soft', lut=new Uint8ClampedArray(1001);
+      let lo=mono?0.55:soft?0.12:0.42, hi=mono?0.9:soft?0.97:0.93, gm=mono?1.5:soft?1.05:1.3;
+      if(opt && typeof opt.ink==='number'){ const t=Math.max(0,Math.min(1,opt.ink))-0.5; lo=Math.max(0.02, Math.min(hi-0.15, lo+t*0.36)); gm=gm*(1+t*0.9); }
       for(let j=0;j<=1000;j++){ let x=(j/800-lo)/(hi-lo); x=x<0?0:x>1?1:x; lut[j]=Math.round(Math.pow(x,gm)*255); }
       const fl=ref.map(v=>Math.max(24, v*0.62));
       for(let i=0;i<d.length;i+=4){
@@ -4682,6 +4940,668 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
   $('scanColor').addEventListener('click', ()=> applyDocScan('color'));
   $('scanMono').addEventListener('click', ()=> applyDocScan('mono'));
   $('scanBoard').addEventListener('click', ()=> applyDocScan('board'));
+
+  // ============================================================
+  //  문서 스캔 : 모서리 자동 찾기 → 네 점 맞추기 → 반듯하게 펴기 → 화질 개선
+  // ============================================================
+  const scanSig = ()=> S.history[S.hIndex] || null;          // 지금 사진 단계(되돌리기 기록의 그 장)
+  const cloneQ = q=> q.map(p=>({x:p.x, y:p.y}));
+  const SCAN_CAP = ()=> isMobileLike() ? 2400 : 3600;         // 결과 긴 변 상한
+  function scanFullQuad(inset){
+    const W=canvas.width, H=canvas.height, m=inset ? Math.round(Math.min(W,H)*inset) : 0;
+    return [{x:m,y:m},{x:W-m,y:m},{x:W-m,y:H-m},{x:m,y:H-m}];
+  }
+  // 볼록한 네모인지(시계 방향·너무 짧거나 납작한 변 없음)
+  function quadOK(q, minLen, minSin){
+    for(let i=0;i<4;i++){
+      const a=q[i], b=q[(i+1)%4], c=q[(i+2)%4];
+      const l1=Math.hypot(b.x-a.x,b.y-a.y), l2=Math.hypot(c.x-b.x,c.y-b.y);
+      if(l1<minLen) return false;
+      if((b.x-a.x)*(c.y-b.y)-(b.y-a.y)*(c.x-b.x) < (minSin||0.12)*l1*l2) return false;
+    }
+    return true;
+  }
+  // 문서 귀퉁이가 사진 밖으로 잘렸으면 그 점은 사진 밖에 있을 수 있다 — 손잡이는 사진 가장자리에 붙여 보여 줌
+  const scanIn = p=>({ x:Math.max(0,Math.min(canvas.width,p.x)), y:Math.max(0,Math.min(canvas.height,p.y)) });
+  const scanIsOut = p=> p.x<-0.5 || p.y<-0.5 || p.x>canvas.width+0.5 || p.y>canvas.height+0.5;
+  // 결과 방향(90° 돌림)을 반영한 네 점: [왼쪽 위, 오른쪽 위, 오른쪽 아래, 왼쪽 아래]
+  function scanOrdered(){ const k=SC.rot, q=SC.quad; return [0,1,2,3].map(i=> q[((i-k)%4+4)%4]); }
+
+  // ---- 모서리 자동 찾기 ----
+  //  사진을 작게 줄이고 글씨·표 선을 지운 뒤(닫힘 연산), 윤곽에서 긴 직선을 찾아(허프 변환)
+  //  위·아래·왼쪽·오른쪽 선을 하나씩 골라 만든 네모 가운데 테두리가 가장 뚜렷하고 넓은 것을 고른다.
+  function scanDetect(src){
+    const W=src.width, H=src.height, sc=Math.min(1, 420/Math.max(W,H));
+    const w=Math.max(24,Math.round(W*sc)), h=Math.max(24,Math.round(H*sc));
+    const mk=(nw,nh,from)=>{ const t=document.createElement('canvas'); t.width=nw; t.height=nh; const g=t.getContext('2d',{willReadFrequently:true}); g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high'; g.fillStyle='#7f7f7f'; g.fillRect(0,0,nw,nh); g.drawImage(from,0,0,nw,nh); return t; };
+    let cur=src, cw=W, chh=H;
+    while(cw>w*2 || chh>h*2){ const nw=Math.max(w,cw>>1), nh=Math.max(h,chh>>1), t=mk(nw,nh,cur); if(cur!==src) cur.width=cur.height=0; cur=t; cw=nw; chh=nh; }
+    const sm=mk(w,h,cur); if(cur!==src) cur.width=cur.height=0;
+    const d=sm.getContext('2d').getImageData(0,0,w,h).data; sm.width=sm.height=0;
+    // 잡음을 먼저 가라앉힘 — 그냥 두면 아래 닫힘 연산이 잡음을 얼룩 같은 윤곽으로 키워 흐린 테두리를 묻어 버림
+    { const t=new Uint8ClampedArray(d.length);
+      for(let y=0;y<h;y++) for(let x=0;x<w;x++){
+        let r=0,g=0,b=0,k=0;
+        for(let dy=-1;dy<=1;dy++){ const yy=y+dy; if(yy<0||yy>=h) continue; for(let dx=-1;dx<=1;dx++){ const xx=x+dx; if(xx<0||xx>=w) continue; const q=(yy*w+xx)*4; r+=d[q]; g+=d[q+1]; b+=d[q+2]; k++; } }
+        const o=(y*w+x)*4; t[o]=r/k; t[o+1]=g/k; t[o+2]=b/k; t[o+3]=255;
+      }
+      d.set(t); }
+    const mr=Math.max(2,Math.round(Math.max(w,h)/140));
+    morphRGB(d,w,h,mr,false); morphRGB(d,w,h,mr,true);       // 밝게 넓혔다 되돌려 글씨처럼 가는 것을 지움
+    const run=soft=>{
+    const n=w*h, gx=new Float32Array(n), gy=new Float32Array(n), mg=new Float32Array(n);
+    const ch3=[new Float32Array(n),new Float32Array(n),new Float32Array(n)];
+    // 살짝 흐리게(잡음 줄이기). soft가 크면 더 흐리게 — 윤곽이 아주 약한 사진을 다시 볼 때
+    const tmp=new Float32Array(n);
+    for(let c=0;c<3;c++){ const a=ch3[c];
+      for(let i=0;i<n;i++) a[i]=d[i*4+c];
+      for(let ps=0;ps<soft;ps++){
+        for(let y=0;y<h;y++) for(let x=0;x<w;x++){
+          let s=0,k=0;
+          for(let dy=-1;dy<=1;dy++){ const yy=y+dy; if(yy<0||yy>=h) continue; for(let dx=-1;dx<=1;dx++){ const xx=x+dx; if(xx<0||xx>=w) continue; s+=a[yy*w+xx]; k++; } }
+          tmp[y*w+x]=s/k;
+        }
+        a.set(tmp);
+      }
+    }
+    // 밝기 변화(색 채널 가운데 가장 큰 것) — 방향은 어두운 쪽 → 밝은 쪽
+    for(let y=1;y<h-1;y++) for(let x=1;x<w-1;x++){
+      const i=y*w+x; let bx=0, by=0, bm=0;
+      for(let c=0;c<3;c++){ const a=ch3[c];
+        const sx=(a[i-w+1]+2*a[i+1]+a[i+w+1]-a[i-w-1]-2*a[i-1]-a[i+w-1])/4, sy=(a[i+w-1]+2*a[i+w]+a[i+w+1]-a[i-w-1]-2*a[i-w]-a[i-w+1])/4;
+        const m=sx*sx+sy*sy; if(m>bm){ bm=m; bx=sx; by=sy; }
+      }
+      gx[i]=bx; gy[i]=by; mg[i]=Math.sqrt(bm);
+    }
+    // 윤곽 세기의 기준을 사진에 맞춤 — 흰 책상 위 흰 종이처럼 윤곽이 흐린 사진에서도 선이 잡히게
+    const srt=Float32Array.from(mg).sort();
+    const CAP=Math.max(9, Math.min(36, srt[Math.floor(n*0.99)]*1.25)), LO=Math.max(CAP*0.11, srt[n>>1]*3, 1.2), COV=CAP*0.14;
+    // 윤곽이 지나는 자리(한 칸 넓힘) — 네모 안이 고른 면인지, 윤곽에 둘러싸인 면이 어디인지 볼 때 씀
+    const bar=new Uint8Array(n), BT=Math.max(LO*1.5, CAP*0.22);
+    for(let y=1;y<h-1;y++) for(let x=1;x<w-1;x++){ const i=y*w+x; if(mg[i]>=BT){ bar[i]=1; bar[i-1]=1; bar[i+1]=1; bar[i-w]=1; bar[i+w]=1; } }
+    // 허프 변환 (기울기 방향 근처에만 투표)
+    const NT=180, Dg=Math.hypot(w,h), RC=Math.ceil(Dg/2)+1, NR=2*RC+1, hw=w/2, hh=h/2;
+    const acc=new Float32Array(NT*NR), cosT=new Float32Array(NT), sinT=new Float32Array(NT);
+    for(let t=0;t<NT;t++){ cosT[t]=Math.cos(t*Math.PI/NT); sinT[t]=Math.sin(t*Math.PI/NT); }
+    for(let y=1;y<h-1;y++) for(let x=1;x<w-1;x++){
+      const i=y*w+x, m=mg[i]; if(m<LO) continue;
+      const wt=(m>CAP?CAP:m)/CAP, xc=x-hw, yc=y-hh;
+      let t0=Math.round(Math.atan2(gy[i],gx[i])*NT/Math.PI); t0=((t0%NT)+NT)%NT;
+      for(let dt=-4;dt<=4;dt++){ const t=(t0+dt+NT)%NT; acc[t*NR+Math.round(xc*cosT[t]+yc*sinT[t])+RC]+=wt*(1-Math.abs(dt)/5); }
+    }
+    const Hs=[], Vs=[]; let top=0;
+    const supR=Math.max(5,Math.round(Dg*0.02)), minV=Math.min(w,h)*0.06;
+    for(let k=0;k<36;k++){
+      let bi=-1, bv=0; for(let i=0;i<acc.length;i++) if(acc[i]>bv){ bv=acc[i]; bi=i; }
+      if(bi<0 || bv<minV || bv<top*0.12) break;
+      if(!k) top=bv;
+      const t=(bi/NR)|0, ri=bi%NR, ln={c:cosT[t], s:sinT[t], rho:ri-RC, v:bv};
+      if(Math.abs(ln.c)>=Math.abs(ln.s)){ if(ln.c<0){ ln.c=-ln.c; ln.s=-ln.s; ln.rho=-ln.rho; } ln.k=ln.rho/ln.c; if(Vs.length<11) Vs.push(ln); }
+      else { ln.k=ln.rho/ln.s; if(Hs.length<11) Hs.push(ln); }
+      for(let dt=-7;dt<=7;dt++){
+        let tt=t+dt, rr=ri; if(tt<0){ tt+=NT; rr=NR-1-ri; } else if(tt>=NT){ tt-=NT; rr=NR-1-ri; }
+        const win=supR+Math.round(Math.abs(dt)*Dg*0.009), lo=Math.max(0,rr-win), hi=Math.min(NR-1,rr+win);
+        for(let q2=lo;q2<=hi;q2++) acc[tt*NR+q2]=0;
+      }
+    }
+    // 사진 가장자리도 후보 (문서가 화면에 꽉 차거나 한쪽이 잘린 경우)
+    const BL={c:1,s:0,rho:-hw-0.5,k:-hw-0.5,border:true}, BR={c:1,s:0,rho:hw-0.5,k:hw-0.5,border:true};
+    const BT2={c:0,s:1,rho:-hh-0.5,k:-hh-0.5,border:true}, BB={c:0,s:1,rho:hh-0.5,k:hh-0.5,border:true};
+    Vs.push(BL,BR); Hs.push(BT2,BB);
+    const isect=(a,b)=>{ const det=a.c*b.s-b.c*a.s; if(Math.abs(det)<1e-6) return null; return {x:(a.rho*b.s-b.rho*a.s)/det, y:(a.c*b.rho-b.c*a.rho)/det}; };
+    // 한 변(A→B, 시계 방향)을 따라 테두리가 얼마나 뚜렷한지 — 안쪽 법선은 (-dy, dx)
+    const sideEval=(A,B)=>{
+      const dx=B.x-A.x, dy=B.y-A.y, L=Math.hypot(dx,dy); if(L<4) return null;
+      const ux=dx/L, uy=dy/L, nx=-uy, ny=ux;
+      let pos=0, neg=0, cp=0, cn=0, N=0;
+      let all=0;
+      for(let t=L*0.07; t<=L*0.93; t+=1.5){
+        const bx=A.x+ux*t+hw, by=A.y+uy*t+hh; let best=0;
+        all++; if(bx<1||by<1||bx>w-2||by>h-2) continue;       // 사진 밖으로 나간 구간은 세지 않음
+        for(let o=-1;o<=1;o++){ const xi=Math.round(bx+o*nx), yi=Math.round(by+o*ny); if(xi<1||yi<1||xi>=w-1||yi>=h-1) continue; const i=yi*w+xi, c=gx[i]*nx+gy[i]*ny; if(Math.abs(c)>Math.abs(best)) best=c; }
+        N++;
+        if(best>0){ pos+=best>CAP?CAP:best; if(best>=COV) cp++; } else if(best<0){ neg+=-best>CAP?CAP:-best; if(best<=-COV) cn++; }
+      }
+      if(!N || N<all*0.5) return null;
+      const pol=pos>=neg?1:-1;
+      return { L, sup:Math.max(0,Math.max(pos,neg)-Math.min(pos,neg)*0.5)/(N*CAP), cov:(pol>0?cp:cn)/N, pol };
+    };
+    // 네모 안이 고른 면인 정도(0~1) — 종이는 글씨를 지우고 나면 거의 고르고, 무늬 있는 바닥은 그렇지 않다
+    const flatIn=p=>{
+      let c=0, N=0;
+      for(let a=1;a<=9;a++) for(let b=1;b<=9;b++){
+        const u=a/10, v=b/10;
+        const xi=Math.round((p[0].x*(1-u)+p[1].x*u)*(1-v)+(p[3].x*(1-u)+p[2].x*u)*v+hw), yi=Math.round((p[0].y*(1-u)+p[1].y*u)*(1-v)+(p[3].y*(1-u)+p[2].y*u)*v+hh);
+        if(xi<0||yi<0||xi>=w||yi>=h) continue;
+        N++; if(!bar[yi*w+xi]) c++;
+      }
+      return N ? c/N : 1;
+    };
+    const A0=w*h;
+    // 네모 하나의 점수: 변마다 테두리 뚜렷함·덮임, 넓이, 종이가 둘레보다 밝은지, 안이 고른지
+    const scoreQuad=(p, lines)=>{
+      let area=0; for(let i=0;i<4;i++){ const u=p[i], v=p[(i+1)%4]; area+=u.x*v.y-v.x*u.y; } area=Math.abs(area)/2;
+      if(area<A0*0.08) return null;
+      let P=0, sSum=0, cSum=0, minCov=1, nb=0, pp=0, pn=0;
+      for(let i=0;i<4;i++){
+        const A=p[i], B=p[(i+1)%4]; let ev;
+        if(lines[i].border){ ev={L:Math.hypot(B.x-A.x,B.y-A.y), sup:0.2, cov:0.8, pol:0}; nb++; }
+        else { ev=sideEval(A,B); if(!ev) return null; if(ev.pol>0) pp++; else pn++; }
+        P+=ev.L; sSum+=ev.sup*ev.L; cSum+=ev.cov*ev.L; if(ev.cov<minCov) minCov=ev.cov;
+      }
+      if(!P) return null;
+      let score=(sSum/P)*(0.35+0.65*cSum/P)*(0.45+0.55*minCov)*Math.pow(area/A0,0.35);
+      if(nb<4){ if(pn===0) score*=1.15; else if(pp===0) score*=0.65; else score*=0.8; } // 종이는 보통 둘레보다 밝다
+      score*=0.55+0.45*flatIn(p);
+      return { score, nb };
+    };
+    // 네 선이 만드는 네모 — 문서 귀퉁이가 사진 밖으로 잘린 경우를 위해 꼭짓점이 밖으로 조금 나가도 됨
+    const mgn=Math.max(w,h)*0.16;
+    const quadOf=(T,Rt,Bm,Lf, minSin)=>{
+      const p=[isect(T,Lf), isect(T,Rt), isect(Bm,Rt), isect(Bm,Lf)];
+      if(!p[0]||!p[1]||!p[2]||!p[3]) return null;
+      for(const v of p){ if(v.x<-hw-mgn||v.x>hw+mgn||v.y<-hh-mgn||v.y>hh+mgn) return null; }
+      return quadOK(p, Math.min(w,h)*0.15, minSin) ? p : null;
+    };
+    let best=null;
+    for(let a=0;a<Hs.length;a++) for(let b=0;b<Hs.length;b++){
+      const T=Hs[a], Bm=Hs[b]; if(Bm.k-T.k < h*0.18) continue;
+      for(let c2=0;c2<Vs.length;c2++) for(let d2=0;d2<Vs.length;d2++){
+        const Lf=Vs[c2], Rt=Vs[d2]; if(Rt.k-Lf.k < w*0.18) continue;
+        const p=quadOf(T,Rt,Bm,Lf,0.6); if(!p) continue;
+        const r=scoreQuad(p,[T,Rt,Bm,Lf]);
+        if(r && (!best || r.score>best.score)) best={score:r.score, p, lines:[T,Rt,Bm,Lf], nb:r.nb};
+      }
+    }
+    // 고른 네 변을 실제 윤곽에 맞춰 다듬기 (점들을 모아 직선 맞춤)
+    const gAt=(x,y,nx,ny)=>{
+      if(x<1||y<1||x>w-2||y>h-2) return 0;
+      const xi=x|0, yi=y|0, fx=x-xi, fy=y-yi, i=yi*w+xi;
+      return (gx[i]*nx+gy[i]*ny)*(1-fx)*(1-fy)+(gx[i+1]*nx+gy[i+1]*ny)*fx*(1-fy)+(gx[i+w]*nx+gy[i+w]*ny)*(1-fx)*fy+(gx[i+w+1]*nx+gy[i+w+1]*ny)*fx*fy;
+    };
+    const fitLine=P=>{
+      let sw=0,mx=0,my=0; P.forEach(p=>{ sw+=p.w; mx+=p.x*p.w; my+=p.y*p.w; }); mx/=sw; my/=sw;
+      let sxx=0,sxy=0,syy=0; P.forEach(p=>{ const a=p.x-mx, b=p.y-my; sxx+=a*a*p.w; sxy+=a*b*p.w; syy+=b*b*p.w; });
+      const th=0.5*Math.atan2(2*sxy, sxx-syy), c=-Math.sin(th), s=Math.cos(th);
+      return {c, s, rho:c*mx+s*my};
+    };
+    const refine=(A,B,ln)=>{
+      if(ln.border) return ln;
+      const dx=B.x-A.x, dy=B.y-A.y, L=Math.hypot(dx,dy), ux=dx/L, uy=dy/L, nx=-uy, ny=ux;
+      const ev=sideEval(A,B); if(!ev) return ln;
+      const pts=[];
+      for(let t=L*0.08; t<=L*0.92; t+=1){
+        const bx=A.x+ux*t+hw, by=A.y+uy*t+hh, vals=[]; let bk=-1, bv=0;
+        for(let o=-3;o<=3;o+=0.5){ const v=gAt(bx+o*nx, by+o*ny, nx, ny)*ev.pol; vals.push(v); if(v>bv){ bv=v; bk=vals.length-1; } }
+        if(bv<LO) continue;
+        let off=-3+bk*0.5;
+        if(bk>0 && bk<vals.length-1){ const den=vals[bk-1]-2*vals[bk]+vals[bk+1]; if(den<0) off+=0.25*(vals[bk-1]-vals[bk+1])/den; }
+        pts.push({x:bx+off*nx-hw, y:by+off*ny-hh, w:Math.min(bv,CAP)});
+      }
+      if(pts.length<Math.max(8,L*0.3)) return ln;
+      let f=fitLine(pts);
+      const keep=pts.filter(p=>Math.abs(f.c*p.x+f.s*p.y-f.rho)<=1.2);
+      if(keep.length>=Math.max(8,pts.length*0.5)) f=fitLine(keep);
+      if(Math.abs(f.c*ln.c+f.s*ln.s)<0.985) return ln;        // 방향이 크게 달라지면 원래 선을 씀
+      const sg=(f.c*nx+f.s*ny)>=0?1:-1;
+      return {c:f.c, s:f.s, rho:f.rho+sg*0.4};                // 종이 테두리의 어두운 번짐이 남지 않게 아주 조금 안쪽으로
+    };
+    const refineQuad=(p, ls, maxMove)=>{
+      const R=[refine(p[0],p[1],ls[0]), refine(p[1],p[2],ls[1]), refine(p[2],p[3],ls[2]), refine(p[3],p[0],ls[3])];
+      const q=[isect(R[0],R[3]), isect(R[0],R[1]), isect(R[2],R[1]), isect(R[2],R[3])];
+      if(q.some(v=>!v) || q.some((v,i)=>Math.hypot(v.x-p[i].x,v.y-p[i].y)>maxMove) || !quadOK(q, Math.min(w,h)*0.15, 0.5)) return { p, lines:ls };
+      return { p:q, lines:R };
+    };
+    // ---- 또 하나의 후보: 윤곽에 둘러싸인 넓고 고른 면 ----
+    //  무늬 있는 바닥(체크·줄무늬)이나 살짝 휜 종이처럼 긴 직선이 잘 안 잡히는 사진을 위해,
+    //  윤곽으로 막힌 면을 찾아 그 바깥 둘레를 네 변으로 줄여 본다.
+    //  윤곽이 군데군데 끊겨 면이 새는 사진을 위해, 윤곽을 한 칸 더 넓힌 것으로도 한 번 더 본다.
+    [1,2].forEach(grow=>{
+      let wall=bar;
+      if(grow>1){ wall=new Uint8Array(bar); for(let y=1;y<h-1;y++) for(let x=1;x<w-1;x++){ const i=y*w+x; if(bar[i]){ wall[i-1]=1; wall[i+1]=1; wall[i-w]=1; wall[i+w]=1; } } }
+      const lab=new Int32Array(n), st=new Int32Array(n), comps=[]; let id=0;
+      for(let s0=0;s0<n;s0++){
+        if(wall[s0]||lab[s0]) continue;
+        id++; let sp=0, area=0; st[sp++]=s0; lab[s0]=id;
+        while(sp){
+          const i=st[--sp], x=i%w; area++;
+          if(x>0 && !wall[i-1] && !lab[i-1]){ lab[i-1]=id; st[sp++]=i-1; }
+          if(x<w-1 && !wall[i+1] && !lab[i+1]){ lab[i+1]=id; st[sp++]=i+1; }
+          if(i>=w && !wall[i-w] && !lab[i-w]){ lab[i-w]=id; st[sp++]=i-w; }
+          if(i<n-w && !wall[i+w] && !lab[i+w]){ lab[i+w]=id; st[sp++]=i+w; }
+        }
+        if(area>=n*0.06) comps.push({id, area});
+      }
+      comps.sort((a,b)=>b.area-a.area);
+      const cross=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x);
+      comps.slice(0,3).forEach(cp=>{
+        // 면의 바깥 둘레 점 → 볼록 껍질
+        const pts=[];
+        for(let y=0;y<h;y++){ let x0=-1, x1=-1; const r=y*w; for(let x=0;x<w;x++) if(lab[r+x]===cp.id){ if(x0<0) x0=x; x1=x; } if(x0>=0){ pts.push({x:x0,y}); if(x1!==x0) pts.push({x:x1,y}); } }
+        if(pts.length<8) return;
+        pts.sort((a,b)=>a.x-b.x||a.y-b.y);
+        const lo=[], up=[];
+        for(const p of pts){ while(lo.length>=2 && cross(lo[lo.length-2],lo[lo.length-1],p)<=0) lo.pop(); lo.push(p); }
+        for(let i=pts.length-1;i>=0;i--){ const p=pts[i]; while(up.length>=2 && cross(up[up.length-2],up[up.length-1],p)<=0) up.pop(); up.push(p); }
+        let P=lo.slice(0,-1).concat(up.slice(0,-1));
+        if(P.length<4) return;
+        // 변을 하나씩 없애 네 변으로 (없앴을 때 넓이가 가장 적게 느는 변부터)
+        let guard=0;
+        while(P.length>4 && guard++<600){
+          const m=P.length; let bi=-1, bA=Infinity, bX=null;
+          for(let i=0;i<m;i++){
+            const a=P[(i+m-1)%m], b=P[i], c=P[(i+1)%m], e=P[(i+2)%m];
+            const r1x=b.x-a.x, r1y=b.y-a.y, r2x=c.x-e.x, r2y=c.y-e.y, den=r1x*r2y-r1y*r2x;
+            if(Math.abs(den)<1e-9) continue;
+            const ddx=e.x-a.x, ddy=e.y-a.y, t=(ddx*r2y-ddy*r2x)/den, u=(ddx*r1y-ddy*r1x)/den;
+            if(t<1 || u<1) continue;
+            const X={x:a.x+r1x*t, y:a.y+r1y*t}, ar=Math.abs((b.x-X.x)*(c.y-X.y)-(c.x-X.x)*(b.y-X.y))/2;
+            if(ar<bA){ bA=ar; bi=i; bX=X; }
+          }
+          if(bi<0) return;
+          P[bi]=bX; P.splice((bi+1)%m,1);
+        }
+        if(P.length!==4) return;
+        let sa=0; for(let i=0;i<4;i++){ const u=P[i], v=P[(i+1)%4]; sa+=u.x*v.y-v.x*u.y; }
+        if(sa<0) P.reverse();
+        // 가장 오른쪽을 향하는 변을 윗변으로
+        let k0=0, bd=-2; for(let i=0;i<4;i++){ const a=P[i], b=P[(i+1)%4], L=Math.hypot(b.x-a.x,b.y-a.y)||1, v=(b.x-a.x)/L; if(v>bd){ bd=v; k0=i; } }
+        P=[0,1,2,3].map(i=>P[(i+k0)%4]);
+        // 변 → 선 (사진 가장자리에 붙은 변은 가장자리 선, 나머지는 윤곽 두께만큼 바깥으로)
+        const brd=[BT2,BR,BB,BL], ls=[];
+        for(let i=0;i<4;i++){
+          const a=P[i], b=P[(i+1)%4];
+          const onB = i===0 ? (a.y<=1.5 && b.y<=1.5) : i===1 ? (a.x>=w-2.5 && b.x>=w-2.5) : i===2 ? (a.y>=h-2.5 && b.y>=h-2.5) : (a.x<=1.5 && b.x<=1.5);
+          if(onB){ ls.push(brd[i]); continue; }
+          const dx=b.x-a.x, dy=b.y-a.y, L=Math.hypot(dx,dy); if(L<4) return;
+          const c=-dy/L, s=dx/L;                                // 안쪽을 향하는 법선
+          ls.push({c, s, rho:c*(a.x-hw)+s*(a.y-hh)-1-grow});
+        }
+        const p0=quadOf(ls[0],ls[1],ls[2],ls[3],0.45); if(!p0) return;
+        const rq=refineQuad(p0, ls, 10);
+        const r=scoreQuad(rq.p, rq.lines);
+        if(r && r.nb<4 && (!best || r.score>best.score)) best={score:r.score, p:rq.p, lines:rq.lines, nb:r.nb};
+      });
+    });
+    // 자신 없는 결과는 내지 않음(직접 맞추게) — 사진 가장자리를 변으로 쓴 네모는 근거가 더 뚜렷해야 함
+    if(!best || best.nb===4 || best.score<(best.nb?0.32:0.24)) return { score:best?best.score:0 };
+    return { q:refineQuad(best.p, best.lines, 7).p, score:best.score };
+    };
+    let r=run(1);
+    if(!r.q){ const r2=run(4); if(r2.q || r2.score>r.score) r=r2; }   // 윤곽이 아주 흐리면(흰 책상 위 흰 종이) 더 부드럽게 해서 한 번 더
+    if(!r.q) return { found:false, score:r.score };
+    // 원래 사진 좌표로. 사진 밖으로 아주 조금 나간 점은 안으로 붙이고, 많이 나간 점(잘린 귀퉁이)은 그대로 둠
+    const snap=(v,max)=> v<0 ? (v>-max*0.015?0:v) : v>max ? (v<max*1.015?max:v) : v;
+    const quad=r.q.map(v=>({ x:snap((v.x+w/2+0.5)*W/w, W), y:snap((v.y+h/2+0.5)*H/h, H) }));
+    return { found:true, quad, score:r.score };
+  }
+
+  // ---- 반듯하게 펴기 (네 점 → 직사각형, 역방향 사상 + 쌍선형 보간) ----
+  function warpQuad(src, q, ow, oh){
+    const SW=src.width, SH=src.height;
+    const xs=q.map(p=>p.x), ys=q.map(p=>p.y);
+    const x0=Math.max(0,Math.floor(Math.min.apply(null,xs))-2), y0=Math.max(0,Math.floor(Math.min.apply(null,ys))-2);
+    const x1=Math.min(SW,Math.ceil(Math.max.apply(null,xs))+2), y1=Math.min(SH,Math.ceil(Math.max.apply(null,ys))+2);
+    const bw=Math.max(2,x1-x0), bh=Math.max(2,y1-y0);
+    const sd=src.getContext('2d',{willReadFrequently:true}).getImageData(x0,y0,bw,bh).data;
+    const X0=q[0].x-x0, Y0=q[0].y-y0, X1=q[1].x-x0, Y1=q[1].y-y0, X2=q[2].x-x0, Y2=q[2].y-y0, X3=q[3].x-x0, Y3=q[3].y-y0;
+    const dx1=X1-X2, dx2=X3-X2, sx=X0-X1+X2-X3, dy1=Y1-Y2, dy2=Y3-Y2, sy=Y0-Y1+Y2-Y3;
+    const den=dx1*dy2-dy1*dx2 || 1e-9;
+    const g=(sx*dy2-sy*dx2)/den, hh=(dx1*sy-dy1*sx)/den;
+    const a=X1-X0+g*X1, b=X3-X0+hh*X3, c=X0, d=Y1-Y0+g*Y1, e=Y3-Y0+hh*Y3, f=Y0;
+    const out=document.createElement('canvas'); out.width=ow; out.height=oh;
+    const og=out.getContext('2d',{willReadFrequently:true}), oid=og.createImageData(ow,oh), od=oid.data;
+    const mx=bw-1, my=bh-1; let nOut=0;
+    for(let j=0;j<oh;j++){
+      const v=(j+0.5)/oh, bx=b*v+c, by=e*v+f, bz=hh*v+1; let o=j*ow*4;
+      for(let i=0;i<ow;i++,o+=4){
+        const u=(i+0.5)/ow, z=g*u+bz;
+        let x=(a*u+bx)/z-0.5, y=(d*u+by)/z-0.5;
+        if(x<-1 || y<-1 || x>mx+1 || y>my+1){ nOut++; continue; }   // 사진 밖(잘린 귀퉁이) — 아래에서 종이색으로 채움
+        if(x<0) x=0; else if(x>mx) x=mx;
+        if(y<0) y=0; else if(y>my) y=my;
+        const xi=x|0, yi=y|0, fx=x-xi, fy=y-yi, xj=xi<mx?xi+1:xi, yj=yi<my?yi+1:yi;
+        const p00=(yi*bw+xi)*4, p10=(yi*bw+xj)*4, p01=(yj*bw+xi)*4, p11=(yj*bw+xj)*4;
+        const w00=(1-fx)*(1-fy), w10=fx*(1-fy), w01=(1-fx)*fy, w11=fx*fy;
+        od[o]=sd[p00]*w00+sd[p10]*w10+sd[p01]*w01+sd[p11]*w11;
+        od[o+1]=sd[p00+1]*w00+sd[p10+1]*w10+sd[p01+1]*w01+sd[p11+1]*w11;
+        od[o+2]=sd[p00+2]*w00+sd[p10+2]*w10+sd[p01+2]*w01+sd[p11+2]*w11;
+        od[o+3]=sd[p00+3]*w00+sd[p10+3]*w10+sd[p01+3]*w01+sd[p11+3]*w11;
+      }
+    }
+    if(nOut){ // 잘린 귀퉁이는 종이색(밝은 쪽 80% 값)으로 — 흰색으로 채우면 화질 개선 때 경계에 얼룩이 생김
+      const hist=[new Uint32Array(256),new Uint32Array(256),new Uint32Array(256)]; let cnt=0;
+      for(let i=0;i<od.length;i+=4*5){ if(od[i+3]){ hist[0][od[i]]++; hist[1][od[i+1]]++; hist[2][od[i+2]]++; cnt++; } }
+      const fill=hist.map(hh2=>{ let acc=0; for(let v=0;v<256;v++){ acc+=hh2[v]; if(acc>=cnt*0.8) return v; } return 255; });
+      for(let i=0;i<od.length;i+=4) if(!od[i+3]){ od[i]=fill[0]; od[i+1]=fill[1]; od[i+2]=fill[2]; od[i+3]=255; }
+    }
+    og.putImageData(oid,0,0);
+    return out;
+  }
+  // 결과가 원본보다 많이 작으면 먼저 부드럽게 줄인 뒤 펴서 글씨가 깨지지 않게
+  function warpScaled(src, q, sz){
+    const k=Math.min(1, sz.w/Math.max(1,sz.nw)*1.2);
+    if(k>=0.6) return warpQuad(src, q, sz.w, sz.h);
+    const t=document.createElement('canvas'); t.width=Math.max(2,Math.round(src.width*k)); t.height=Math.max(2,Math.round(src.height*k));
+    const g=t.getContext('2d',{willReadFrequently:true}); g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high'; g.drawImage(src,0,0,t.width,t.height);
+    const kx=t.width/src.width, ky=t.height/src.height;
+    const out=warpQuad(t, q.map(p=>({x:p.x*kx, y:p.y*ky})), sz.w, sz.h);
+    t.width=t.height=0; return out;
+  }
+  // 비스듬히 찍혀 찌그러진 네모의 원래 가로:세로 비 (원근을 고려해 계산, 불안하면 변 길이 평균)
+  function scanRatioAuto(q, W, H){
+    const L=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+    const simple=((L(q[0],q[1])+L(q[3],q[2]))/2)/Math.max(1,(L(q[0],q[3])+L(q[1],q[2]))/2);
+    try{
+      const u0=W/2, v0=H/2, V=p=>[p.x-u0, p.y-v0, 1];
+      const m1=V(q[0]), m2=V(q[1]), m3=V(q[3]), m4=V(q[2]);
+      const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]], dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+      const k2=dot(cross(m1,m4),m3)/dot(cross(m2,m4),m3), k3=dot(cross(m1,m4),m2)/dot(cross(m3,m4),m2);
+      const n2=[k2*m2[0]-m1[0], k2*m2[1]-m1[1], k2-1], n3=[k3*m3[0]-m1[0], k3*m3[1]-m1[1], k3-1];
+      const D=Math.max(W,H);
+      let f2=NaN;
+      // 초점 거리는 두 방향 모두 원근이 뚜렷할 때만 계산(한쪽이 약하면 작은 오차에도 크게 흔들림)
+      if(Math.abs(n2[2])>0.08 && Math.abs(n3[2])>0.08) f2=-(n2[0]*n3[0]+n2[1]*n3[1])/(n2[2]*n3[2]);
+      if(!(f2>Math.pow(0.5*D,2) && f2<Math.pow(2.5*D,2))) f2=Math.pow(0.8*D,2); // 못 구하면 휴대폰 기본 화각으로 가정
+      const r=Math.sqrt(((n2[0]*n2[0]+n2[1]*n2[1])/f2+n2[2]*n2[2])/((n3[0]*n3[0]+n3[1]*n3[1])/f2+n3[2]*n3[2]));
+      if(isFinite(r) && r>0) return Math.max(simple/1.35, Math.min(simple*1.35, r));
+    }catch(e){}
+    return simple;
+  }
+  // 결과 크기: 비율은 자동/선택, 해상도는 찍힌 크기만큼 (상한 cap)
+  function scanOutSize(q, W, H, cap){
+    const L=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+    const wE=Math.max(L(q[0],q[1]),L(q[3],q[2])), hE=Math.max(L(q[0],q[3]),L(q[1],q[2]));
+    let r=scanRatioAuto(q,W,H);
+    const sel=$('scanRatio').value;
+    if(sel!=='auto'){ const base=sel==='a4' ? Math.SQRT2 : (parseFloat(sel)||1); r = r>=1 ? base : 1/base; }
+    const nw=Math.sqrt(wE*hE*r), nh=nw/r;
+    let k=Math.min(1, cap/Math.max(nw,nh));
+    const budget=histBudget()/2/4; if(nw*nh*k*k>budget) k=Math.sqrt(budget/(nw*nh));
+    return { w:Math.max(8,Math.round(nw*k)), h:Math.max(8,Math.round(nh*k)), nw, nh };
+  }
+  // 윤곽 또렷하게 — 작은 밝기 차이(사진 잡음)는 건드리지 않고 글씨처럼 뚜렷한 윤곽만 세움
+  function scanSharpen(cv, amt){
+    const g=cv.getContext('2d',{willReadFrequently:true}), w=cv.width, h=cv.height;
+    const id=g.getImageData(0,0,w,h), s=id.data, o=new Uint8ClampedArray(s), a=amt, T=18, row=w*4;
+    for(let y=1;y<h-1;y++){
+      let i=(y*w+1)*4;
+      for(let x=1;x<w-1;x++,i+=4){
+        for(let c=0;c<3;c++){
+          const j=i+c, lap=4*s[j]-s[j-4]-s[j+4]-s[j-row]-s[j+row];
+          if(lap>T) o[j]=s[j]+a*(lap-T); else if(lap<-T) o[j]=s[j]+a*(lap+T);
+        }
+      }
+    }
+    s.set(o); g.putImageData(id,0,0);
+  }
+  // 화질 개선: 그림자·종이색 지우기 → (선택) 윤곽 또렷하게
+  //  순서가 중요: 또렷하게를 먼저 하면 종이의 잡음이 커져 흰 바탕에 얼룩 점이 남는다
+  function scanEnhance(cv, small){
+    let out=cv;
+    if(SC.fx!=='none'){ out=docScanCanvas(cv, SC.fx, {ink:+$('scanInk').value/100}); cv.width=cv.height=0; }
+    if($('scanSharp').checked) scanSharpen(out, small?0.3:0.55);
+    return out;
+  }
+  // 줄이기 전 원본 파일을 다시 읽음 — 불러온 뒤 아무것도 고치지 않은 단계에서만
+  function loadHiRes(maxDim){
+    return new Promise(res=>{
+      const sig=scanSig();
+      if(!S.hiFile || !sig || !sig.pristine){ res(null); return; }
+      const url=URL.createObjectURL(S.hiFile), img=new Image();
+      img.onload=()=>{
+        let c=null;
+        try{
+          const w0=img.naturalWidth, h0=img.naturalHeight, k=Math.min(1, maxDim/Math.max(w0,h0));
+          const cw=Math.round(w0*k), chh=Math.round(h0*k);
+          if(w0===S.hiW && h0===S.hiH && cw>canvas.width*1.08 && Math.abs(cw/chh-canvas.width/canvas.height)<0.01){
+            c=document.createElement('canvas'); c.width=cw; c.height=chh;
+            const g=c.getContext('2d',{willReadFrequently:true}); g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high'; g.drawImage(img,0,0,cw,chh);
+          }
+        }catch(e){ c=null; }
+        URL.revokeObjectURL(url); res(c);
+      };
+      img.onerror=()=>{ URL.revokeObjectURL(url); res(null); };
+      img.src=url;
+    });
+  }
+  function scanHiScale(){ // 원본 해상도로 펼 수 있으면 그 배율
+    const sig=scanSig(); if(!S.hiFile || !sig || !sig.pristine) return 1;
+    const k=Math.min(isMobileLike()?3000:5000, Math.max(S.hiW,S.hiH))/Math.max(canvas.width,canvas.height);
+    return k>1.08 ? k : 1;
+  }
+
+  // ---- 화면 표시 (어둡게 덮기 · 테두리 · 손잡이 · 돋보기) ----
+  function scanVisible(){ // 화면에 보이는 사진 범위(사진 좌표)
+    const z=S.zoom||1, ir=inner.getBoundingClientRect(), wr=wrap.getBoundingClientRect();
+    const vx0=(wr.left+wrap.clientLeft-ir.left)/z, vy0=(wr.top+wrap.clientTop-ir.top)/z;
+    return { x0:Math.max(0,vx0), y0:Math.max(0,vy0), x1:Math.min(canvas.width, vx0+wrap.clientWidth/z), y1:Math.min(canvas.height, vy0+wrap.clientHeight/z) };
+  }
+  function scanRender(){
+    octx2.clearRect(0,0,overlay.width,overlay.height);
+    if(S.mode!=='scan' || !S.loaded || !SC.quad) return;
+    const q=SC.quad, px=1/(S.zoom||1), g=octx2, dg=SC.drag;
+    const path=()=>{ g.beginPath(); g.moveTo(q[0].x,q[0].y); for(let i=1;i<4;i++) g.lineTo(q[i].x,q[i].y); g.closePath(); };
+    g.save();
+    g.setLineDash([]);
+    g.fillStyle='rgba(16,10,36,.56)'; g.fillRect(0,0,overlay.width,overlay.height);
+    g.globalCompositeOperation='destination-out'; path(); g.fillStyle='#000'; g.fill();
+    g.globalCompositeOperation='source-over'; g.lineJoin='round';
+    path(); g.lineWidth=4.5*px; g.strokeStyle='rgba(255,255,255,.95)'; g.stroke();
+    path(); g.lineWidth=2.2*px; g.strokeStyle='#7a63d6'; g.stroke();
+    // 결과에서 위쪽이 되는 변
+    { const o=scanOrdered(), tm=scanIn({x:(o[0].x+o[1].x)/2, y:(o[0].y+o[1].y)/2}), tx=tm.x, ty=tm.y, cx=(q[0].x+q[1].x+q[2].x+q[3].x)/4, cy=(q[0].y+q[1].y+q[2].y+q[3].y)/4;
+      const dx=cx-tx, dy=cy-ty, L=Math.hypot(dx,dy)||1, fs=12*px, lx=tx+dx/L*26*px, ly=ty+dy/L*26*px;
+      g.font='700 '+fs+'px Pretendard, "Noto Sans KR", sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+      const label='▲ 위', tw=g.measureText(label).width+14*px;
+      g.fillStyle='rgba(79,59,154,.94)'; rrPath(g, lx-tw/2, ly-fs*0.9, tw, fs*1.8, 6*px); g.fill();
+      g.fillStyle='#fff'; g.fillText(label, lx, ly+0.5*px); }
+    // 변 가운데 손잡이(변 전체 옮기기)
+    for(let i=0;i<4;i++){
+      const a=q[i], b=q[(i+1)%4], on=dg && dg.type==='e' && dg.i===i, m=scanIn({x:(a.x+b.x)/2, y:(a.y+b.y)/2});
+      g.save(); g.translate(m.x,m.y); g.rotate(Math.atan2(b.y-a.y,b.x-a.x));
+      rrPath(g,-13*px,-4.5*px,26*px,9*px,4.5*px); g.fillStyle=on?'#7a63d6':'#fff'; g.fill(); g.lineWidth=1.6*px; g.strokeStyle='#4f3b9a'; g.stroke(); g.restore();
+    }
+    // 모서리 손잡이 (끄는 동안은 비쳐 보이게)
+    for(let i=0;i<4;i++){
+      const on=dg && dg.type==='c' && dg.i===i, c=scanIn(q[i]), out=scanIsOut(q[i]);
+      g.beginPath(); g.arc(c.x,c.y,(on?8:10)*px,0,7);
+      g.fillStyle=on?'rgba(255,255,255,.25)':out?'#ffe08a':'#fff'; g.fill(); g.lineWidth=3*px; g.strokeStyle='#6a52cf'; g.stroke(); // 노란 점 = 귀퉁이가 사진 밖
+    }
+    g.restore();
+    if(dg && dg.type==='c') scanLoupe(scanIn(q[dg.i]), px);
+  }
+  // 끄는 모서리 둘레를 크게 보여 주는 돋보기 (손가락에 가려도 정확히 맞출 수 있게)
+  function scanLoupe(c, px){
+    const g=octx2, R=60*px, M=Math.max(2.4, Math.min(4.5, px)), vis=scanVisible(), gap=44*px;
+    let lx=c.x, ly=c.y-R-gap;
+    if(ly-R<vis.y0+4*px) ly=c.y+R+gap;
+    if(ly+R>vis.y1-4*px){ ly=c.y; lx=c.x+(c.x>(vis.x0+vis.x1)/2?-1:1)*(R+gap); }
+    lx=Math.max(vis.x0+R+4*px, Math.min(vis.x1-R-4*px, lx)); ly=Math.max(vis.y0+R+4*px, Math.min(vis.y1-R-4*px, ly));
+    g.save();
+    g.beginPath(); g.arc(lx,ly,R,0,7);
+    g.shadowColor='rgba(0,0,0,.5)'; g.shadowBlur=16*px; g.fillStyle='#241b44'; g.fill();
+    g.shadowColor='transparent'; g.shadowBlur=0;
+    g.clip();
+    const sr=R/M; g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high';
+    g.drawImage(canvas, c.x-sr, c.y-sr, 2*sr, 2*sr, lx-R, ly-R, 2*R, 2*R);
+    g.translate(lx,ly); g.scale(M,M); g.translate(-c.x,-c.y);
+    const q=SC.quad; g.beginPath(); g.moveTo(q[0].x,q[0].y); for(let i=1;i<4;i++) g.lineTo(q[i].x,q[i].y); g.closePath();
+    g.lineJoin='round'; g.lineWidth=3.4*px/M; g.strokeStyle='rgba(255,255,255,.9)'; g.stroke();
+    g.lineWidth=1.8*px/M; g.strokeStyle='#7a63d6'; g.stroke();
+    g.restore();
+    g.save();
+    g.beginPath(); g.arc(lx,ly,R,0,7); g.lineWidth=3.5*px; g.strokeStyle='#fff'; g.stroke();
+    g.beginPath(); g.arc(lx,ly,R+2*px,0,7); g.lineWidth=1.2*px; g.strokeStyle='#4f3b9a'; g.stroke();
+    g.restore();
+  }
+
+  // ---- 손잡이 끌기 ----
+  function scanHit(p, ptype){
+    if(!SC.quad) return null;
+    const z=S.zoom||1, q=SC.quad, rc=(ptype==='touch'?30:16)/z, re=(ptype==='touch'?24:13)/z;
+    let best=null, bd=Infinity;
+    for(let i=0;i<4;i++){ const c=scanIn(q[i]), dd=Math.hypot(p.x-c.x,p.y-c.y); if(dd<=rc && dd<bd){ bd=dd; best={type:'c', i}; } }
+    if(best) return best;
+    for(let i=0;i<4;i++){ const a=q[i], b=q[(i+1)%4], m=scanIn({x:(a.x+b.x)/2, y:(a.y+b.y)/2}), dd=Math.hypot(p.x-m.x,p.y-m.y); if(dd<=re && dd<bd){ bd=dd; best={type:'e', i}; } }
+    return best;
+  }
+  function scanPointerDown(p, e){
+    if(!SC.quad || SC.busy) return;
+    const hit=scanHit(p, e.pointerType);
+    if(!hit) return;
+    SC.drag={ id:e.pointerId, type:hit.type, i:hit.i, start:cloneQ(SC.quad), p0:p };
+    canvas.style.cursor='grabbing';
+    scanRender();
+  }
+  function scanDragTo(p){
+    const dg=SC.drag, W=canvas.width, H=canvas.height, q=cloneQ(dg.start);
+    let dx=p.x-dg.p0.x, dy=p.y-dg.p0.y;
+    if(dg.type==='c'){ // 모서리: 손잡이가 보이던 자리(사진 안)에서부터 따라옴
+      const s=scanIn(dg.start[dg.i]);
+      q[dg.i]={ x:Math.max(0,Math.min(W,s.x+dx)), y:Math.max(0,Math.min(H,s.y+dy)) };
+    } else {            // 변: 두 끝을 같이 옮김. 사진 밖으로 더 나가지는 않게(이미 밖에 있던 점은 제자리까지)
+      const idx=[dg.i,(dg.i+1)%4];
+      idx.forEach(k=>{ const s=dg.start[k]; dx=Math.max(-Math.max(0,s.x),Math.min(Math.max(0,W-s.x),dx)); dy=Math.max(-Math.max(0,s.y),Math.min(Math.max(0,H-s.y),dy)); });
+      idx.forEach(k=>{ q[k].x=dg.start[k].x+dx; q[k].y=dg.start[k].y+dy; });
+    }
+    if(!quadOK(q, Math.max(12,Math.min(W,H)*0.03), 0.12)) return;  // 뒤집히거나 너무 납작해지면 멈춤
+    SC.quad=q; SC.note='manual';
+    scanRender(); scanPreviewSoon();
+  }
+  function scanDragEnd(){ SC.drag=null; canvas.style.cursor='grab'; scanCache(); scanChanged(); }
+  function scanHover(p){ if(SC.quad && !SC.busy) canvas.style.cursor = scanHit(p,'mouse') ? 'grab' : 'default'; }
+
+  // ---- 미리보기 · 안내 ----
+  function scanPreviewSoon(){ if(!SC.pvRaf) SC.pvRaf=requestAnimationFrame(scanPreviewNow); }
+  function scanPreviewNow(){
+    SC.pvRaf=0;
+    const box=$('scanPreviewBox'), pv=$('scanPreview'), info=$('scanOutInfo');
+    if(S.mode!=='scan' || !S.loaded || !SC.quad){
+      box.classList.add('empty'); info.textContent='';
+      box.dataset.empty = !S.loaded ? '사진을 불러오면 스캔 결과가 여기에 보여요' : SC.note==='applied' ? '스캔을 적용했어요. 오른쪽 사진이 결과예요.' : '모서리를 잡으면 스캔 결과가 여기에 보여요';
+      return;
+    }
+    try{
+      const sig=scanSig();
+      if(!SC.pvSrc || SC.pvSig!==sig || !SC.pvSrc.width){ // 미리보기용으로 줄인 사진(같은 단계에선 다시 안 만듦)
+        const k=Math.min(1, 900/Math.max(canvas.width,canvas.height));
+        const c=SC.pvSrc||document.createElement('canvas'); c.width=Math.max(2,Math.round(canvas.width*k)); c.height=Math.max(2,Math.round(canvas.height*k));
+        const g=c.getContext('2d',{willReadFrequently:true}); g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high';
+        g.clearRect(0,0,c.width,c.height); g.drawImage(canvas,0,0,c.width,c.height);
+        SC.pvSrc=c; SC.pvSig=sig; SC.pvK=c.width/canvas.width;
+      }
+      const k=SC.pvK, o=scanOrdered(), q=o.map(p=>({x:p.x*k, y:p.y*k}));
+      const sz=scanOutSize(q, SC.pvSrc.width, SC.pvSrc.height, 520);
+      const out=scanEnhance(warpScaled(SC.pvSrc, q, sz), true);
+      pv.width=out.width; pv.height=out.height; pv.getContext('2d').drawImage(out,0,0); out.width=out.height=0;
+      box.classList.remove('empty');
+      const hk=scanHiScale(), full=scanOutSize(o.map(p=>({x:p.x*hk, y:p.y*hk})), canvas.width*hk, canvas.height*hk, SCAN_CAP());
+      info.textContent=full.w+' × '+full.h+' px';
+      info.title = hk>1 ? '원본 해상도로 펴서 저장해요' : '';
+    }catch(err){ console.warn('scan preview failed', err); box.classList.add('empty'); box.dataset.empty='미리보기를 만들지 못했어요'; }
+  }
+  function scanUI(){
+    const on=!!(S.loaded && SC.quad && S.mode==='scan');
+    $('scanApply').disabled=!(S.loaded && SC.quad);
+    $('scanBarApply').hidden=!on;
+    $('scanInkField').style.display = SC.fx==='none' ? 'none' : 'block';
+    $('scanStatus').innerHTML =
+      !S.loaded ? '사진을 불러오면 문서의 네 모서리를 자동으로 찾아요.' :
+      SC.note==='applied' ? '<b>스캔을 적용했어요.</b> 마음에 들지 않으면 <b>Ctrl+Z</b>로 되돌려 모서리·화질을 다시 맞출 수 있어요.' :
+      SC.note==='found' ? '<b>문서 모서리를 자동으로 찾았어요.</b> 어긋난 곳은 사진 위의 동그란 점을 끌어 맞추세요.'+(SC.quad && SC.quad.some(scanIsOut) ? ' <b>노란 점</b>은 귀퉁이가 사진 밖으로 잘린 곳이에요. 잘린 부분은 흰색으로 채워져요.' : '') :
+      SC.note==='miss' ? '<b>모서리를 자동으로 찾지 못했어요.</b> 사진 위의 동그란 점 네 개를 끌어 문서 귀퉁이에 맞춰 주세요.' :
+      SC.note==='full' ? '사진 전체를 문서로 잡았어요. 동그란 점을 끌어 범위를 줄일 수 있어요.' :
+      '동그란 점은 모서리를, 변 가운데 막대는 한 변 전체를 옮겨요. 끄는 동안 <b>돋보기</b>로 크게 보여요.';
+  }
+  function scanChanged(){ scanUI(); scanRender(); scanPreviewSoon(); }
+  function scanCache(){ if(!SC.quad) return; SC.cacheSig=scanSig(); SC.cacheQuad=cloneQ(SC.quad); SC.cacheRot=SC.rot; SC.cacheNote=SC.note; }
+  function scanAutoDetect(manual){
+    if(!S.loaded) return;
+    let r=null;
+    try{ r=scanDetect(canvas); }catch(err){ console.warn('scan detect failed', err); }
+    SC.rot=0;
+    if(r && r.found){ SC.quad=r.quad; SC.note='found'; if(manual) toast('문서 모서리를 다시 찾았어요','ok'); }
+    else { SC.quad=scanFullQuad(0.05); SC.note='miss'; if(manual) toast('모서리를 자동으로 찾지 못했어요. 점을 끌어 직접 맞춰 주세요','error'); }
+    scanCache(); scanChanged();
+  }
+  // 문서 스캔 메뉴에 들어오거나, 그 안에서 사진이 바뀌었을 때(새 사진·되돌리기·초기화)
+  function scanRefresh(){
+    SC.drag=null;
+    if(S.mode!=='scan') return;
+    canvas.style.cursor='default';
+    if(!S.loaded){ SC.quad=null; scanChanged(); return; }
+    const sig=scanSig();
+    if(SC.cacheSig===sig && SC.cacheQuad){ SC.quad=cloneQ(SC.cacheQuad); SC.rot=SC.cacheRot; SC.note=SC.cacheNote; scanChanged(); } // 맞춰 둔 모서리 그대로
+    else if(SC.resultSig===sig){ SC.quad=null; SC.note='applied'; scanChanged(); }                                              // 이미 스캔한 결과
+    else scanAutoDetect(false);
+  }
+  function scanLeave(){
+    SC.drag=null; canvas.style.cursor='';
+    octx2.clearRect(0,0,overlay.width,overlay.height);
+    $('scanBarApply').hidden=true;
+  }
+  async function scanApply(){
+    if(!S.loaded){ toast('먼저 이미지를 불러오세요','error'); return; }
+    if(!SC.quad || SC.busy) return;
+    SC.busy=true; SC.drag=null;
+    showLoading('문서를 반듯하게 펴는 중…');
+    await new Promise(r=>setTimeout(r,40));
+    let hi=null;
+    try{
+      const sig0=scanSig();
+      scanCache();
+      hi=await loadHiRes(isMobileLike()?3000:5000);
+      if(scanSig()!==sig0 || !SC.quad) throw new Error('changed'); // 기다리는 사이 사진이 바뀜
+      const src=hi||canvas, k=src.width/canvas.width;
+      const q=scanOrdered().map(p=>({x:p.x*k, y:p.y*k}));
+      const sz=scanOutSize(q, src.width, src.height, SCAN_CAP());
+      let out=warpScaled(src, q, sz);
+      if(hi){ hi.width=hi.height=0; hi=null; }
+      out=scanEnhance(out, false);
+      canvas.width=out.width; canvas.height=out.height;
+      ctx.clearRect(0,0,out.width,out.height); ctx.drawImage(out,0,0); out.width=out.height=0;
+      SC.quad=null; SC.note='applied'; S.cropRect=null;
+      syncOverlay(); rebuildBaseline(); pushHistory();
+      SC.resultSig=scanSig();
+      fitToScreen(); updateSizeInfo(); scheduleEstimate();
+      scanChanged();
+      hideLoading();
+      toast('문서를 스캔했어요 ('+canvas.width+'×'+canvas.height+(k>1?' · 원본 해상도':'')+') · Ctrl+Z로 되돌려 다시 맞출 수 있어요','ok');
+    }catch(err){
+      if(hi){ hi.width=hi.height=0; }
+      hideLoading();
+      if(!(err && err.message==='changed')){ console.warn('scan apply failed', err); toast('문서를 펴는 중 문제가 생겼어요. 사진 크기를 줄인 뒤 다시 해 보세요.','error'); }
+    }
+    SC.busy=false;
+  }
+  // 화질 선택은 다음에도 기억
+  function scanPrefSave(){ try{ localStorage.setItem('ssScan', JSON.stringify({fx:SC.fx, ink:+$('scanInk').value, sharp:$('scanSharp').checked})); }catch(e){} }
+  function scanSetFx(fx){
+    SC.fx=fx;
+    document.querySelectorAll('#scanFx .tool').forEach(x=> x.classList.toggle('active', x.dataset.scanfx===fx));
+  }
+  (function(){
+    try{
+      const v=JSON.parse(localStorage.getItem('ssScan')||'null');
+      if(v){ if(['color','mono','soft','none'].indexOf(v.fx)>=0) scanSetFx(v.fx); if(v.ink>=0 && v.ink<=100){ $('scanInk').value=v.ink; $('scanInkVal').textContent=$('scanInk').value; } if(typeof v.sharp==='boolean') $('scanSharp').checked=v.sharp; }
+    }catch(e){}
+  })();
+  document.querySelectorAll('#scanFx .tool').forEach(b=> b.addEventListener('click', ()=>{ scanSetFx(b.dataset.scanfx); scanPrefSave(); scanChanged(); }));
+  $('scanInk').addEventListener('input', ()=>{ $('scanInkVal').textContent=$('scanInk').value; scanPreviewSoon(); });
+  $('scanInk').addEventListener('change', scanPrefSave);
+  $('scanSharp').addEventListener('change', ()=>{ scanPrefSave(); scanPreviewSoon(); });
+  $('scanRatio').addEventListener('change', scanPreviewSoon);
+  $('scanRotL').addEventListener('click', ()=>{ if(!SC.quad) return; SC.rot=(SC.rot+3)%4; scanCache(); scanChanged(); });
+  $('scanRotR').addEventListener('click', ()=>{ if(!SC.quad) return; SC.rot=(SC.rot+1)%4; scanCache(); scanChanged(); });
+  $('scanAuto').addEventListener('click', ()=>{ if(!S.loaded){ toast('먼저 이미지를 불러오세요','error'); return; } scanAutoDetect(true); });
+  $('scanFull').addEventListener('click', ()=>{
+    if(!S.loaded){ toast('먼저 이미지를 불러오세요','error'); return; }
+    SC.quad=scanFullQuad(0); SC.rot=0; SC.note='full'; scanCache(); scanChanged();
+  });
+  $('scanApply').addEventListener('click', scanApply);
+  $('scanBarApply').addEventListener('click', scanApply);
+  scanUI();
 
 
   $('sizePreset').addEventListener('change', ()=>{
@@ -5037,7 +5957,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
         if(bgMode!=='none' && $('batchTrim').checked) out=trimCanvas(c, Math.round(Math.max(c.width,c.height)*0.01));
         let faces=-1;
         if(faceMode!=='none'){
-          const dets=detectFacesTiled(out); faces=dets.length;
+          const dets=await detectFacesTiled(out, faceSens(), true); faces=dets.length;
           if(faces){
             const fx=document.createElement('canvas'), long=Math.max(out.width,out.height);
             makeEffect(fx, out, faceMode, faceMode==='blur' ? Math.max(12,Math.round(long/70)) : Math.max(10,Math.round(long/55)), $('solidColor').value);
@@ -5415,7 +6335,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
 (function(){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
-  var TOOL_NAMES = {bg:'배경 지우기', mosaic:'모자이크', crop:'자르기·회전', resize:'크기·여백', adjust:'밝기·색 보정', draw:'그리기·글씨', sign:'서명·도장', export:'저장·내보내기'};
+  var TOOL_NAMES = {bg:'배경 지우기', mosaic:'모자이크', crop:'자르기·회전', resize:'크기·여백', scan:'문서 스캔', adjust:'밝기·색 보정', draw:'그리기·글씨', sign:'서명·도장', export:'저장·내보내기'};
   var TIPS = {
     'bg:wand':'사진에서 지울 배경을 누르면 비슷한 색이 한 번에 지워져요',
     'bg:erase':'지울 곳을 문질러 지워요 · 스페이스바를 누르고 끌면 화면 이동',
@@ -5423,6 +6343,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
     'mosaic':'가릴 곳을 문지르거나 끌어서 고르세요',
     'crop':'남길 영역을 끌어서 고른 뒤 Enter 또는 영역 옆 [자르기]로 잘라요 · Esc 취소',
     'resize':'왼쪽에서 배율을 고르거나 여백·테두리를 정해 적용하세요',
+    'scan':'동그란 점을 끌어 문서 네 모서리에 맞춘 뒤 Enter 또는 [스캔 적용] · 끄는 동안 돋보기로 크게 보여요',
     'adjust':'슬라이더를 움직이면 바로 미리 보여요 · 학습지·칠판 사진은 [문서·칠판 사진 깨끗하게]',
     'draw':'사진 위에서 끌어서 그리세요 · 글씨·번호는 누른 자리에 들어가요',
     'sign':'목록에서 서명을 고르고 끌어서 옮긴 뒤 Enter로 찍어요 · 더블클릭하면 그 자리에 바로',
