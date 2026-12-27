@@ -1196,6 +1196,23 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* 화면 캡처 */
+.cap-ic{width:24px;height:24px;fill:none;stroke:var(--ss-accent);stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
+#capList [hidden],#capWhen [hidden]{display:none}
+.cap-label{margin:0 0 var(--ss-2);font-size:var(--ss-fs-ui);font-weight:var(--ss-w-strong)}
+.cap-note{margin:var(--ss-3) 0 0;font-size:var(--ss-fs-ui);line-height:1.6;color:var(--ss-t2)}
+#capPick{padding-bottom:var(--ss-4)}
+.cap-wait{padding:var(--ss-4) 0 var(--ss-6);text-align:center}
+.cap-count{margin:0;font-size:40px;font-weight:var(--ss-w-title);line-height:1.3;color:var(--ss-accent);font-variant-numeric:tabular-nums}
+.modal-backdrop.cap-hide{visibility:hidden}
+.cap-video{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none}
+.modal-card.cap-area{display:flex;flex-direction:column;width:min(1280px,96vw);height:calc(100dvh - 48px);overflow:hidden}
+.cap-area-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--ss-2);margin-bottom:var(--ss-3)}
+.cap-size{min-height:1.4em;font-size:var(--ss-fs-ui);color:var(--ss-t2);font-variant-numeric:tabular-nums}
+.cap-view{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;border-radius:var(--ss-r-2);background:var(--ss-s2)}
+.cap-pic{position:relative;overflow:hidden;line-height:0;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+.cap-sel{position:absolute;box-sizing:border-box;border:2px solid #fff;outline:1px solid var(--ss-accent);box-shadow:0 0 0 9999px rgba(0,0,0,.5);cursor:move}
 </style>
 </head>
 <body class="ss-root">
@@ -1220,7 +1237,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
   <div class="ss-rail__group"><p class="ss-rail__label">사진</p>
     <button class="ss-rail__item" id="newBtn" type="button" title="사진 열기 · 다른 사진으로 바꾸기"><span data-ss-icon="open"></span><span class="rail-txt">사진 열기</span></button>
     <button class="ss-rail__item" id="batchModeBtn" type="button" title="여러 장을 한꺼번에 처리하고 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="14" height="14" rx="2"/><path d="M3 17V5a2 2 0 0 1 2-2h12"/><path d="m10 15 2.5-3 2 2.4L16 12l3 4"/></svg><span class="rail-txt">여러 장 한 번에</span></button>
-    <button class="ss-rail__item" id="captureBtn" type="button" data-ss-desktop="capture.screen" data-ss-why="화면 잡아 가져오기는 설치판(윈도우·맥)에서 쓸 수 있어요."><svg class="pl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4z M9 20h6 M12 16v4 M9 9v-1h1 M14 8h1v1 M15 12v1h-1 M10 13H9v-1"/></svg><span class="rail-txt">화면 잡기</span></button>
+    <button class="ss-rail__item" id="captureBtn" type="button" title="화면·창·영역을 캡처해 바로 편집하기 (단축키 C)" aria-haspopup="dialog"><svg class="pl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5h3 M17 5h3v3 M20 16v3h-3 M7 19H4v-3 M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg><span class="rail-txt">화면 캡처</span><span class="ss-kbd key">C</span></button>
   </div>
   <div class="ss-rail__group"><p class="ss-rail__label">지우고 가리기</p>
     <button class="tab ss-rail__item active" type="button" data-tab="bg" title="배경 지우기 (단축키 1)" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg><span class="rail-txt">배경 지우기</span><span class="ss-kbd key">1</span></button>
@@ -1958,6 +1975,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
           <p class="ss-t-cap">여러 장을 고르면 <b>여러 장 한 번에</b> 창이 열려요.</p>
         </div>
         <div class="empty-more">
+          <button class="btn ghost" id="emptyCapBtn" type="button" title="화면·창·영역을 캡처해 바로 편집하기 (C)" aria-haspopup="dialog" hidden><svg class="pl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5h3 M17 5h3v3 M20 16v3h-3 M7 19H4v-3 M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg>화면 캡처</button>
           <button class="btn ghost" id="emptySignBtn" type="button" title="그리기·글씨·도장으로 서명을 만들어 투명 PNG 파일로 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284"/><path d="M3 21h18"/></svg>서명·도장 PNG 만들기</button>
         </div>
       </div>
@@ -2069,6 +2087,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
       <div>
         <div class="group-title">편집 도구</div>
         <ul class="help-list">
+          <li><b>화면 캡처</b> — 영역·전체 화면·창·브라우저 탭을 캡처해 바로 편집하기. 몇 초 뒤에 찍을지 고를 수 있어요. 공유 알림 막대가 함께 찍히면 <b>영역 골라 캡처</b>로 빼 주세요(휴대폰에서는 쓸 수 없어요)</li>
           <li><b>배경 지우기</b> — AI 자동 제거, 테두리 단색 배경 제거, 색으로·손으로 지우기, 되살리기, 가장자리 다듬기(안쪽으로 깎기·부드럽게)</li>
           <li><b>모자이크</b> — 흐림·네모 픽셀·동그라미·단색으로 가리기, 사진 속 얼굴 자동 가리기(잘못 잡힌 곳은 눌러 빼고 놓친 얼굴은 눌러 더하기)</li>
           <li><b>자르기·회전</b> — 비율 고정 자르기, 90° 회전, 좌우·상하 뒤집기</li>
@@ -2089,6 +2108,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
           <tr><td><kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>다시 실행</td></tr>
           <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>PNG로 바로 저장</td></tr>
           <tr><td><kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>복사한 사진 붙여넣기</td></tr>
+          <tr><td><kbd>C</kbd></td><td>화면 캡처</td></tr>
           <tr><td><kbd>1</kbd>~<kbd>9</kbd></td><td>편집 도구 바꾸기</td></tr>
           <tr><td><kbd>H</kbd></td><td>한 일 목록(기록) 열기·닫기</td></tr>
           <tr><td><kbd>[</kbd></td><td>편집 도구 레일 접기·펼치기</td></tr>
@@ -2251,6 +2271,61 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
     </div>
     <div class="modal-actions">
       <button class="btn" id="sendCloseBtn" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 화면 캡처 -->
+<div class="modal-backdrop" id="capModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="capTitle">
+    <div class="modal-head">
+      <div class="modal-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5h3 M17 5h3v3 M20 16v3h-3 M7 19H4v-3"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <div>
+        <h2 class="modal-title" id="capTitle">화면 캡처</h2>
+        <p class="modal-desc" id="capDesc">캡처한 화면이 바로 편집 화면에 열려요.</p>
+      </div>
+    </div>
+    <div id="capPick">
+      <div class="send-list" id="capList">
+        <button class="send-row" type="button" data-cap="area"><svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4 M16 4h4v4 M20 16v4h-4 M8 20H4v-4 M9 12h6 M12 9v6"/></svg><span><b>영역 골라 캡처</b><small>화면을 캡처한 뒤 필요한 곳만 끌어서 골라요</small></span><span data-ss-icon="chevron"></span></button>
+        <button class="send-row" type="button" data-cap="screen"><svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3z M9 20h6 M12 16v4"/></svg><span><b>전체 화면</b><small>모니터에 보이는 그대로</small></span><span data-ss-icon="chevron"></span></button>
+        <button class="send-row" type="button" data-cap="window"><svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z M4 9h16 M7 7h.01 M10 7h.01"/></svg><span><b>창 하나</b><small>한글, 파워포인트 같은 프로그램 창만</small></span><span data-ss-icon="chevron"></span></button>
+        <button class="send-row" type="button" data-cap="tab"><svg class="cap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V8h3l1.5-3h6L15 8h6v11z"/></svg><span><b>브라우저 탭</b><small>열어 둔 다른 웹페이지의 보이는 부분</small></span><span data-ss-icon="chevron"></span></button>
+      </div>
+      <p class="cap-label" id="capWhenLabel">언제 찍을까요?</p>
+      <div class="seg" id="capWhen" role="group" aria-labelledby="capWhenLabel">
+        <button type="button" data-when="0" aria-pressed="false">바로</button>
+        <button type="button" data-when="3" aria-pressed="true" class="active">3초 뒤</button>
+        <button type="button" data-when="5" aria-pressed="false">5초 뒤</button>
+        <button type="button" data-when="10" aria-pressed="false">10초 뒤</button>
+        <button type="button" data-when="key" aria-pressed="false" id="capWhenKey" hidden>단축키로</button>
+      </div>
+      <p class="cap-note" id="capNote"></p>
+      <p class="cap-note">이미 캡처한 그림은 이 창을 닫고 <span class="ss-kbd" data-mod>Ctrl</span> + <span class="ss-kbd">V</span>로 붙여넣으면 열려요.</p>
+    </div>
+    <div class="cap-wait" id="capWait" hidden>
+      <p class="cap-count" id="capCount" role="status"></p>
+      <p class="cap-note" id="capWaitNote"></p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" id="capCloseBtn" type="button">닫기</button>
+      <button class="btn primary" id="capNowBtn" type="button" hidden>지금 찍기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 캡처한 화면에서 영역 고르기 -->
+<div class="modal-backdrop" id="capAreaModal" aria-hidden="true">
+  <div class="modal-card cap-area" role="dialog" aria-modal="true" aria-labelledby="capAreaTitle">
+    <div class="cap-area-head">
+      <h2 class="modal-title" id="capAreaTitle">편집할 곳을 끌어서 고르세요</h2>
+      <span class="cap-size" id="capSize" role="status"></span>
+    </div>
+    <div class="cap-view" id="capView"><div class="cap-pic" id="capPic"><canvas id="capCanvas" aria-label="캡처한 화면"></canvas><div class="cap-sel" id="capSel" hidden></div></div></div>
+    <div class="modal-actions">
+      <button class="btn" id="capAreaCancel" type="button">취소</button>
+      <button class="btn" id="capAreaAll" type="button">전체로 편집</button>
+      <button class="btn primary" id="capAreaOk" type="button" disabled>고른 곳만 편집</button>
     </div>
   </div>
 </div>
@@ -2434,6 +2509,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
   /* 안내 창이 열려 있는 동안 도구 단축키가 뒤에서 움직이지 않게 한다(Esc로 닫기는 그대로 된다) */
   w.addEventListener('keydown', function (e) { if (document.querySelector('dialog.ssn[open]')) e.stopImmediatePropagation(); }, true);
   w.SongsamNews.init({ id: 'image', name: '송쌤과학 포토랩', versions: [
+    { v: '4.1.0', d: '2026-12-27', t: '화면을 캡처해 바로 고칠 수 있어요', items: [['새로', '전체 화면·창·브라우저 탭을 캡처해 바로 편집해요'], ['새로', '캡처한 화면에서 필요한 곳만 골라 열 수 있어요'], ['새로', '3초·5초·10초 뒤에 찍을 수 있어요']] },
     { v: '4.0.1', d: '2026-12-26', t: '달라진 점을 바로 볼 수 있어요', items: [['새로', '무엇이 바뀌었는지 이 창에서 알려 줘요'], ['바뀜', '「배경 지우기」 이름을 창마다 같게 맞췄어요'], ['바뀜', '글자 사이를 넓혀 읽기 편해졌어요']] },
     { v: '4.0.0', d: '2026-12-26', t: '이름과 화면을 새로 바꿨어요', items: [['바뀜', '「이미지 편집기」의 새 이름은 「포토랩」이에요'], ['새로', '자주 쓰는 크기에 한 번에 맞출 수 있어요'], ['새로', '접었다 편 문서도 반듯하게 펴 줘요'], ['새로', 'PDF랩·모션랩으로 사진을 바로 보내요']] },
     { v: '11월', d: '2026-11-25', t: '문서 스캔이 생겼어요', items: [['새로', '찍은 문서를 스캔한 것처럼 펴고 또렷하게 해요'], ['바뀜', '단체 사진에서 얼굴을 더 잘 찾아요']] },
@@ -2768,7 +2844,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
     setTimeout(()=>{
       try{
         const a = analyzePhoto(canvas);
-        if(a && (a.mean<105 || a.mean>170 || a.std<48 || a.sat<0.22)){
+        if(a && !/^화면 캡처_/.test(S.fileName||'') && (a.mean<105 || a.mean>170 || a.std<48 || a.sat<0.22)){
           toast('이 사진은 [밝기·색 보정]의 추천 보정으로 더 좋아질 수 있어요','ok');
         }
       }catch(e){}
@@ -7842,22 +7918,6 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
   }
 
   // ---- 6) 설치판 연결 지점 ----
-  // 화면 잡아 가져오기: 설치판이 고른 화면을 다음 한 번의 getDisplayMedia에 넘겨 준다
-  $('captureBtn').addEventListener('click', async ()=>{
-    if(!hostHas('capture.screen')) return;
-    const r=await HOST.capture.choose({ types:['screen','window'] });
-    if(!r || !r.ok){ if(r && r.error!=='cancelled') toast(r.message||'화면을 고르지 못했어요','error'); return; }
-    try{
-      const stream=await navigator.mediaDevices.getDisplayMedia({ video:true, audio:false });
-      const v=document.createElement('video'); v.srcObject=stream; v.muted=true; await v.play();
-      await new Promise(res=>setTimeout(res,250));
-      const c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0);
-      stream.getTracks().forEach(t=>t.stop());
-      const blob=await canvasToBlob(c,'image/png'); c.width=c.height=0;
-      if(!blob) throw new Error('no frame');
-      await loadFileSafe(new File([blob], '화면 잡기_'+stampNow()+'.png', { type:'image/png' }));
-    }catch(e){ console.warn('capture failed', e); toast('화면을 가져오지 못했어요','error'); }
-  });
   // 그래픽 칩으로 빠르게: 켜 두면 AI 배경 지우기가 그래픽 칩과 큰 모델을 쓴다(aiRemoveCanvas가 S.aiGpu를 봄)
   $('gpuBtn').addEventListener('click', ()=>{
     if(!hostHas('image.gpu')) return;
@@ -7870,6 +7930,232 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
   sizeRender(); batchGoSync();
   window.PhotoLab = { version:APP_VERSION, refineAlpha, drawFitInto };
   if(UI) UI.link.ready({ tool:'image', version:APP_VERSION, accepts:['image/'] });
+
+  // ============================================================
+  //  화면 캡처 — 영역 · 전체 화면 · 창 · 탭을 잡아 바로 편집 화면에 연다
+  //  웹판: 브라우저의 화면 고르기 창(getDisplayMedia). 설치판: 앱의 고르기 창이 다음 한 번의 getDisplayMedia에 넘겨 준다.
+  //  단축키로 찍기(capture.hotkey)는 설치판에서만 보인다. 잡은 화면은 밖으로 보내지 않는다.
+  // ============================================================
+  const CAP={ stream:null, video:null, run:0, mode:'', when:'3', wake:null, canvas:null, sel:null, drag:null, title:'', offBus:null };
+  const CAP_MAC=/Mac/.test(navigator.platform||'');
+  const CAP_PHONE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);      // 창이 좁은 컴퓨터는 캡처할 수 있다
+  const CAP_KEY='CommandOrControl+Shift+X', CAP_KEY_TXT=CAP_MAC ? '⌘ + Shift + X' : 'Ctrl + Shift + X';
+  const capHost=()=> hostHas('capture.screen');
+  const capCan=()=> capHost() || (!!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) && !CAP_PHONE);
+  const capSleep=ms=> new Promise(r=>setTimeout(r,ms));
+
+  function capWhenSet(v, save){
+    if(v==='key' && !hostHas('capture.hotkey')) v='3';
+    if(!document.querySelector('#capWhen [data-when="'+v+'"]')) v='3';
+    CAP.when=v;
+    document.querySelectorAll('#capWhen button').forEach(b=>{ const on=b.dataset.when===v; b.classList.toggle('active',on); b.setAttribute('aria-pressed',on?'true':'false'); });
+    $('capNote').textContent = v==='0' ? '고르자마자 찍어요. 전체 화면을 고르면 이 화면이 찍힐 수 있어요.'
+      : v==='key' ? '화면을 고른 뒤 원하는 순간에 '+CAP_KEY_TXT+'를 누르면 찍어요.'
+      : '화면을 고른 뒤 '+v+'초 동안 찍을 화면을 앞에 띄워 두세요.';
+    if(save) lsSet('ssCapWhen', v);
+  }
+  function capStep(wait){
+    $('capPick').hidden=wait; $('capWait').hidden=!wait; $('capNowBtn').hidden=!wait;
+    $('capCloseBtn').textContent=wait?'취소':'닫기';
+    $('capDesc').textContent=wait?'찍을 화면을 앞에 띄워 주세요.':'캡처한 화면이 바로 편집 화면에 열려요.';
+  }
+  function capTitle(t){ if(t){ if(!CAP.title) CAP.title=document.title; document.title=t; } else if(CAP.title){ document.title=CAP.title; CAP.title=''; } }
+  function capStop(){
+    CAP.run++;
+    if(CAP.stream) CAP.stream.getTracks().forEach(t=>t.stop());
+    if(CAP.video){ CAP.video.srcObject=null; CAP.video.remove(); }
+    CAP.stream=CAP.video=null;
+    if(CAP.offBus){ CAP.offBus(); CAP.offBus=null; }
+    if(CAP.wake){ const w=CAP.wake; CAP.wake=null; w(false); }
+  }
+  function capClose(){ capStop(); capTitle(''); closeModal('capModal'); $('capModal').classList.remove('cap-hide'); capStep(false); }
+  async function capOpen(){
+    if(!capCan()){ toast('이 기기의 브라우저는 화면 캡처를 할 수 없어요. 기기에서 캡처한 뒤 사진 열기로 불러와 주세요.','error'); return; }
+    if(document.querySelector('.modal-backdrop.show')) return;
+    document.documentElement.removeAttribute('data-ss-open');
+    capStep(false); openModal('capModal');
+  }
+
+  // 지금 보이는 한 장면. 이 탭이 뒤로 가 있어도 되는 grabFrame을 먼저 쓰고, 안 되면 재생 중인 영상에서 뜬다
+  async function capFrame(){
+    const c=document.createElement('canvas'), track=CAP.stream.getVideoTracks()[0];
+    if(window.ImageCapture){
+      try{
+        const bmp=await Promise.race([ new ImageCapture(track).grabFrame(), capSleep(1200).then(()=>null) ]);
+        if(bmp && bmp.width){ c.width=bmp.width; c.height=bmp.height; c.getContext('2d').drawImage(bmp,0,0); bmp.close(); return c; }
+      }catch(e){}
+    }
+    const v=CAP.video;
+    for(let i=0;i<30 && !(v.videoWidth && v.readyState>=2);i++) await capSleep(100);
+    if(!v.videoWidth) throw new Error('no frame');
+    c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0);
+    return c;
+  }
+  // 찍을 때까지 기다린다: true = 찍기, false = 그만두기
+  async function capWaitShot(run){
+    if(CAP.when==='0') return true;
+    capStep(true);
+    try{ $('capNowBtn').focus({preventScroll:true}); }catch(e){}
+    const woke=new Promise(r=>{ CAP.wake=r; });
+    if(CAP.when==='key'){
+      const r=await HOST.capture.hotkey('shot', CAP_KEY);
+      if(run!==CAP.run){ HOST.capture.hotkey('shot', null); return false; }
+      const off=HOST.bus.on(m=>{ if(m && m.type==='ss:hotkey' && m.payload && m.payload.name==='shot' && CAP.wake){ const w=CAP.wake; CAP.wake=null; w(true); } });
+      CAP.offBus=()=>{ if(typeof off==='function') off(); HOST.capture.hotkey('shot', null); };
+      $('capCount').textContent = r && r.ok ? CAP_KEY_TXT : '준비됐어요';
+      $('capWaitNote').textContent = r && r.ok ? '다른 프로그램을 쓰는 중에도 이 단축키를 누르면 찍어요.' : ((r && r.message) || '단축키를 쓸 수 없어요.')+' [지금 찍기]를 눌러 주세요.';
+      return woke;
+    }
+    $('capWaitNote').textContent='시간이 되면 저절로 찍어요. 찍은 뒤 이 화면으로 돌아오세요.';
+    const end=performance.now()+CAP.when*1000;
+    for(;;){
+      const left=Math.ceil((end-performance.now())/1000);
+      if(left<=0) return true;
+      $('capCount').textContent=left+'초'; capTitle(left+'초 뒤 캡처');
+      const w=await Promise.race([ woke, capSleep(Math.max(30, (end-performance.now())-(left-1)*1000)) ]);
+      if(w!==undefined) return w;
+    }
+  }
+  async function capStart(mode){
+    if(CAP.stream || CAP.busy) return;
+    CAP.busy=true;
+    let run=0;
+    try{
+      if(hasUnsaved()){
+        const yes=await ask('편집 중인 사진을 바꿀까요?','저장하지 않은 편집 내용이 있어요. 캡처한 화면을 열면 지금 편집과 되돌리기 기록이 사라집니다.','캡처하기');
+        if(!yes) return;
+      }
+      CAP.mode=mode; run=++CAP.run;
+      const wantWin=mode==='window';
+      if(capHost()){
+        const r=await HOST.capture.choose({ types:[wantWin?'window':'screen'] });
+        if(!r || !r.ok){ if(r && r.error!=='cancelled') toast(r.message||'화면을 고르지 못했어요','error'); return; }
+      }
+      if(run!==CAP.run) return;
+      const opt={ video:{ displaySurface: wantWin?'window':mode==='tab'?'browser':'monitor', cursor:'never' }, audio:false };
+      if(!capHost()){
+        Object.assign(opt, { selfBrowserSurface:'exclude', surfaceSwitching:'exclude', monitorTypeSurfaces:'include' });
+        // 바로 찍을 때는 고른 창·탭으로 넘어가지 않고 이 화면에 머문다
+        if(window.CaptureController){ try{ const cc=new CaptureController(); if(CAP.when==='0' && cc.setFocusBehavior) cc.setFocusBehavior('no-focus-change'); opt.controller=cc; }catch(e){} }
+      }
+      const stream=await navigator.mediaDevices.getDisplayMedia(opt);
+      if(run!==CAP.run){ stream.getTracks().forEach(t=>t.stop()); return; }
+      CAP.stream=stream;
+      const v=document.createElement('video'); v.muted=true; v.playsInline=true; v.className='cap-video'; v.srcObject=stream; document.body.appendChild(v); CAP.video=v;
+      v.play().catch(()=>{});
+      stream.getVideoTracks()[0].addEventListener('ended', ()=>{ if(run===CAP.run){ capClose(); toast('화면 공유가 멈춰서 캡처하지 않았어요','error'); } });
+      if(!await capWaitShot(run) || run!==CAP.run) return;
+      $('capModal').classList.add('cap-hide');           // 이 창이 함께 찍히지 않게 잠깐 숨긴다
+      await capSleep(350);
+      if(run!==CAP.run) return;
+      const c=await capFrame();
+      if(run!==CAP.run) return;
+      capClose();
+      try{ window.focus(); }catch(e){}
+      if(mode==='area') capAreaOpen(c); else await capEdit(c);
+    }catch(e){
+      if(run && run!==CAP.run) return;
+      capStop(); capTitle(''); $('capModal').classList.remove('cap-hide'); capStep(false);
+      const sys=/system/i.test(e && e.message || '');
+      if(e && e.name==='NotAllowedError' && !sys) return;        // 고르기 창에서 취소
+      console.warn('capture failed', e);
+      toast(sys && CAP_MAC ? '맥의 시스템 설정 > 개인정보 보호 및 보안 > 화면 및 시스템 오디오 녹음에서 이 브라우저를 켜 주세요' : '화면을 가져오지 못했어요. 다시 해 보세요.','error');
+    }finally{ CAP.busy=false; }
+  }
+  // 캡처한 그림을 편집 화면에 연다. 바꿔도 되는지는 찍기 전에 이미 물었다
+  async function capEdit(c){
+    try{
+      const blob=await canvasToBlob(c,'image/png'), w=c.width, h=c.height; c.width=c.height=0;
+      if(!blob) throw new Error('no blob');
+      loadFile(new File([blob], '화면 캡처_'+stampNow()+'.png', { type:'image/png' }));
+      toast('캡처한 화면을 열었어요 · '+w+'×'+h,'ok');
+    }catch(e){ console.warn('capture open failed', e); toast('캡처한 화면을 열지 못했어요. 다시 해 보세요.','error'); }
+  }
+
+  // ---- 영역 고르기: 원본 해상도에서 잘라 글씨가 흐려지지 않게 한다 ----
+  function capAreaOpen(c){
+    CAP.canvas=c; CAP.sel=null; CAP.drag=null;
+    const k=$('capCanvas'); k.width=c.width; k.height=c.height; k.getContext('2d').drawImage(c,0,0);
+    capSelDraw(); openModal('capAreaModal'); capAreaFit();
+    capTitle('캡처했어요 · 영역을 골라 주세요');
+  }
+  function capAreaFit(){
+    if(!CAP.canvas) return;
+    const v=$('capView'), z=Math.min(1/(window.devicePixelRatio||1), v.clientWidth/CAP.canvas.width, v.clientHeight/CAP.canvas.height);
+    $('capCanvas').style.width=Math.floor(CAP.canvas.width*z)+'px'; $('capCanvas').style.height=Math.floor(CAP.canvas.height*z)+'px';
+    capSelDraw();
+  }
+  function capSelDraw(){
+    const r=CAP.sel, el=$('capSel'), on=!!(r && r.w>=4 && r.h>=4);
+    el.hidden=!r; $('capAreaOk').disabled=!on;
+    $('capSize').textContent = on ? Math.round(r.w)+' × '+Math.round(r.h) : '';
+    if(!r || !CAP.canvas) return;
+    const z=$('capCanvas').clientWidth/CAP.canvas.width;
+    el.style.left=r.x*z+'px'; el.style.top=r.y*z+'px'; el.style.width=r.w*z+'px'; el.style.height=r.h*z+'px';
+  }
+  function capPt(e){
+    const b=$('capCanvas').getBoundingClientRect(), W=CAP.canvas.width, H=CAP.canvas.height;
+    return { x:Math.max(0,Math.min(W,(e.clientX-b.left)*W/b.width)), y:Math.max(0,Math.min(H,(e.clientY-b.top)*H/b.height)) };
+  }
+  function capAreaDone(all){
+    const src=CAP.canvas, r=CAP.sel; if(!src) return;
+    let c=src;
+    if(!all){
+      if(!r || r.w<4 || r.h<4) return;
+      const x=Math.round(r.x), y=Math.round(r.y), w=Math.min(src.width-x,Math.round(r.w)), h=Math.min(src.height-y,Math.round(r.h));
+      c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(src,x,y,w,h,0,0,w,h);
+    }
+    capAreaClose(); capEdit(c);
+  }
+  function capAreaClose(){ CAP.canvas=null; CAP.sel=CAP.drag=null; const k=$('capCanvas'); k.width=k.height=0; closeModal('capAreaModal'); capTitle(''); }
+  $('capPic').addEventListener('pointerdown', e=>{
+    if(!CAP.canvas || e.button>0) return; e.preventDefault();
+    const p=capPt(e), r=CAP.sel, inside=r && p.x>r.x && p.x<r.x+r.w && p.y>r.y && p.y<r.y+r.h;
+    CAP.drag = inside ? { move:true, dx:p.x-r.x, dy:p.y-r.y } : { x:p.x, y:p.y };
+    if(!inside) CAP.sel=null;
+    try{ $('capPic').setPointerCapture(e.pointerId); }catch(err){}
+    capSelDraw();
+  });
+  $('capPic').addEventListener('pointermove', e=>{
+    const d=CAP.drag; if(!d || !CAP.canvas) return;
+    const p=capPt(e);
+    if(d.move){ const r=CAP.sel; r.x=Math.max(0,Math.min(CAP.canvas.width-r.w,p.x-d.dx)); r.y=Math.max(0,Math.min(CAP.canvas.height-r.h,p.y-d.dy)); }
+    else CAP.sel={ x:Math.min(d.x,p.x), y:Math.min(d.y,p.y), w:Math.abs(p.x-d.x), h:Math.abs(p.y-d.y) };
+    capSelDraw();
+  });
+  const capDragEnd=()=>{ if(!CAP.drag) return; CAP.drag=null; if(CAP.sel && (CAP.sel.w<4 || CAP.sel.h<4)) CAP.sel=null; capSelDraw(); };
+  $('capPic').addEventListener('pointerup', capDragEnd);
+  $('capPic').addEventListener('pointercancel', capDragEnd);
+  $('capPic').addEventListener('dblclick', ()=>{ if(CAP.sel) capAreaDone(false); });
+  window.addEventListener('resize', capAreaFit);
+  $('capAreaOk').addEventListener('click', ()=> capAreaDone(false));
+  $('capAreaAll').addEventListener('click', ()=> capAreaDone(true));
+  $('capAreaCancel').addEventListener('click', capAreaClose);
+
+  // ---- 단추와 단축키 ----
+  if(capCan()){
+    $('emptyCapBtn').hidden=false; $('capWhenKey').hidden=!hostHas('capture.hotkey');
+    if(capHost()) document.querySelector('#capList [data-cap="tab"]').hidden=true;   // 설치판에는 브라우저 탭이 없다
+  } else $('captureBtn').hidden=true;
+  capWhenSet(lsGet('ssCapWhen')||'3', false);
+  $('captureBtn').addEventListener('click', capOpen);
+  $('emptyCapBtn').addEventListener('click', capOpen);
+  $('capCloseBtn').addEventListener('click', capClose);
+  $('capNowBtn').addEventListener('click', ()=>{ if(CAP.wake){ const w=CAP.wake; CAP.wake=null; w(true); } });
+  document.querySelectorAll('#capWhen button').forEach(b=> b.addEventListener('click', ()=> capWhenSet(b.dataset.when, true)));
+  document.querySelectorAll('#capList [data-cap]').forEach(b=> b.addEventListener('click', ()=> capStart(b.dataset.cap)));
+  window.addEventListener('keydown', e=>{
+    if($('askModal').classList.contains('show')) return;
+    if(e.key==='Escape'){
+      if($('capAreaModal').classList.contains('show')) capAreaClose();
+      else if($('capModal').classList.contains('show')) capClose();
+      return;
+    }
+    const el=document.activeElement;
+    if(e.key==='Enter' && $('capAreaModal').classList.contains('show') && CAP.sel && !(kbNav && el && el.tagName==='BUTTON')){ e.preventDefault(); capAreaDone(false); return; }
+    const typing=el && (el.tagName==='INPUT' || el.tagName==='TEXTAREA' || el.tagName==='SELECT' || el.isContentEditable);
+    if(!typing && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && (e.key==='c' || e.key==='C' || e.key==='ㅊ') && capCan()){ e.preventDefault(); capOpen(); }
+  });
 
   // ---- 편집 중 실수로 창을 닫는 것 방지 ----
   window.addEventListener('beforeunload', e=>{
