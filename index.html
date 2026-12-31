@@ -1213,6 +1213,101 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
 .cap-view{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;border-radius:var(--ss-r-2);background:var(--ss-s2)}
 .cap-pic{position:relative;overflow:hidden;line-height:0;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
 .cap-sel{position:absolute;box-sizing:border-box;border:2px solid #fff;outline:1px solid var(--ss-accent);box-shadow:0 0 0 9999px rgba(0,0,0,.5);cursor:move}
+/* ── 사진 보기 ── */
+html.vw-on .ss-work,html.vw-on .ss-strip{visibility:hidden}
+html:not(.vw-on) .vw{display:none}
+.vw{position:fixed;inset:0;z-index:60;display:grid;grid-template:"bar bar bar" var(--ss-bar-h) "side main info" minmax(0,1fr) "side strip info" auto "side tools info" auto / auto minmax(0,1fr) auto;background:var(--ss-s0);overflow:hidden}
+.vw h2{font-size:var(--ss-fs-ui);font-weight:var(--ss-w-strong)}
+.vw-bar{grid-area:bar;display:flex;align-items:center;gap:var(--ss-3);padding:0 var(--ss-4) 0 var(--ss-2);background:var(--ss-s1);border-bottom:1px solid var(--ss-l1);min-width:0}
+.vw-mode{flex:none}.vw-mode>button{min-height:30px}
+.vw-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--ss-fs-ui);font-weight:var(--ss-w-label)}
+.vw-count{flex:none;font-size:var(--ss-fs-ui);color:var(--ss-t2)}
+.vw-bar .ss-btn{min-height:36px}.vw-bar .ss-btn--icon{width:36px;flex:none}
+.vw-side{grid-area:side;width:232px;display:flex;flex-direction:column;gap:var(--ss-2);padding:var(--ss-3);background:var(--ss-s1);border-right:1px solid var(--ss-l1);min-height:0;overflow:auto}
+.vw[data-side="0"] .vw-side{display:none}
+.vw-side__head,.vw-info__head{display:flex;align-items:center;justify-content:space-between;gap:var(--ss-2)}
+.vw-side__head .ss-btn{min-height:32px;padding:0 var(--ss-2)}
+.vw-side__now{padding-bottom:var(--ss-3);border-bottom:1px solid var(--ss-l1);display:grid;gap:4px;font-size:var(--ss-fs-ui)}
+.vw-side__now b{overflow-wrap:anywhere}.vw-side__now small,.vw-side__note{font-size:var(--ss-fs-cap);color:var(--ss-t2);overflow-wrap:anywhere}
+.vw-side__brand{margin-top:auto;padding-top:var(--ss-3)}
+.vw-lists{display:grid;gap:2px}
+.vw-lists li{display:flex;align-items:center;border-radius:var(--ss-r-2)}
+.vw-lists li:hover{background:var(--ss-s2)}
+.vw-lists li[aria-current="true"]{background:var(--ss-accent-soft);color:var(--ss-accent)}
+.vw-lists li>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:var(--ss-2);min-height:38px;padding:0 var(--ss-2);border:0;background:none;text-align:left;cursor:pointer;font-size:var(--ss-fs-ui);font-weight:var(--ss-w-label)}
+.vw-lists li span.n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw-lists small{color:var(--ss-t2);font-size:var(--ss-fs-cap)}
+.vw-lists .ss-btn--icon{width:30px;min-height:30px;flex:none}.vw-lists .ss-btn--icon .ss-ico{width:14px;height:14px}
+.vw-main{grid-area:main;position:relative;min-width:0;min-height:0;overflow:hidden}
+.vw-stage{position:absolute;inset:0;overflow:hidden;touch-action:none;outline:0!important;cursor:default}
+.vw-stage[data-big]{cursor:grab}.vw-stage[data-drag]{cursor:grabbing}
+.vw-stage>img,.vw-stage>canvas{position:absolute;left:0;top:0;max-width:none;user-select:none;-webkit-user-select:none}
+.vw-stage[data-alpha]>img,.vw-stage[data-alpha]>canvas{background:repeating-conic-gradient(#d9d9d6 0 25%,#fff 0 50%) 0 0/20px 20px}
+.vw-arrow{position:absolute;top:50%;translate:0 -50%;display:grid;place-items:center;width:44px;height:64px;border:1px solid var(--ss-l1);border-radius:var(--ss-r-2);background:color-mix(in srgb,var(--ss-s1) 88%,transparent);color:var(--ss-t1);cursor:pointer;z-index:2}
+.vw-arrow:hover{background:var(--ss-s1);border-color:var(--ss-l2)}.vw-arrow:disabled{opacity:0;pointer-events:none}
+.vw-arrow--l{left:var(--ss-3)}.vw-arrow--l .ss-ico{rotate:180deg}.vw-arrow--r{right:var(--ss-3)}
+.vw-msg{position:absolute;left:50%;top:50%;translate:-50% -50%;max-width:min(420px,calc(100% - 140px));text-align:center;color:var(--ss-t2)}
+.vw-crop{position:absolute;border:2px solid #fff;outline:1px solid #17181C;box-shadow:0 0 0 9999px #0009;cursor:move;z-index:1;touch-action:none}
+.vw-crop i{position:absolute;width:24px;height:24px;margin:-12px;display:grid;place-items:center}
+.vw-crop i::before{content:"";width:12px;height:12px;background:#fff;border:1px solid #17181C;border-radius:3px}
+.vw-crop i[data-h*="n"]{top:0}.vw-crop i[data-h*="s"]{bottom:0}.vw-crop i[data-h*="w"]{left:0}.vw-crop i[data-h*="e"]{right:0}
+.vw-crop i[data-h="n"],.vw-crop i[data-h="s"]{left:50%;cursor:ns-resize}.vw-crop i[data-h="e"],.vw-crop i[data-h="w"]{top:50%;cursor:ew-resize}
+.vw-crop i[data-h="nw"],.vw-crop i[data-h="se"]{cursor:nwse-resize}.vw-crop i[data-h="ne"],.vw-crop i[data-h="sw"]{cursor:nesw-resize}
+.vw-crop span{position:absolute;left:8px;top:8px;padding:2px 8px;border-radius:6px;background:#17181Ccc;color:#fff;font-size:12px;white-space:nowrap}
+.vw-change{position:absolute;left:50%;bottom:var(--ss-3);translate:-50% 0;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--ss-2);max-width:calc(100% - 24px);padding:var(--ss-2) var(--ss-2) var(--ss-2) var(--ss-4);border:1px solid var(--ss-l1);border-radius:14px;background:var(--ss-s1);box-shadow:var(--ss-shadow-3);font-size:var(--ss-fs-ui);width:max-content}
+.vw-change .ss-btn{min-height:36px}
+.vw-tools{grid-area:tools;display:flex;justify-content:center;gap:2px;padding:6px var(--ss-3);background:var(--ss-s1);border-top:1px solid var(--ss-l1)}
+.vw-tool{display:grid;justify-items:center;align-content:center;gap:3px;min-width:58px;height:48px;padding:0 6px;border:0;border-radius:var(--ss-r-2);background:none;color:var(--ss-t2);font-size:11.5px!important;font-weight:var(--ss-w-label);line-height:1.2;cursor:pointer;white-space:nowrap}
+.vw-tool:hover{background:var(--ss-s2);color:var(--ss-t1)}.vw-tool[aria-pressed="true"]{background:var(--ss-accent-soft);color:var(--ss-accent)}
+.vw-tool:disabled{opacity:.4;cursor:default;background:none}
+.vw-tools .ss-vr{height:28px;margin:0 6px;align-self:center}
+.vw-strip{grid-area:strip;display:flex;justify-content:safe center;gap:6px;padding:var(--ss-2) var(--ss-3);background:var(--ss-s1);border-top:1px solid var(--ss-l1);overflow:auto hidden;height:76px}
+.vw-cell{position:relative;flex:none;display:block;padding:0;border:0;border-radius:8px;background:var(--ss-s2);overflow:hidden;cursor:pointer}
+.vw-cell img{width:100%;height:100%;object-fit:cover}
+.vw-strip .vw-cell{width:76px;height:58px}
+.vw-cell[aria-current="true"]{box-shadow:0 0 0 2px var(--ss-s1),0 0 0 4px var(--ss-accent)}
+.vw-cell[data-bad]::after{content:"미리 보기 없음";position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:var(--ss-t2);text-align:center}
+.vw-grid{position:absolute;inset:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));align-content:start;gap:var(--ss-3);padding:var(--ss-4) var(--ss-4) 80px;background:var(--ss-s0)}
+.vw-g{position:relative;content-visibility:auto;contain-intrinsic-size:150px 148px;min-width:0;padding:4px}
+.vw-g .vw-cell{width:100%;height:112px}.vw-g small{display:block;margin-top:4px;font-size:var(--ss-fs-cap);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ss-t2)}
+.vw-g input{position:absolute;left:12px;top:12px;width:22px;height:22px;margin:0;cursor:pointer;accent-color:var(--ss-accent)}
+.vw-home{position:absolute;inset:0;overflow:auto;background:var(--ss-s0);display:grid}
+.vw-home__in{margin:auto;width:min(720px,100%);padding:var(--ss-5) var(--ss-4);display:grid;gap:var(--ss-5)}
+.vw-drop{padding:var(--ss-6) var(--ss-5)}.vw-drop .ss-cluster{justify-content:center}
+.vw-recent__head{display:flex;align-items:center;gap:var(--ss-2);min-height:40px}.vw-recent__head h2{font-size:var(--ss-fs-body)}.vw-recent__head .ss-switch{margin-left:auto}
+.vw-recent__head .ss-btn{min-height:32px}.vw-recent__head .ss-btn:not([hidden]){margin-left:auto}.vw-recent__head .ss-btn:not([hidden])+.ss-switch{margin-left:0}
+.vw-rc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px var(--ss-3)}
+.vw-rc li{display:flex;align-items:center;border-radius:var(--ss-r-2);min-width:0}.vw-rc li:hover{background:var(--ss-s2)}
+.vw-rc li>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:var(--ss-3);padding:6px var(--ss-2);border:0;background:none;text-align:left;cursor:pointer}
+.vw-rc span span{min-width:0}.vw-rc b,.vw-rc small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vw-rc b{font-size:var(--ss-fs-ui);font-weight:var(--ss-w-label)}.vw-rc small{font-size:var(--ss-fs-cap);color:var(--ss-t2);margin-top:2px}
+.vw-rc .t{flex:1;min-width:0}.vw-rc li[data-lost]{opacity:.65}
+.vw-info{grid-area:info;width:264px;padding:var(--ss-3) var(--ss-4);background:var(--ss-s1);border-left:1px solid var(--ss-l1);overflow:auto}
+.vw-info dl{margin:var(--ss-2) 0 0;display:grid;gap:var(--ss-3)}.vw-info dt{font-size:var(--ss-fs-cap);color:var(--ss-t2)}.vw-info dd{margin:2px 0 0;font-size:var(--ss-fs-ui);overflow-wrap:anywhere}
+.vw-new{display:flex;gap:var(--ss-2);align-items:end;margin-top:var(--ss-3)}.vw-new .ss-field{flex:1}.vw-dlg .ss-help{margin-top:var(--ss-3)}
+.vw-wh{display:grid;grid-template-columns:1fr 1fr;gap:var(--ss-3)}
+.vw-sets{display:grid;gap:var(--ss-4)}.vw-sets section{display:grid;gap:var(--ss-3);padding-bottom:var(--ss-4);border-bottom:1px solid var(--ss-l1)}.vw-sets section:last-child{border:0;padding:0}
+.vw-sets b{color:var(--ss-t1);font-size:var(--ss-fs-ui)}.vw-sets small{display:block;font-size:var(--ss-fs-cap);line-height:1.6}.vw-sel{width:150px;flex:none}
+.vw-keys{font-size:var(--ss-fs-ui);line-height:2.1}.vw-keys kbd{display:inline-block;min-width:22px;padding:0 5px;margin-right:3px;border:1px solid var(--ss-l1);border-radius:5px;background:var(--ss-s2);text-align:center;font:inherit;font-size:12px;line-height:20px}
+.vw[data-empty="1"] :is(.vw-tools,.vw-strip,.vw-stage){display:none}
+.vw[data-strip="0"] .vw-strip,.vw[data-grid="1"] .vw-strip{display:none}
+/* 전체 화면: 사진만. 마우스를 움직이면 도구가 잠깐 보인다 */
+.vw[data-full]{display:block;background:#000}
+.vw[data-full] :is(.vw-bar,.vw-side,.vw-strip,.vw-info){display:none}
+.vw[data-full] .vw-main{position:absolute;inset:0}
+.vw[data-full] .vw-tools{position:absolute;left:50%;bottom:16px;translate:-50% 0;border:1px solid var(--ss-l1);border-radius:14px;transition:opacity var(--ss-dur-ui);z-index:4;max-width:calc(100% - 24px)}
+.vw[data-full] .vw-change{bottom:92px}
+.vw[data-full][data-idle]{cursor:none}.vw[data-full][data-idle] :is(.vw-tools,.vw-arrow){opacity:0;pointer-events:none}.vw[data-full][data-idle] .vw-stage{cursor:none}
+.vw-back .ss-seg>button{min-height:30px}
+@media (max-width:1080px){.vw-tool{min-width:42px}.vw-tool span.l{display:none}.vw-tools .ss-vr{margin:0 2px}.vw-open span:last-child{display:none}}
+@media (max-width:860px){.vw-back{display:none!important}.vw-side,.vw-info{position:absolute;z-index:8;top:var(--ss-bar-h);bottom:0;box-shadow:var(--ss-shadow-3)}.vw-side{left:0}.vw-info{right:0}}
+@media (max-width:640px){.vw-bar{gap:var(--ss-1);padding-right:var(--ss-2)}.vw-bar .ss-bar__name,.vw-bar .ss-bar__tool,.vw-name,.vw-wide,.vw-tools .ss-vr{display:none!important}.vw-count{margin:0 auto}.vw-tools{justify-content:space-between;padding:4px 6px;gap:0}.vw-tool{min-width:0;flex:1;padding:0}.vw-rc{grid-template-columns:1fr}.vw-drop{padding:var(--ss-5) var(--ss-3)}.vw-arrow{width:36px;height:52px}.vw-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.vw-g .vw-cell{height:88px}}
+@media (max-height:640px){.vw-drop{padding:var(--ss-4)}.vw-drop>.ss-mark{display:none}}
+html.vw-on .ss-toasts{bottom:148px}
+@media (max-width:640px){.vw-bar .ss-bar__acts{gap:0}.vw-mode>button{padding:0 10px}}
+.vw-dlg{margin:auto}.vw-sets .ssn-btn{justify-self:start;margin-left:-10px}
+.vw[data-grid="1"] .vw-arrow{display:none}
+@media (max-width:960px){.vw-tool{min-width:34px;padding:0 4px}.vw-tools{gap:0;padding-inline:var(--ss-2)}}
+.vw-path{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body class="ss-root">
@@ -1221,6 +1316,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
   <span data-ss-brand data-ss-standalone></span>
   <span class="ss-vr" data-ss-standalone aria-hidden="true"></span>
   <span class="ss-bar__tool" data-ss-standalone><span class="ss-mark ss-mark--sm" data-ss-icon="image"></span><span class="ss-bar__name" id="toolName">포토랩</span></span>
+  <span class="vw-back"><span class="ss-seg vw-mode" role="group" aria-label="보기와 편집"><button type="button" id="viewSeg" aria-pressed="false" title="큰 사진으로 넘겨 보기">보기</button><button type="button" aria-pressed="true">편집</button></span></span>
   <button class="bar-wide" id="newsBtn" type="button" data-ss-news data-ss-standalone></button>
   <button class="ss-btn ss-only-narrow tools-btn" type="button" data-ss-toggle="rail" aria-label="편집 도구 고르기" title="편집 도구 고르기"><span data-ss-icon="tools"></span><span class="tools-lbl">도구</span></button>
   <span class="ss-bar__ctx" id="barCtx"><b id="fileName"></b><span id="fileHint"></span></span>
@@ -1235,6 +1331,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
 </header>
 <nav class="ss-rail tabs" id="toolRail" aria-label="편집 도구">
   <div class="ss-rail__group"><p class="ss-rail__label">사진</p>
+    <button class="ss-rail__item" id="viewBtn" type="button" title="큰 사진으로 넘겨 보는 화면으로 가기"><svg class="pl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5"/></svg><span class="rail-txt">사진 보기</span></button>
     <button class="ss-rail__item" id="newBtn" type="button" title="사진 열기 · 다른 사진으로 바꾸기"><span data-ss-icon="open"></span><span class="rail-txt">사진 열기</span></button>
     <button class="ss-rail__item" id="batchModeBtn" type="button" title="여러 장을 한꺼번에 처리하고 저장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="14" height="14" rx="2"/><path d="M3 17V5a2 2 0 0 1 2-2h12"/><path d="m10 15 2.5-3 2 2.4L16 12l3 4"/></svg><span class="rail-txt">여러 장 한 번에</span></button>
     <button class="ss-rail__item" id="captureBtn" type="button" title="화면·창·영역을 캡처해 바로 편집하기 (단축키 C)" aria-haspopup="dialog"><svg class="pl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5h3 M17 5h3v3 M20 16v3h-3 M7 19H4v-3 M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg><span class="rail-txt">화면 캡처</span><span class="ss-kbd key">C</span></button>
@@ -2087,6 +2184,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
       <div>
         <div class="group-title">편집 도구</div>
         <ul class="help-list">
+          <li><b>사진 보기</b> — 폴더의 사진을 앞뒤로 넘겨 보기, 확대, 모아 보기, 슬라이드 쇼, 내 목록에 담기. 보면서 돌리기·자르기·크기 바꾸기. 처음 여는 화면과 단축키는 보기 화면의 <b>설정</b>에 있어요</li>
           <li><b>화면 캡처</b> — 영역·전체 화면·창·브라우저 탭을 캡처해 바로 편집하기. 몇 초 뒤에 찍을지 고를 수 있어요. 공유 알림 막대가 함께 찍히면 <b>영역 골라 캡처</b>로 빼 주세요(휴대폰에서는 쓸 수 없어요)</li>
           <li><b>배경 지우기</b> — AI 자동 제거, 테두리 단색 배경 제거, 색으로·손으로 지우기, 되살리기, 가장자리 다듬기(안쪽으로 깎기·부드럽게)</li>
           <li><b>모자이크</b> — 흐림·네모 픽셀·동그라미·단색으로 가리기, 사진 속 얼굴 자동 가리기(잘못 잡힌 곳은 눌러 빼고 놓친 얼굴은 눌러 더하기)</li>
@@ -2444,6 +2542,78 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
 
 
 
+<!-- 사진 보기: 켜면 먼저 나오는 화면. 「편집」을 누르면 아래의 편집 화면으로 넘어간다 -->
+<section class="vw ss-root" id="viewer" aria-label="사진 보기" data-empty="1">
+  <header class="vw-bar">
+    <button class="ss-btn ss-btn--quiet ss-btn--icon" id="vwSideBtn" type="button" title="왼쪽 목록 열고 닫기 (L)" aria-label="왼쪽 목록 열고 닫기" aria-expanded="true" aria-controls="vwSide"><span data-ss-icon="menu"></span></button>
+    <span class="ss-bar__tool"><span class="ss-mark ss-mark--sm" data-ss-icon="image"></span><b class="ss-bar__name" data-app-name>포토랩</b></span>
+    <span class="ss-seg vw-mode" role="group" aria-label="보기와 편집"><button type="button" aria-pressed="true">보기</button><button type="button" aria-pressed="false" data-vw="edit" title="지금 사진을 편집 화면에서 열기 (E)">편집</button></span>
+    <span class="vw-name" id="vwName"></span><span class="vw-count ss-num" id="vwCount"></span>
+    <span class="ss-bar__acts">
+      <button class="ss-btn vw-open" type="button" data-vw="files" title="사진 열기 (O)"><span data-ss-icon="image"></span><span>사진 열기</span></button>
+      <button class="ss-btn vw-open" type="button" data-vw="folder" title="폴더 안 사진 모두 열기 (Shift+O)"><span data-ss-icon="folder"></span><span>폴더 열기</span></button>
+      <button class="ss-btn ss-btn--quiet ss-btn--icon" type="button" data-ss-theme-toggle></button>
+      <button class="ss-btn ss-btn--quiet ss-btn--icon" type="button" id="vwSetBtn" data-vw="settings" title="보기 설정" aria-label="보기 설정"><span data-ss-icon="tools"></span></button>
+    </span>
+  </header>
+  <aside class="vw-side" id="vwSide" aria-label="폴더와 목록">
+    <div class="vw-side__now" id="vwNow"></div>
+    <div class="vw-side__head"><h2>내 목록</h2><button class="ss-btn ss-btn--quiet" type="button" data-vw="newList"><span data-ss-icon="plus"></span>새 목록</button></div>
+    <ul class="vw-lists" id="vwLists"></ul>
+    <p class="vw-side__note" id="vwListNote"></p>
+    <div class="vw-side__brand" data-ss-brand data-ss-standalone></div>
+  </aside>
+  <main class="vw-main">
+    <div class="vw-stage" id="vwStage" tabindex="-1">
+      <img id="vwImg" alt="" draggable="false" hidden><canvas id="vwCv" hidden></canvas>
+      <div class="vw-crop" id="vwCrop" hidden><i data-h="nw"></i><i data-h="n"></i><i data-h="ne"></i><i data-h="e"></i><i data-h="se"></i><i data-h="s"></i><i data-h="sw"></i><i data-h="w"></i><span class="ss-num" id="vwCropSize"></span></div>
+      <p class="vw-msg" id="vwMsg" role="status" hidden></p>
+      <button class="vw-arrow vw-arrow--l" id="vwPrev" type="button" title="앞 사진 (←)" aria-label="앞 사진"><span data-ss-icon="chevron"></span></button>
+      <button class="vw-arrow vw-arrow--r" id="vwNext" type="button" title="다음 사진 (→)" aria-label="다음 사진"><span data-ss-icon="chevron"></span></button>
+    </div>
+    <div class="vw-grid" id="vwGrid" hidden></div>
+    <div class="vw-home" id="vwHome">
+      <div class="vw-home__in">
+        <div class="ss-drop vw-drop" id="vwDrop">
+          <span class="ss-mark ss-mark--lg" data-ss-icon="image"></span>
+          <p class="ss-drop__title">볼 사진을 <b>여기에 놓으세요</b></p>
+          <p class="ss-t-cap" id="vwDropNote"></p>
+          <span class="ss-cluster"><button class="ss-btn ss-btn--lg ss-btn--primary" type="button" data-vw="files"><span data-ss-icon="image"></span>사진 열기</button><button class="ss-btn ss-btn--lg" type="button" data-vw="folder"><span data-ss-icon="folder"></span>폴더 열기</button></span>
+          <button class="ss-btn ss-btn--quiet" type="button" data-vw="edit">편집 화면으로 바로 가기</button>
+        </div>
+        <section class="vw-recent" id="vwRecent" aria-labelledby="vwRcLabel">
+          <div class="vw-recent__head"><h2 id="vwRcLabel">최근 연 파일</h2><span class="ss-t-cap ss-num" id="vwRcCount"></span><button class="ss-btn ss-btn--quiet" type="button" data-vw="rcClear" id="vwRcClear" hidden>모두 지우기</button><input type="checkbox" class="ss-switch" id="vwRcOn" aria-label="최근 연 파일 켜고 끄기" title="최근 연 파일 켜고 끄기"></div>
+          <ul class="vw-rc" id="vwRcList"></ul>
+          <p class="ss-t-cap" id="vwRcNote"></p>
+        </section>
+      </div>
+    </div>
+    <div class="vw-change" id="vwChange" role="group" aria-label="바꾼 사진 저장" hidden><span id="vwChangeTxt"></span><button class="ss-btn ss-btn--quiet" type="button" data-vw="undo" title="한 단계 되돌리기 (Ctrl+Z)">되돌리기</button><button class="ss-btn" type="button" data-vw="saveAs">다른 이름으로 저장</button><button class="ss-btn ss-btn--primary" type="button" data-vw="save" id="vwSave" hidden>저장</button></div>
+    <div class="vw-change" id="vwCropBar" role="group" aria-label="자르기" hidden><span class="ss-seg" id="vwRatio"><button type="button" data-r="0" aria-pressed="true">자유</button><button type="button" data-r="1" aria-pressed="false">1:1</button><button type="button" data-r="1.3333333" aria-pressed="false">4:3</button><button type="button" data-r="1.7777778" aria-pressed="false">16:9</button></span><button class="ss-btn ss-btn--quiet" type="button" data-vw="cropNo">취소</button><button class="ss-btn ss-btn--primary" type="button" data-vw="cropYes">자르기</button></div>
+    <div class="vw-change" id="vwPick" role="group" aria-label="고른 사진" hidden><span id="vwPickTxt"></span><button class="ss-btn ss-btn--quiet" type="button" data-vw="pickAll">모두 고르기</button><button class="ss-btn ss-btn--quiet" type="button" data-vw="pickNone">고르기 풀기</button><button class="ss-btn" type="button" data-vw="listDrop" id="vwPickDrop" hidden>목록에서 빼기</button><button class="ss-btn ss-btn--primary" type="button" data-vw="add">목록에 담기</button></div>
+  </main>
+  <aside class="vw-info" id="vwInfo" aria-label="사진 정보" hidden><div class="vw-info__head"><h2>사진 정보</h2><button class="ss-btn ss-btn--quiet ss-btn--icon" type="button" data-vw="info" aria-label="사진 정보 닫기"><span data-ss-icon="close"></span></button></div><dl id="vwInfoList"></dl></aside>
+  <div class="vw-strip" id="vwStrip" role="group" aria-label="사진 띠"></div>
+  <div class="vw-tools" id="vwTools" role="toolbar" aria-label="보기 도구"></div>
+  <input type="file" id="vwFiles" accept="image/*,.heic,.heif,.tif,.tiff" multiple hidden><input type="file" id="vwFolder" webkitdirectory multiple hidden>
+</section>
+<dialog class="ss-dialog ss-root vw-dlg" id="vwAdd" aria-labelledby="vwAddT"><form method="dialog"><div class="ss-dialog__head"><h2 class="ss-t-head" id="vwAddT">목록에 담기</h2><button class="ss-btn ss-btn--quiet ss-btn--icon" value="no" aria-label="닫기"><span data-ss-icon="close"></span></button></div></form>
+  <div class="ss-dialog__body"><ul class="vw-lists" id="vwAddLists"></ul><form id="vwNew" class="vw-new"><label class="ss-field"><span class="ss-label">새 목록 이름</span><input class="ss-input" id="vwNewName" maxlength="40" autocomplete="off" placeholder="예: 3월 현장 체험"></label><button class="ss-btn ss-btn--primary" id="vwNewGo">만들기</button></form><p class="ss-help" id="vwAddNote"></p></div></dialog>
+<dialog class="ss-dialog ss-root vw-dlg" id="vwSize" aria-labelledby="vwSizeT"><form method="dialog" id="vwSizeForm"><div class="ss-dialog__head"><h2 class="ss-t-head" id="vwSizeT">크기 바꾸기</h2></div>
+  <div class="ss-dialog__body ss-stack"><div class="ss-cluster" id="vwPct"><button type="button" class="ss-chip" data-p="75">75%</button><button type="button" class="ss-chip" data-p="50">50%</button><button type="button" class="ss-chip" data-p="25">25%</button><button type="button" class="ss-chip" data-w="1920">가로 1920</button><button type="button" class="ss-chip" data-w="1280">가로 1280</button></div><div class="vw-wh"><label class="ss-field"><span class="ss-label">가로(px)</span><input class="ss-input" id="vwW" type="number" min="1" max="12000" required></label><label class="ss-field"><span class="ss-label">세로(px)</span><input class="ss-input" id="vwH" type="number" min="1" max="12000" required></label></div><label class="ss-row"><span>가로세로 비율 그대로</span><input type="checkbox" class="ss-switch" id="vwKeep" checked></label></div>
+  <div class="ss-dialog__foot"><button class="ss-btn" value="no" formnovalidate>취소</button><button class="ss-btn ss-btn--primary" value="yes">바꾸기</button></div></form></dialog>
+<dialog class="ss-dialog ss-root vw-dlg" id="vwSet" aria-labelledby="vwSetT"><form method="dialog"><div class="ss-dialog__head"><h2 class="ss-t-head" id="vwSetT">보기 설정</h2><button class="ss-btn ss-btn--quiet ss-btn--icon" value="no" aria-label="닫기"><span data-ss-icon="close"></span></button></div></form>
+  <div class="ss-dialog__body vw-sets">
+    <section><label class="ss-row"><span><b>최근 연 파일</b><small>연 사진과 폴더의 이름과 자리를 이 컴퓨터에만 적어요. 끄면 적지 않아요.</small></span><input type="checkbox" class="ss-switch" id="vwRcOn2" aria-label="최근 연 파일"></label><div class="ss-row"><small id="vwRcLeft"></small><span class="ss-cluster"><button class="ss-btn" type="button" data-vw="rcBack" id="vwRcBack" hidden>되돌리기</button><button class="ss-btn" type="button" data-vw="rcClear" id="vwRcClear2">기록 모두 지우기</button></span></div></section>
+    <section><label class="ss-row"><span><b>처음 여는 화면</b><small>사진 파일을 열면 늘 보기 화면이에요.</small></span><select class="ss-select vw-sel" data-pref="start"><option value="view">보기</option><option value="edit">편집</option><option value="last">마지막에 쓰던 화면</option></select></label>
+    <label class="ss-row"><span><b>마우스 휠</b><small>Ctrl을 누르고 굴리면 늘 확대해요.</small></span><select class="ss-select vw-sel" data-pref="wheel"><option value="zoom">확대와 축소</option><option value="move">사진 넘기기</option></select></label>
+    <label class="ss-row"><span><b>사진 차례</b></span><select class="ss-select vw-sel" data-pref="sort"><option value="name">이름</option><option value="new">새 사진부터</option><option value="old">오래된 사진부터</option><option value="size">큰 파일부터</option></select></label>
+    <label class="ss-row"><span><b>슬라이드 쇼 간격</b></span><select class="ss-select vw-sel" data-pref="sec"><option value="3">3초</option><option value="5">5초</option><option value="10">10초</option><option value="20">20초</option></select></label>
+    <label class="ss-row"><span><b>끝에서 처음으로 이어 보기</b></span><input type="checkbox" class="ss-switch" data-pref="loop"></label>
+    <label class="ss-row"><span><b>아래쪽 사진 띠</b></span><input type="checkbox" class="ss-switch" data-pref="strip"></label></section>
+    <section id="vwDesk" hidden></section>
+    <section><b>단축키</b><p class="vw-keys"><kbd>←</kbd><kbd>→</kbd> 넘기기 · <kbd>+</kbd><kbd>-</kbd> 확대와 축소 · <kbd>0</kbd> 화면에 맞추기 · <kbd>1</kbd> 원래 크기 · <kbd>R</kbd> 돌리기 · <kbd>X</kbd> 자르기 · <kbd>B</kbd> 목록에 담기 · <kbd>G</kbd> 모아 보기 · <kbd>S</kbd> 슬라이드 쇼 · <kbd>F</kbd> 전체 화면 · <kbd>I</kbd> 정보 · <kbd>E</kbd> 편집</p><button type="button" data-ss-news></button><small>© 2026 송쌤과학</small></section>
+  </div></dialog>
 <div id="cursor-ring"></div>
 <div id="loading"><div class="spinner"></div><div class="msg" id="loadingMsg">처리 중...</div></div>
 <input type="file" id="fileInput" accept="image/*" multiple />
@@ -2509,6 +2679,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
   /* 안내 창이 열려 있는 동안 도구 단축키가 뒤에서 움직이지 않게 한다(Esc로 닫기는 그대로 된다) */
   w.addEventListener('keydown', function (e) { if (document.querySelector('dialog.ssn[open]')) e.stopImmediatePropagation(); }, true);
   w.SongsamNews.init({ id: 'image', name: '송쌤과학 포토랩', versions: [
+    { v: '4.2.0', d: '2026-12-31', t: '사진을 넘겨 보는 화면이 생겼어요', items: [['새로', '폴더를 열어 사진을 앞뒤로 넘겨 봐요'], ['새로', '여러 폴더의 사진을 내 목록에 담아요'], ['새로', '최근 연 파일을 보고, 끄거나 지울 수 있어요'], ['새로', '보기와 편집을 오가고, 처음 여는 화면도 골라요']] },
     { v: '4.1.0', d: '2026-12-27', t: '화면을 캡처해 바로 고칠 수 있어요', items: [['새로', '전체 화면·창·브라우저 탭을 캡처해 바로 편집해요'], ['새로', '캡처한 화면에서 필요한 곳만 골라 열 수 있어요'], ['새로', '3초·5초·10초 뒤에 찍을 수 있어요']] },
     { v: '4.0.1', d: '2026-12-26', t: '달라진 점을 바로 볼 수 있어요', items: [['새로', '무엇이 바뀌었는지 이 창에서 알려 줘요'], ['바뀜', '「배경 지우기」 이름을 창마다 같게 맞췄어요'], ['바뀜', '글자 사이를 넓혀 읽기 편해졌어요']] },
     { v: '4.0.0', d: '2026-12-26', t: '이름과 화면을 새로 바꿨어요', items: [['바뀜', '「이미지 편집기」의 새 이름은 「포토랩」이에요'], ['새로', '자주 쓰는 크기에 한 번에 맞출 수 있어요'], ['새로', '접었다 편 문서도 반듯하게 펴 줘요'], ['새로', 'PDF랩·모션랩으로 사진을 바로 보내요']] },
@@ -2967,7 +3138,7 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
   function updateUndoUI(){ $('undoBtn').disabled = S.hIndex<=0 && !hasPending(); $('redoBtn').disabled = S.hIndex>=S.history.length-1; if(S.v4) histSync(); }
   $('undoBtn').addEventListener('click', undo);
   $('redoBtn').addEventListener('click', redo);
-  const SHELL_PARTS=['.ss-work','.ss-strip'];
+  const SHELL_PARTS=['.ss-work','.ss-strip','.vw'];
   function setShellInert(v){ SHELL_PARTS.forEach(s=>{ const el=document.querySelector(s); if(el) el.inert=v; }); }
   function openModal(id){
     const m=$(id);
@@ -8156,6 +8327,331 @@ html[data-theme="dark"] .batch-thumb-wrap{background:repeating-conic-gradient(#3
     const typing=el && (el.tagName==='INPUT' || el.tagName==='TEXTAREA' || el.tagName==='SELECT' || el.isContentEditable);
     if(!typing && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && (e.key==='c' || e.key==='C' || e.key==='ㅊ') && capCan()){ e.preventDefault(); capOpen(); }
   });
+
+  // ============================================================
+  //  사진 보기 — 켜면 먼저 나오는 화면(폴더 넘겨 보기 · 내 목록 · 최근 연 파일 · 간단한 편집)
+  //  파일을 만지는 일은 VB 한 곳에서만 한다: 설치형은 window.photoHost, 웹판은 브라우저.
+  //  사진 한 장 = { key, name, size, mtime, url?, thumb?, path?, file?, handle? }
+  // ============================================================
+  const PH = window.photoHost || null;
+  const VW_NATIVE = /\.(jpe?g|jfif|pjpeg|pjp|png|apng|gif|webp|avif|bmp|ico|svg)$/i, VW_EXTRA = /\.(heic|heif|tiff?)$/i;
+  const vwIsPic = (n, type) => VW_NATIVE.test(n) || VW_EXTRA.test(n) || /^image\//.test(type||'');
+  const vwEsc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const vwIcon = d => '<svg class="ss-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+  const vwUi = n => UI ? UI.icon(n) : '';
+  const VI = { minus:'M5 12h14', plus:'M12 5v14 M5 12h14', fit:'M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5', one:'M7 8l2-1.5V17 M16 8l2-1.5V17 M12.5 10v.1 M12.5 14v.1',
+    left:'M4 5v5h5 M4.6 10a8 8 0 1 1-.4 4', right:'M20 5v5h-5 M19.4 10a8 8 0 1 0 .4 4', flip:'M12 3v18 M9 7L4 17h5z M15 7l5 10h-5z', crop:'M7 3v14h14 M3 7h14v14', size:'M4 13v7h7 M20 11V4h-7 M4 20L20 4',
+    add:'M4 7h11 M4 12h8 M4 17h6 M17 13v7 M13.5 16.5h7', grid:'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z', show:'M4 5h16v11H4z M10 8v5l4-2.5z M8 20h8', full:'M8 4H4v4 M16 4h4v4 M20 16v4h-4 M4 16v4h4',
+    info:'M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18z M12 11v5 M12 7.8v.2', trash:'M5 7h14 M9 7V4h6v3 M7 7l1 13h8l1-13', list:'M4 7h16 M4 12h16 M4 17h10', pen:'M4 20l1-4L16.5 4.5l3 3L8 19z' };
+  const VP = Object.assign({ wheel:'zoom', sort:'name', sec:'5', loop:false, strip:true, side:true, recent:true, start:'view', last:'view' }, (()=>{ try{ return JSON.parse(lsGet('ssPhotoView')||'{}'); }catch(e){ return {}; } })());
+  const vwSavePref = () => lsSet('ssPhotoView', JSON.stringify(VP));
+  const vwWhen = t => { const d=new Date(t), n=new Date(), z=x=>('0'+x).slice(-2), day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(), k=Math.round((day(n)-day(d))/864e5), hm=z(d.getHours())+':'+z(d.getMinutes());
+    return k===0?'오늘 '+hm : k===1?'어제 '+hm : d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+'.'; };
+  const vwBytes = n => n>=1048576 ? (n/1048576).toFixed(1)+' MB' : n>=1024 ? Math.round(n/1024)+' KB' : (n||0)+'바이트';
+  let vwN = 0;
+
+  // ── 웹판: 고른 파일은 브라우저 안에서만 읽는다. 최근 연 파일은 파일을 가리키는 표, 내 목록은 사진 사본을 이 브라우저에만 둔다 ──
+  const vwWeb = (()=>{
+    const canPick = !!window.showOpenFilePicker, canDir = !!window.showDirectoryPicker, MAXR = 20; let gone = [];
+    let dbP=null;
+    const db = () => dbP || (dbP=new Promise((res,rej)=>{ const r=indexedDB.open('ss-photo-view',1); r.onupgradeneeded=()=>{ const d=r.result; d.createObjectStore('recent',{keyPath:'k'}); d.createObjectStore('lists',{keyPath:'id'}); d.createObjectStore('pics',{keyPath:'k'}).createIndex('list','list'); }; r.onsuccess=()=>res(r.result); r.onerror=()=>{ dbP=null; rej(r.error); }; }));
+    const tx = async (store, mode, fn) => { const d=await db(); return new Promise((res,rej)=>{ const t=d.transaction(store,mode), q=fn(t.objectStore(store)); t.oncomplete=()=>res(q&&q.result); t.onerror=t.onabort=()=>rej(t.error); }); };
+    const item = (file, handle) => ({ key:'w'+(++vwN), name:file.name.normalize('NFC'), size:file.size, mtime:file.lastModified, file, handle });
+    const all = store => tx(store,'readonly',s=>s.getAll()).catch(()=>[]);
+    async function note(handle, kind){
+      if(!VP.recent || !handle) return;
+      try{ const old=await all('recent'); let same=null; for(const o of old) if(o.h.kind===handle.kind && await o.h.isSameEntry(handle)) same=o;
+        const keep=old.filter(o=>o!==same).sort((a,b)=>b.t-a.t);
+        await tx('recent','readwrite',s=>{ keep.slice(MAXR-1).forEach(o=>s.delete(o.k)); return s.put({ k:same?same.k:'r'+Date.now().toString(36)+(++vwN), h:handle, name:handle.name.normalize('NFC'), kind, t:Date.now() }); }); }catch(e){}
+    }
+    async function dirItems(dir){
+      const hs=[]; for await(const h of dir.values()) if(h.kind==='file' && h.name[0]!=='.' && vwIsPic(h.name)) hs.push(h);
+      const out=[]; for(let i=0;i<hs.length;i+=40) out.push(...await Promise.all(hs.slice(i,i+40).map(async h=>{ try{ return item(await h.getFile(),h); }catch(e){ return null; } })));
+      return out.filter(Boolean);
+    }
+    const fromFiles = (fs, title) => ({ title:title||'고른 사진', kind:'files', items:Array.from(fs).filter(f=>vwIsPic(f.name,f.type)).map(f=>item(f)) });
+    const byInput = (id, title) => new Promise(res=>{ const el=$(id); el.value=''; const done=v=>{ el.onchange=null; el.oncancel=null; res(v); }; el.oncancel=()=>done(null);
+      el.onchange=()=>{ const fs=Array.from(el.files||[]); done(id==='vwFolder' ? { title:((fs[0]&&fs[0].webkitRelativePath)||'').split('/')[0]||title, kind:'dir', items:fromFiles(fs.filter(f=>(f.webkitRelativePath||'').split('/').length<=2 && f.name[0]!=='.')).items } : fromFiles(fs,title)); }; el.click(); });
+    async function openHandle(h){ if(h.kind==='directory'){ const items=await dirItems(h); await note(h,'dir'); return { title:h.name.normalize('NFC'), kind:'dir', items }; } const f=await h.getFile(); await note(h,'file'); return { title:'고른 사진', kind:'files', items:[item(f,h)] }; }
+    const stop = e => { if(e && e.name==='AbortError') return null; throw e; };
+    return {
+      note:'파일 고르기 · 끌어 놓기 · '+(/Mac/.test(navigator.platform)?'⌘':'Ctrl')+' + V. 폴더를 열면 그 안의 사진을 앞뒤로 넘겨 봐요.',
+      listNote:'담은 사진은 이 브라우저 안에 사본으로 남아요. 함께 쓰는 컴퓨터에서는 다 쓴 뒤 목록을 지워 주세요.',
+      recentCan: canPick,
+      async pickFiles(){ if(!canPick) return byInput('vwFiles'); try{ const hs=await showOpenFilePicker({ multiple:true, types:[{ description:'사진', accept:{ 'image/*':['.jpg','.jpeg','.png','.gif','.webp','.avif','.bmp','.svg','.ico','.heic','.heif','.tif','.tiff'] } }] }); const items=[]; for(const h of hs){ items.push(item(await h.getFile(),h)); } for(const h of hs.slice(0,MAXR).reverse()) await note(h,'file'); return { title:'고른 사진', kind:'files', items }; }catch(e){ return stop(e); } },
+      async pickFolder(){ if(!canDir) return byInput('vwFolder','고른 폴더'); try{ return await openHandle(await showDirectoryPicker()); }catch(e){ return stop(e); } },
+      async drop(dt){
+        const files=Array.from(dt.files||[]), its=Array.from(dt.items||[]).filter(i=>i.kind==='file');
+        if(its[0] && its[0].getAsFileSystemHandle){ const hs=(await Promise.all(its.map(i=>i.getAsFileSystemHandle().catch(()=>null)))).filter(Boolean);
+          if(hs.length){ const dir=hs.find(h=>h.kind==='directory'); if(dir && hs.length===1) return openHandle(dir); const items=[]; for(const h of hs){ if(h.kind==='directory') items.push(...await dirItems(h)); else if(vwIsPic(h.name)){ items.push(item(await h.getFile(),h)); await note(h,'file'); } } return { title:'고른 사진', kind:'files', items }; } }
+        return fromFiles(files);
+      },
+      files: fromFiles,
+      blob: async it => it.file,
+      async recents(){ const l=(await all('recent')).sort((a,b)=>b.t-a.t); return { on:!!VP.recent, count:l.length, list:VP.recent?l.map(o=>({ key:o.k, name:o.name, dir:o.kind==='dir'?'폴더':'', kind:o.kind, t:o.t, here:true })):[] }; },
+      async reopen(k){ const o=(await all('recent')).find(x=>x.k===k); if(!o) return null; if(await o.h.requestPermission({mode:'read'})!=='granted') return { denied:true }; try{ return await openHandle(o.h); }catch(e){ return { lost:true }; } },
+      setRecent(v){ VP.recent=v; vwSavePref(); },
+      async forget(k){ const l=await all('recent'); gone=k?l.filter(o=>o.k===k):l; await tx('recent','readwrite',s=>{ gone.forEach(o=>s.delete(o.k)); }); return gone.length; },
+      async remember(){ const g=gone; gone=[]; await tx('recent','readwrite',s=>{ g.forEach(o=>s.put(o)); }); },
+      async lists(){ return (await all('lists')).sort((a,b)=>a.t-b.t).map(l=>({ id:l.id, name:l.name, count:l.order.length })); },
+      async listNew(name){ const id='l'+Date.now().toString(36)+(++vwN); await tx('lists','readwrite',s=>s.put({ id, name, order:[], t:Date.now() })); return id; },
+      async listName(id,name){ const l=(await all('lists')).find(x=>x.id===id); if(l) await tx('lists','readwrite',s=>s.put({ ...l, name })); },
+      async listDel(id){ const ps=await tx('pics','readonly',s=>s.index('list').getAllKeys(id)); await tx('pics','readwrite',s=>{ ps.forEach(k=>s.delete(k)); }); await tx('lists','readwrite',s=>s.delete(id)); },
+      async listAdd(id,items){
+        const l=(await all('lists')).find(x=>x.id===id); if(!l) return { n:0, same:0 }; const had=await tx('pics','readonly',s=>s.index('list').getAll(id)), sig=o=>o.name+'|'+o.size+'|'+o.mtime, seen=new Set(had.map(sig)); let n=0, same=0;
+        for(const it of items){ if(seen.has(sig(it))){ same++; continue; } seen.add(sig(it)); const k='p'+Date.now().toString(36)+(++vwN); const copy=new Blob([await it.file.arrayBuffer()],{type:it.file.type}); await tx('pics','readwrite',s=>s.put({ k, list:id, name:it.name, size:it.size, mtime:it.mtime, type:it.file.type, blob:copy })); l.order.push(k); n++; await tx('lists','readwrite',s=>s.put(l)); }
+        return { n, same };
+      },
+      async listOpen(id){ const l=(await all('lists')).find(x=>x.id===id); if(!l) return null; const ps=new Map((await tx('pics','readonly',s=>s.index('list').getAll(id))).map(p=>[p.k,p])); return { title:l.name, kind:'list', list:id, items:l.order.map(k=>ps.get(k)).filter(Boolean).map(p=>({ ...item(new File([p.blob],p.name,{type:p.type,lastModified:p.mtime})), pic:p.k })) }; },
+      async listDrop(id,items){ const l=(await all('lists')).find(x=>x.id===id), ks=new Set(items.map(i=>i.pic)); if(!l) return; await tx('pics','readwrite',s=>{ ks.forEach(k=>s.delete(k)); }); await tx('lists','readwrite',s=>s.put({ ...l, order:l.order.filter(k=>!ks.has(k)) })); },
+      async saveAs(it,blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); return { saved:true }; }
+    };
+  })();
+  // ── 설치형: 앱 본체에 부탁한다 ──
+  const vwDesk = PH && {
+    note:'파일 고르기 · 끌어 놓기 · '+(/Mac/.test(navigator.platform)?'⌘':'Ctrl')+' + V. 한 장만 열어도 같은 폴더의 사진을 앞뒤로 넘겨 봐요.', listNote:'목록에는 사진이 있는 자리만 적어요. 사진 파일은 옮기거나 복사하지 않아요.', recentCan:true,
+    pickFiles:()=>PH.do('pickFiles'), pickFolder:()=>PH.do('pickFolder'),
+    drop:dt=>{ const ps=Array.from(dt.files||[]).map(PH.pathOf).filter(Boolean); return ps.length?PH.do('open',ps):vwWeb.files(dt.files||[]); }, files:vwWeb.files,
+    blob:async it=>{ if(it.file) return it.file; const r=await fetch(it.url); if(!r.ok) throw new Error('no'); return r.blob(); },
+    recents:()=>PH.do('recent'), reopen:k=>PH.do('reopen',k), setRecent:v=>PH.do('set',{recent:v}), forget:k=>PH.do('forget',k||''), remember:()=>PH.do('remember'),
+    lists:()=>PH.do('lists'), listNew:n=>PH.do('listNew',n), listName:(i,n)=>PH.do('listName',i,n), listDel:i=>PH.do('listDel',i), listOpen:i=>PH.do('listOpen',i),
+    listAdd:(i,l)=>PH.do('listAdd',i,l.map(x=>x.path).filter(Boolean)), listDrop:(i,l)=>PH.do('listDrop',i,l.map(x=>x.path)),
+    saveAs:async(it,b,n)=>PH.do('saveAs',it.path||'',n,new Uint8Array(await b.arrayBuffer())), save:async(it,b)=>PH.do('save',it.path,new Uint8Array(await b.arrayBuffer())), trash:it=>PH.do('trash',it.path), reveal:it=>PH.do('reveal',it.path)
+  };
+  const VB = vwDesk || vwWeb;
+
+  // ── 상태 ──
+  const V = { on:false, src:null, items:[], i:-1, z:1, fit:true, x:0, y:0, w:0, h:0, ops:[], base:null, busy:0, sel:new Set(), grid:false, crop:null, show:null, urls:new Map(), thumbs:new Map(), lists:[], edited:null };
+  const vw=$('viewer'), vwStage=$('vwStage'), vwImg=$('vwImg'), vwCv=$('vwCv'), vwDpr=()=>window.devicePixelRatio||1, vwNow=()=>V.items[V.i]||null;
+  const vwEl=()=>V.ops.length?vwCv:vwImg;
+  const vwFail = e => { if(e && e.name==='AbortError') return; toast((e && /[가-힣]/.test(e.message||'')) ? e.message : (e && e.name==='QuotaExceededError') ? '브라우저의 저장 공간이 모자라요. 안 쓰는 목록을 지운 뒤 다시 담아 주세요' : '하지 못했어요. 다시 해 보세요','error'); };
+  const vwTry = fn => async (...a) => { try{ return await fn(...a); }catch(e){ vwFail(e); } };
+
+  function vwMode(on){
+    V.on=on; const last=on?'view':'edit'; if(VP.last!==last){ VP.last=last; vwSavePref(); } document.documentElement.classList.toggle('vw-on',on); if(!on){ vwShowStop(); vwCropEnd(); if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); setTimeout(()=>document.dispatchEvent(new Event('ss:layout')),30); }
+    else { hideRing(); vwTitle(); setTimeout(()=>{ if(V.on && !document.querySelector('dialog[open]')) vwStage.focus({preventScroll:true}); },0); }
+  }
+  const vwTitle = () => { const it=vwNow(); document.title = it ? it.name+' — 포토랩' : '송쌤과학 | 포토랩'; };
+
+  // ── 사진 묶음 열기 ──
+  function vwSort(){
+    const k=VP.sort, by=(a,b)=>a.name.localeCompare(b.name,'ko',{numeric:true,sensitivity:'base'}); if(!V.src || V.src.kind==='list') return;
+    V.items.sort(k==='new'?(a,b)=>b.mtime-a.mtime||by(a,b):k==='old'?(a,b)=>a.mtime-b.mtime||by(a,b):k==='size'?(a,b)=>b.size-a.size||by(a,b):by);
+  }
+  async function vwOpen(src){
+    if(!src) return false; if(src.denied){ toast('파일을 볼 수 있게 허락해 주셔야 열 수 있어요','error'); return false; }
+    if(src.lost){ toast('그 자리에 파일이 없어요. 옮겼거나 이름을 바꿨을 수 있어요','error'); vwRecents(); return false; }
+    if(!src.items.length && src.kind!=='list'){ toast(src.kind==='dir'?'이 폴더에는 볼 수 있는 사진이 없어요':'볼 수 있는 사진이 없어요','error'); return false; }
+    if(!await vwLeave()) return false;
+    for(const u of V.urls.values()) URL.revokeObjectURL(u); for(const u of V.thumbs.values()) if(String(u).startsWith('blob:')) URL.revokeObjectURL(u); V.urls.clear(); V.thumbs.clear();
+    V.src=src; V.items=src.items.slice(); V.sel.clear(); V.i=-1; const at=src.at; vwSort(); vw.dataset.empty=V.items.length?'0':'1'; $('vwHome').hidden=!!V.items.length;
+    if(!V.on) vwMode(true); vwGridOn(false); vwSide(); vwLists();
+    if(V.items.length) await vwGo(Math.max(0, at?V.items.findIndex(x=>(x.path||x.key)===at):0), true); else { vwBar(); vwRecents(); toast('아직 담은 사진이 없어요. 사진을 보다가 「목록에 담기」를 누르세요'); }
+    return true;
+  }
+  function vwUrl(it){ if(it.url) return it.url; let u=V.urls.get(it.key); if(!u){ u=URL.createObjectURL(it.file); V.urls.set(it.key,u); if(V.urls.size>12){ const near=new Set([V.i-1,V.i,V.i+1].map(i=>V.items[i]&&V.items[i].key)); for(const [k,x] of V.urls) if(!near.has(k) && k!==it.key){ URL.revokeObjectURL(x); V.urls.delete(k); break; } } } return u; }
+  const vwRead = src => new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>{ (im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>res(im)); }; im.onerror=()=>rej(new Error('사진을 열지 못했어요')); im.src=src; });
+  async function vwGo(i, force){
+    const n=V.items.length; if(!n) return; if(i<0||i>=n){ if(!VP.loop || n<2){ return false; } i=(i+n)%n; }
+    if(i===V.i && !force) return; if(!force && !await vwLeave()) return false;
+    vwCropEnd(); V.i=i; V.ops=[]; V.base=null; const it=V.items[i], run=++V.busy; V.wait=true; vwBar(); vwStrip(); vwChange(); vwTitle();
+    let im=null; const slow=setTimeout(()=>{ if(run===V.busy) vwSay('사진을 여는 중이에요'); },250);
+    try{ im=await vwRead(vwUrl(it)); }catch(e){}
+    clearTimeout(slow); if(run!==V.busy) return false; V.wait=false;
+    if(!im){ V.w=V.h=0; vwImg.hidden=vwCv.hidden=true; vwSay(it.lost?'그 자리에 사진이 없어요. 옮겼거나 이름을 바꿨을 수 있어요.':VW_EXTRA.test(it.name)&&!PH?'이 브라우저에서는 '+it.name.split('.').pop().toUpperCase()+' 사진을 볼 수 없어요.':'이 사진은 열지 못했어요. 파일이 상했거나 볼 수 없는 형식이에요.'); vwBar(); vwInfo(); return false; }
+    vwSay(''); vwImg.src=im.src; vwImg.alt=it.name; V.base=im; V.w=im.naturalWidth||1024; V.h=im.naturalHeight||768; vwStage.toggleAttribute('data-alpha', /\.(png|webp|gif|svg|avif|apng|ico)$/i.test(it.name)); vwImg.hidden=false; vwCv.hidden=true; vwFit(); vwBar(); vwInfo();
+    for(const d of [1,-1]){ const x=V.items[i+d]; if(x && !x.lost && x.size<4e7){ const p=new Image(); p.src=vwUrl(x); } }
+    return true;
+  }
+  const vwSay = t => { const m=$('vwMsg'); m.hidden=!t; m.textContent=t; if(t) vwImg.hidden=vwCv.hidden=true; };
+
+  // ── 확대 · 옮기기 ── z = 화면 점 하나에 사진 점 몇 개(1 = 원래 크기)
+  const vwFitZ = () => { const r=vwStage.getBoundingClientRect(), d=vwDpr(), pad=document.fullscreenElement?0:16; return Math.min((r.width-pad*2)*d/V.w,(r.height-pad*2)*d/V.h,Math.max(1,d)); };
+  function vwPaint(){
+    if(!V.w) return; const r=vwStage.getBoundingClientRect(), d=vwDpr(), w=V.w*V.z/d, h=V.h*V.z/d, mx=Math.max(0,(w-r.width)/2), my=Math.max(0,(h-r.height)/2); V.x=Math.max(-mx,Math.min(mx,V.x)); V.y=Math.max(-my,Math.min(my,V.y));
+    for(const e of [vwImg,vwCv]){ e.style.width=w+'px'; e.style.height=h+'px'; e.style.transform='translate('+((r.width-w)/2+V.x)+'px,'+((r.height-h)/2+V.y)+'px)'; e.style.imageRendering=V.z/d>=4?'pixelated':''; }
+    vwStage.toggleAttribute('data-big', mx>0||my>0); const z=$('vwZ'); if(z) z.textContent=Math.round(V.z*100)+'%'; if(V.crop) vwCropPaint();
+  }
+  function vwFit(){ if(!V.w) return; V.fit=true; V.x=V.y=0; V.z=vwFitZ(); vwPaint(); }
+  function vwZoom(z, cx, cy){ if(!V.w || V.crop) return; const r=vwStage.getBoundingClientRect(), min=Math.min(vwFitZ(),1)*.5; z=Math.max(min,Math.min(16*vwDpr(),z)); const px=(cx==null?r.width/2:cx-r.left)-r.width/2, py=(cy==null?r.height/2:cy-r.top)-r.height/2, k=z/V.z; V.x=px-(px-V.x)*k; V.y=py-(py-V.y)*k; V.z=z; V.fit=false; vwPaint(); }
+  new ResizeObserver(()=>{ if(V.on && V.w){ V.fit?vwFit():vwPaint(); } }).observe(vwStage);
+  let vwWheelT=0;
+  vwStage.addEventListener('wheel', e=>{ e.preventDefault(); if(V.crop) return; if(e.ctrlKey||e.metaKey||VP.wheel==='zoom') return vwZoom(V.z*Math.exp(-Math.max(-60,Math.min(60,e.deltaY*(e.deltaMode?20:1)))*(e.ctrlKey?.01:.004)),e.clientX,e.clientY); const now=Date.now(), d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY; if(now-vwWheelT<220||Math.abs(d)<4) return; vwWheelT=now; vwGo(V.i+(d>0?1:-1)); },{passive:false});
+  const vwPt=new Map(); let vwDrag=null;
+  vwStage.addEventListener('pointerdown', e=>{ if(e.button||e.target.closest('.vw-arrow,.vw-crop')||V.crop) return; vwPt.set(e.pointerId,{x:e.clientX,y:e.clientY}); try{ vwStage.setPointerCapture(e.pointerId); }catch(x){} const p=[...vwPt.values()]; vwDrag=p.length===2?{ d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y), z:V.z }:{ x:e.clientX, y:e.clientY, ox:V.x, oy:V.y, t:Date.now(), touch:e.pointerType==='touch' }; });
+  vwStage.addEventListener('pointermove', e=>{ if(!vwPt.has(e.pointerId)||!vwDrag) return; vwPt.set(e.pointerId,{x:e.clientX,y:e.clientY}); const p=[...vwPt.values()]; if(p.length===2 && vwDrag.d) return vwZoom(vwDrag.z*Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)/vwDrag.d,(p[0].x+p[1].x)/2,(p[0].y+p[1].y)/2); if(vwDrag.d) return; if(vwStage.hasAttribute('data-big')){ vwStage.setAttribute('data-drag',''); V.x=vwDrag.ox+e.clientX-vwDrag.x; V.y=vwDrag.oy+e.clientY-vwDrag.y; vwPaint(); } });
+  const vwUp=e=>{ if(!vwPt.delete(e.pointerId)) return; const g=vwDrag; vwStage.removeAttribute('data-drag'); if(vwPt.size) return; vwDrag=null; if(g && g.touch && e.type==='pointerup' && !vwStage.hasAttribute('data-big')){ const dx=e.clientX-g.x, dy=e.clientY-g.y; if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5) vwGo(V.i+(dx<0?1:-1)); } };
+  vwStage.addEventListener('pointerup',vwUp); vwStage.addEventListener('pointercancel',vwUp);
+  vwStage.addEventListener('dblclick', e=>{ if(e.target.closest('.vw-arrow,.vw-crop')||V.crop) return; if(V.fit) vwZoom(V.z<.98?1:V.z*2,e.clientX,e.clientY); else vwFit(); });
+
+  // ── 간단한 편집 ── 한 일만 적어 두고 늘 원본에서 다시 그리므로 되돌려도 화질이 그대로다
+  function vwBake(ops){
+    let c=document.createElement('canvas'); c.width=V.w0||V.w; c.height=V.h0||V.h; const q=x=>{ const g=x.getContext('2d'); if(!g) throw new Error('사진이 너무 커서 고칠 수 없어요'); g.imageSmoothingQuality='high'; return g; }; q(c).drawImage(V.base,0,0,c.width,c.height);
+    for(const o of ops){ const n=document.createElement('canvas'); let g;
+      if(o.k==='rot'){ n.width=c.height; n.height=c.width; g=q(n); g.translate(n.width/2,n.height/2); g.rotate(o.d*Math.PI/2); g.drawImage(c,-c.width/2,-c.height/2); }
+      else if(o.k==='flip'){ n.width=c.width; n.height=c.height; g=q(n); g.translate(n.width,0); g.scale(-1,1); g.drawImage(c,0,0); }
+      else if(o.k==='crop'){ n.width=o.w; n.height=o.h; g=q(n); g.drawImage(c,-o.x,-o.y); }
+      else { let s=c; while(s.width>o.w*2 && s.height>o.h*2){ const m=document.createElement('canvas'); m.width=Math.round(s.width/2); m.height=Math.round(s.height/2); q(m).drawImage(s,0,0,m.width,m.height); s=m; } n.width=o.w; n.height=o.h; q(n).drawImage(s,0,0,o.w,o.h); }
+      c=n; }
+    return c;
+  }
+  function vwApply(ops){
+    if(!V.base) return; const was=V.ops.length; if(!was){ V.w0=V.w; V.h0=V.h; } if(ops.length && V.w0*V.h0>1.4e8) return toast('사진이 너무 커서 고칠 수 없어요','error');
+    if(!ops.length){ V.ops=[]; V.w=V.w0; V.h=V.h0; vwCv.hidden=true; vwImg.hidden=false; } else { let c; try{ c=vwBake(ops); }catch(e){ return vwFail(e); } V.ops=ops; V.w=c.width; V.h=c.height; vwCv.width=c.width; vwCv.height=c.height; vwCv.getContext('2d').drawImage(c,0,0); vwImg.hidden=true; vwCv.hidden=false; }
+    vwFit(); vwChange(); vwInfo();
+  }
+  const vwDo = o => { if(V.base && !V.crop){ vwShowStop(); vwApply([...V.ops,o]); } };
+  function vwKeepType(name){ return /\.(jpe?g|jfif|pjpeg|pjp)$/i.test(name)?'image/jpeg':/\.webp$/i.test(name)?'image/webp':/\.png$/i.test(name)?'image/png':''; }
+  function vwChange(){ const it=vwNow(), n=V.ops.length; $('vwChange').hidden=!n||!!V.crop; if(!n) return; $('vwChangeTxt').textContent='바꾼 사진 '+V.w+' × '+V.h; $('vwSave').hidden=!(PH && it.path && vwKeepType(it.name)); }
+  const vwBlob = type => new Promise((res,rej)=>vwCv.toBlob(b=>b?res(b):rej(new Error('사진을 만들지 못했어요')),type,.95));
+  async function vwSave(over){
+    const it=vwNow(); if(!it||!V.ops.length) return false; const type=vwKeepType(it.name)||(VW_EXTRA.test(it.name)?'image/jpeg':'image/png'), blob=await vwBlob(type);
+    if(over){ if(!await ask('원래 파일에 저장할까요?','「'+it.name+'」을 바꾼 사진으로 저장해요. 원래 사진은 휴지통으로 옮겨서 되살릴 수 있어요.','저장하기')) return false; const r=await VB.save(it,blob); Object.assign(it,r); V.thumbs.delete(it.key); $('vwStrip').replaceChildren(); V.ops=[]; await vwGo(V.i,true); toast('저장했어요. 원래 사진은 휴지통에 있어요','ok'); return true; }
+    const r=await VB.saveAs(it,blob,it.name.replace(/\.[^.]*$/,'')+'_편집.'+({'image/jpeg':'jpg','image/webp':'webp','image/png':'png'})[type]); if(!r||!r.saved) return false; vwApply([]); toast('새 파일로 저장했어요','ok'); return true;
+  }
+  async function vwLeave(){ if(!V.ops.length) return true; const ok=await ask('바꾼 사진을 저장하지 않았어요','그대로 넘어가면 돌리기·자르기 같은 바꾼 내용이 사라져요. 원래 사진은 그대로예요.','저장하지 않고 넘어가기'); if(ok){ V.ops=[]; vwChange(); } return ok; }
+
+  // 자르기: 사진 위의 네모를 끌어 고른다(사진 점 단위로 적는다)
+  function vwCropStart(){ if(!V.base||V.crop) return; vwShowStop(); vwFit(); V.crop={ x:V.w*.1, y:V.h*.1, w:V.w*.8, h:V.h*.8, r:0 }; vwCropRatio(0); $('vwCrop').hidden=false; $('vwCropBar').hidden=false; vwChange(); vwBar(); }
+  function vwCropEnd(){ if(!V.crop) return; V.crop=null; $('vwCrop').hidden=true; $('vwCropBar').hidden=true; vwChange(); vwBar(); }
+  function vwCropRatio(r){ const c=V.crop; if(!c) return; c.r=r; $('vwRatio').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===r))); if(r){ const cx=c.x+c.w/2, cy=c.y+c.h/2; let w=Math.min(V.w*.9,V.h*.9*r); c.w=w; c.h=w/r; c.x=Math.max(0,Math.min(V.w-c.w,cx-c.w/2)); c.y=Math.max(0,Math.min(V.h-c.h,cy-c.h/2)); } vwCropPaint(); }
+  function vwCropPaint(){ const c=V.crop, r=vwStage.getBoundingClientRect(), k=V.z/vwDpr(), L=(r.width-V.w*k)/2, T=(r.height-V.h*k)/2, s=$('vwCrop').style; s.left=L+c.x*k+'px'; s.top=T+c.y*k+'px'; s.width=c.w*k+'px'; s.height=c.h*k+'px'; $('vwCropSize').textContent=Math.round(c.w)+' × '+Math.round(c.h); }
+  $('vwCrop').addEventListener('pointerdown', e=>{ e.preventDefault(); e.stopPropagation(); const c=V.crop, h=e.target.dataset.h||'', k=V.z/vwDpr(), o={...c}, sx=e.clientX, sy=e.clientY, el=$('vwCrop'), min=Math.min(16,V.w,V.h); el.setPointerCapture(e.pointerId);
+    const mv=ev=>{ const dx=(ev.clientX-sx)/k, dy=(ev.clientY-sy)/k; if(!h){ c.x=Math.max(0,Math.min(V.w-o.w,o.x+dx)); c.y=Math.max(0,Math.min(V.h-o.h,o.y+dy)); return vwCropPaint(); }
+      let l=o.x, t=o.y, rr=o.x+o.w, b=o.y+o.h; if(h.includes('w')) l=Math.max(0,Math.min(rr-min,l+dx)); if(h.includes('e')) rr=Math.min(V.w,Math.max(l+min,rr+dx)); if(h.includes('n')) t=Math.max(0,Math.min(b-min,t+dy)); if(h.includes('s')) b=Math.min(V.h,Math.max(t+min,b+dy));
+      if(c.r){ let w=rr-l, hh=b-t; if(h==='n'||h==='s') w=hh*c.r; else hh=w/c.r; const up=h.includes('n'), left=h.includes('w'), rw=left?o.x+o.w:V.w-o.x, rh=up?o.y+o.h:V.h-o.y, f=Math.min(1,rw/w,rh/hh); w*=f; hh*=f; l=left?o.x+o.w-w:o.x; t=up?o.y+o.h-hh:o.y; rr=l+w; b=t+hh; }
+      Object.assign(c,{x:l,y:t,w:rr-l,h:b-t}); vwCropPaint(); };
+    const up=()=>{ el.removeEventListener('pointermove',mv); el.removeEventListener('pointerup',up); el.removeEventListener('pointercancel',up); }; el.addEventListener('pointermove',mv); el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up); });
+  function vwCropYes(){ const c=V.crop; if(!c) return; const x=Math.max(0,Math.round(c.x)), y=Math.max(0,Math.round(c.y)), w=Math.max(1,Math.min(V.w-x,Math.round(c.w))), h=Math.max(1,Math.min(V.h-y,Math.round(c.h))); vwCropEnd(); vwApply([...V.ops,{k:'crop',x,y,w,h}]); }
+  $('vwRatio').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) vwCropRatio(+b.dataset.r); });
+  function vwSizeOpen(){ if(!V.base||V.crop) return; vwShowStop(); $('vwW').value=V.w; $('vwH').value=V.h; $('vwSize').returnValue=''; $('vwSize').showModal(); $('vwW').select(); }
+  $('vwW').addEventListener('input',()=>{ if($('vwKeep').checked) $('vwH').value=Math.max(1,Math.round(+$('vwW').value*V.h/V.w)); }); $('vwH').addEventListener('input',()=>{ if($('vwKeep').checked) $('vwW').value=Math.max(1,Math.round(+$('vwH').value*V.w/V.h)); });
+  $('vwPct').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; const k=b.dataset.p?b.dataset.p/100:b.dataset.w/V.w; $('vwW').value=Math.max(1,Math.round(V.w*k)); $('vwH').value=Math.max(1,Math.round(V.h*k)); });
+  $('vwSize').addEventListener('close',()=>{ if($('vwSize').returnValue!=='yes') return; const w=Math.round(+$('vwW').value), h=Math.round(+$('vwH').value); if(w>0&&h>0&&w<=12000&&h<=12000&&(w!==V.w||h!==V.h)) vwApply([...V.ops,{k:'size',w,h}]); });
+
+  // ── 작은 그림 ── 웹판은 두 장씩 차례로 줄여 만든다
+  const vwQ=[]; let vwQn=0;
+  function vwThumb(it){ if(it.thumb) return Promise.resolve(it.thumb); const h=V.thumbs.get(it.key); if(h) return Promise.resolve(h); return new Promise(res=>{ vwQ.push([it,res]); vwPump(); }); }
+  async function vwPump(){ if(vwQn>=2||!vwQ.length) return; const [it,res]=vwQ.pop(); vwQn++; let u=V.thumbs.get(it.key)||''; if(!u) try{ if(it.file.size<3e4||/svg/.test(it.file.type)) u=URL.createObjectURL(it.file); else { const b=await createImageBitmap(it.file), k=Math.min(1,320/Math.max(b.width,b.height)), c=document.createElement('canvas'); c.width=Math.max(1,b.width*k); c.height=Math.max(1,b.height*k); const g=c.getContext('2d'); g.imageSmoothingQuality='high'; g.drawImage(b,0,0,c.width,c.height); b.close(); u=URL.createObjectURL(await new Promise(r=>c.toBlob(r,'image/webp',.8))); } if(V.items.includes(it)) V.thumbs.set(it.key,u); }catch(e){} vwQn--; res(u); vwPump(); }
+  const vwEye=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; vwEye.unobserve(e.target); const it=V.items.find(x=>x.key===e.target.dataset.k); if(it) vwThumb(it).then(u=>{ const c=e.target; if(!u){ c.setAttribute('data-bad',''); return; } const im=new Image(); im.alt=''; im.onerror=()=>{ im.remove(); c.setAttribute('data-bad',''); }; im.src=u; c.replaceChildren(im); }); }),{rootMargin:'200px'});
+  const vwCell=(it,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='vw-cell'; b.dataset.k=it.key; b.dataset.i=i; b.title=it.name; b.setAttribute('aria-label',(i+1)+'번째 '+it.name); if(i===V.i) b.setAttribute('aria-current','true'); vwEye.observe(b); return b; };
+  function vwStrip(){ const s=$('vwStrip'), a=Math.max(0,V.i-30), b=Math.min(V.items.length,V.i+31), old=new Map([...s.children].map(c=>[c.dataset.k,c])), out=[]; for(let i=a;i<b;i++){ const it=V.items[i]; let c=old.get(it.key); if(c){ c.dataset.i=i; c.toggleAttribute('aria-current',false); if(i===V.i) c.setAttribute('aria-current','true'); } else c=vwCell(it,i); out.push(c); } s.replaceChildren(...out); const c=s.querySelector('[aria-current]'); if(c) s.scrollLeft=c.offsetLeft-s.offsetLeft-(s.clientWidth-c.offsetWidth)/2; }
+  function vwGridDraw(){ const g=$('vwGrid'); g.replaceChildren(...V.items.map((it,i)=>{ const d=document.createElement('div'); d.className='vw-g'; const c=document.createElement('input'); c.type='checkbox'; c.dataset.k=it.key; c.checked=V.sel.has(it.key); c.setAttribute('aria-label',it.name+' 고르기'); const n=document.createElement('small'); n.textContent=it.name; d.append(vwCell(it,i),c,n); return d; })); vwPicks(); }
+  function vwGridOn(on){ V.grid=on; $('vwGrid').hidden=!on; if(on){ vwShowStop(); vwCropEnd(); vwGridDraw(); const c=$('vwGrid').querySelector('[aria-current]'); if(c){ c.scrollIntoView({block:'center'}); c.focus({preventScroll:true}); } } else { V.sel.clear(); $('vwGrid').replaceChildren(); } vw.dataset.grid=on?'1':'0'; vwPicks(); vwBar(); }
+  function vwPicks(){ const n=V.sel.size; $('vwPick').hidden=!V.grid||!n; $('vwPickTxt').textContent=n+'장 골랐어요'; $('vwPickDrop').hidden=!(V.src&&V.src.kind==='list'); }
+  $('vwGrid').addEventListener('change', e=>{ const k=e.target.dataset.k; if(!k) return; e.target.checked?V.sel.add(k):V.sel.delete(k); vwPicks(); });
+  $('vwGrid').addEventListener('click', async e=>{ const c=e.target.closest('.vw-cell'); if(!c) return; const i=+c.dataset.i; if(i!==V.i && !await vwLeave()) return; vwGridOn(false); vwGo(i); });
+  $('vwStrip').addEventListener('click', e=>{ const c=e.target.closest('.vw-cell'); if(c) vwGo(+c.dataset.i); });
+
+  // ── 막대 · 옆 칸 · 정보 ──
+  const VT=[['zoomOut','minus','작게','작게 (−)','vw-wide'],['zoomIn','plus','크게','크게 (+)','vw-wide'],['fit','fit','맞추기','화면에 맞추기 (0)','vw-wide'],['one','one','원래 크기','원래 크기 (1)','vw-wide'],0,['left','left','왼쪽','왼쪽으로 돌리기 (Shift+R)','vw-wide'],['right','right','오른쪽','오른쪽으로 돌리기 (R)'],['flip','flip','뒤집기','좌우 뒤집기 (H)'],['crop','crop','자르기','자르기 (X)'],['size','size','크기','크기 바꾸기 (Z)'],0,['add','add','담기','목록에 담기 (B)'],['grid','grid','모아 보기','모아 보기 (G)'],['show','show','슬라이드 쇼','슬라이드 쇼 (S)'],['full','full','전체 화면','전체 화면 (F)'],['info','info','정보','사진 정보 (I)']].concat(PH?[['trash','trash','휴지통','휴지통으로 옮기기 (Delete)']]:[]);
+  $('vwTools').innerHTML='<span class="vw-tool vw-wide ss-num" id="vwZ" style="cursor:default" aria-live="off"></span>'+VT.map(t=>t?'<button class="vw-tool '+(t[4]||'')+'" type="button" data-vw="'+t[0]+'" title="'+t[3]+'" aria-label="'+t[3].replace(/ \(.*/,'')+'">'+vwIcon(VI[t[1]])+'<span class="l">'+t[2]+'</span></button>':'<span class="ss-vr" aria-hidden="true"></span>').join('');
+  function vwBar(){
+    const it=vwNow(), n=V.items.length; $('vwName').textContent=it?it.name:''; $('vwCount').textContent=n?(V.i+1)+' / '+n:''; $('vwPrev').disabled=!!V.crop||!n||(!VP.loop&&V.i<=0)||n<2; $('vwNext').disabled=!!V.crop||!n||(!VP.loop&&V.i>=n-1)||n<2;
+    const P={ grid:V.grid, show:!!V.show, info:!$('vwInfo').hidden, crop:!!V.crop, full:!!document.fullscreenElement }; $('vwTools').querySelectorAll('[data-vw]').forEach(b=>{ const k=b.dataset.vw; if(k in P) b.setAttribute('aria-pressed',String(P[k])); if(['zoomOut','zoomIn','fit','one','left','right','flip','crop','size'].includes(k)) b.disabled=!V.base||V.grid; if(k==='trash') b.disabled=!it||!it.path; });
+    vw.dataset.side=VP.side?'1':'0'; $('vwSideBtn').setAttribute('aria-expanded',String(!!VP.side)); vw.dataset.strip=VP.strip&&n>1?'1':'0';
+  }
+  function vwSide(){ const s=V.src; $('vwNow').innerHTML=s?'<small>'+({dir:'지금 폴더',list:'지금 목록',files:'지금 연 사진'})[s.kind]+'</small><b>'+vwEsc(s.title)+'</b><small class="ss-num">사진 '+V.items.length+'장</small>'+(s.dir?'<small class="vw-path" title="'+vwEsc(s.dir)+'">'+vwEsc(s.dir)+'</small>':''):'<small>아직 연 사진이 없어요</small>'; }
+  const vwListRow=(l,tools)=>'<li'+(V.src&&V.src.list===l.id&&tools?' aria-current="true"':'')+'><button type="button" data-list="'+vwEsc(l.id)+'">'+vwIcon(VI.list)+'<span class="n">'+vwEsc(l.name)+'</span><small class="ss-num">'+l.count+'</small></button>'+(tools?'<button class="ss-btn ss-btn--icon ss-btn--quiet" type="button" data-ren="'+vwEsc(l.id)+'" title="이름 바꾸기" aria-label="'+vwEsc(l.name)+' 이름 바꾸기">'+vwIcon(VI.pen)+'</button><button class="ss-btn ss-btn--icon ss-btn--quiet" type="button" data-del="'+vwEsc(l.id)+'" title="목록 지우기" aria-label="'+vwEsc(l.name)+' 목록 지우기">'+vwUi('close')+'</button>':'')+'</li>';
+  async function vwLists(){ try{ V.lists=await VB.lists(); }catch(e){ V.lists=[]; } $('vwLists').innerHTML=V.lists.map(l=>vwListRow(l,true)).join(''); $('vwListNote').textContent=V.lists.length?'':'마음에 드는 사진을 여러 폴더에서 골라 모아 둘 수 있어요.'; }
+  $('vwLists').addEventListener('click', vwTry(async e=>{ const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
+    if(d.list){ if(window.innerWidth<=860){ VP.side=false; } return vwOpen(await VB.listOpen(d.list)); } const l=V.lists.find(x=>x.id===(d.ren||d.del)); if(!l) return;
+    if(d.ren) return vwAddOpen(null,l); if(await ask('「'+l.name+'」 목록을 지울까요?','목록에 담은 '+l.count+'장의 기록만 없애요. 원래 사진 파일은 그대로 있어요.','목록 지우기')){ await VB.listDel(l.id); if(V.src&&V.src.list===l.id) V.src={...V.src,kind:'files',list:null}; await vwLists(); vwSide(); toast('목록을 지웠어요. 사진 파일은 그대로예요','ok'); } }));
+  // 담기 창: 목록을 누르면 담고, 새 이름을 적으면 만들어서 담는다. ren = 이름 바꾸기
+  let vwAddTo=null, vwRen=null;
+  async function vwAddOpen(items, ren){ vwAddTo=items; vwRen=ren||null; await vwLists(); $('vwAddT').textContent=ren?'목록 이름 바꾸기':items?items.length+'장을 목록에 담기':'새 목록'; $('vwAddLists').innerHTML=items?V.lists.map(l=>vwListRow(l)).join(''):''; $('vwNewName').value=ren?ren.name:''; $('vwNewGo').textContent=ren?'바꾸기':items?'만들어 담기':'만들기'; $('vwAddNote').textContent=ren?'':VB.listNote; if(!$('vwAdd').open) $('vwAdd').showModal(); if(ren||!items||!V.lists.length) $('vwNewName').focus(); }
+  const vwPicked=()=>V.grid&&V.sel.size?V.items.filter(x=>V.sel.has(x.key)):vwNow()?[vwNow()]:[];
+  async function vwAddDo(id){ const items=vwAddTo; $('vwAdd').close(); if(!items) return; const r=await VB.listAdd(id,items), l=V.lists.find(x=>x.id===id); await vwLists(); if(V.grid){ V.sel.clear(); $('vwGrid').querySelectorAll('input').forEach(c=>c.checked=false); vwPicks(); } toast(r.n?'「'+(l?l.name:'새 목록')+'」에 '+r.n+'장을 담았어요'+(r.same?'. '+r.same+'장은 이미 있어요':''):r.same?'이미 이 목록에 있는 사진이에요':'이 사진은 파일로 저장한 뒤에 담을 수 있어요',r.n?'ok':undefined); }
+  $('vwAddLists').addEventListener('click', vwTry(async e=>{ const b=e.target.closest('[data-list]'); if(b) await vwAddDo(b.dataset.list); }));
+  $('vwNew').addEventListener('submit', vwTry(async e=>{ e.preventDefault(); const n=$('vwNewName').value.trim(); if(!n) return $('vwNewName').focus(); if(vwRen){ await VB.listName(vwRen.id,n); if(V.src&&V.src.list===vwRen.id) V.src.title=n; $('vwAdd').close(); await vwLists(); return vwSide(); } const id=await VB.listNew(n); V.lists.push({id,name:n,count:0}); if(vwAddTo) await vwAddDo(id); else { $('vwAdd').close(); await vwLists(); } }));
+
+  // 촬영 정보(JPEG EXIF): 앞부분만 읽는다. 위치는 값을 보여 주지 않고 들어 있는지만 알린다
+  async function vwExif(blob){
+    const v=new DataView(await blob.slice(0,262144).arrayBuffer()), o={}; if(v.byteLength<12||v.getUint16(0)!==0xFFD8) return o; let p=2;
+    while(p+10<v.byteLength && v.getUint8(p)===0xFF){ const m=v.getUint16(p), n=v.getUint16(p+2); if(m===0xFFE1 && v.getUint32(p+4)===0x45786966){ const t=p+10, le=v.getUint16(t)===0x4949, u2=a=>v.getUint16(a,le), u4=a=>v.getUint32(a,le);
+        const dir=(at,f)=>{ const c=u2(at); for(let i=0;i<c;i++){ const e=at+2+i*12, ty=u2(e+2), k=u4(e+4), sz=[0,1,1,2,4,8,1,1,2,4,8][ty]||1, a=sz*k>4?t+u4(e+8):e+8; f(u2(e), ty===2?()=>{ let s=''; for(let j=0;j<k-1&&j<80;j++) s+=String.fromCharCode(v.getUint8(a+j)); return s.trim(); }:ty===5?()=>u4(a)/u4(a+4):ty===3?()=>u2(a):()=>u4(a)); } };
+        try{ let sub=0; dir(t+u4(t+4),(g,r)=>{ if(g===0x010F) o.make=r(); if(g===0x0110) o.model=r(); if(g===0x8769) sub=r(); if(g===0x8825) o.gps=true; }); if(sub) dir(t+sub,(g,r)=>{ if(g===0x9003) o.when=r(); if(g===0x829A) o.sec=r(); if(g===0x829D) o.f=r(); if(g===0x8827) o.iso=r(); if(g===0x920A) o.mm=r(); }); }catch(e){} return o; }
+      if(m===0xFFDA) break; p+=2+n; } return o;
+  }
+  async function vwInfo(){
+    const box=$('vwInfo'); if(box.hidden) return; const it=vwNow(), run=V.busy; if(!it){ $('vwInfoList').innerHTML=''; return; } const row=(t,d)=>d?'<div><dt>'+t+'</dt><dd class="ss-num">'+vwEsc(d)+'</dd></div>':'';
+    const head=row('이름',it.name)+row('크기',V.w?V.w+' × '+V.h+' px':'')+row('용량',vwBytes(it.size))+row('고친 날',new Date(it.mtime).toLocaleString('ko-KR'))+row('있는 곳',it.dir); $('vwInfoList').innerHTML=head;
+    if(!/\.(jpe?g|jfif)$/i.test(it.name)||it.lost) return; let x={}; try{ x=await vwExif(await VB.blob(it)); }catch(e){} if(run!==V.busy||box.hidden) return;
+    $('vwInfoList').innerHTML=head+row('찍은 때',(x.when||'').replace(/^(\d+):(\d+):(\d+)/,'$1.$2.$3.'))+row('카메라',[x.make&&!(x.model||'').startsWith(x.make)?x.make:'',x.model].filter(Boolean).join(' '))+row('촬영 값',[x.sec?(x.sec<1?'1/'+Math.round(1/x.sec):x.sec)+'초':'',x.f?'F'+(+x.f.toFixed(1)):'',x.iso?'ISO '+x.iso:'',x.mm?Math.round(x.mm)+'mm':''].filter(Boolean).join(' · '))+row('위치 정보',x.gps?'들어 있어요. 사진을 나눌 때 조심하세요. 돌리거나 잘라서 저장하면 빠져요.':'');
+  }
+
+  // ── 최근 연 파일 ── 처음 화면의 스위치와 설정의 스위치는 늘 같다. 끄면 적지도 보여 주지도 않고, 전에 적은 것은 지울 때까지 남는다
+  let vwBackT=null;
+  async function vwRecents(){
+    let s; try{ s=await VB.recents(); }catch(e){ s={on:false,count:0,list:[]}; } const can=VB.recentCan, n=s.count; for(const i of ['vwRcOn','vwRcOn2']){ $(i).checked=s.on&&can; $(i).disabled=!can; }
+    $('vwRcCount').textContent=s.on&&n?n+'개':''; $('vwRcClear').hidden=!n; $('vwRcClear').textContent=s.on?'모두 지우기':'남은 기록 '+n+'개 지우기'; $('vwRcClear2').disabled=!n; $('vwRcLeft').textContent=n?'지금 '+n+'개가 있어요. 지워도 사진 파일은 그대로예요.':'지금은 적힌 기록이 없어요.';
+    $('vwRcList').innerHTML=s.list.slice(0,V.rcAll?20:6).map(x=>'<li'+(x.here?'':' data-lost')+'><button type="button" data-rc="'+vwEsc(x.key)+'" title="'+vwEsc(x.name)+'"><span class="ss-mark ss-mark--soft">'+vwUi(x.kind==='dir'?'folder':'image')+'</span><span class="t"><b>'+vwEsc(x.name)+'</b><small>'+(x.here?'':'지금 그 자리에 없어요 · ')+vwEsc(vwWhen(x.t))+(x.dir?' · '+vwEsc(x.dir):'')+'</small></span></button><button class="ss-btn ss-btn--icon ss-btn--quiet" type="button" data-rcx="'+vwEsc(x.key)+'" title="이 기록 지우기" aria-label="'+vwEsc(x.name)+' 기록 지우기">'+vwUi('close')+'</button></li>').join('')+(s.list.length>6?'<li><button type="button" data-rcmore>'+(V.rcAll?'접기':(s.list.length-6)+'개 더 보기')+'</button></li>':'');
+    $('vwRcNote').textContent=!can?'이 브라우저에서는 쓸 수 없어요. 크롬이나 엣지에서 열면 최근 연 파일을 볼 수 있어요.':!s.on?'꺼 두었어요. 여는 사진을 적지 않아요.'+(n?' 지난 기록 '+n+'개는 지우기 전까지 남아 있어요.':''):n?'이 컴퓨터에만 적어요. 기록을 지워도 사진 파일은 그대로예요.':'아직 없어요. 사진이나 폴더를 열면 여기에 보여요.';
+  }
+  const vwForget=vwTry(async k=>{ const n=await VB.forget(k); await vwRecents(); if(!n) return; const back=vwTry(async()=>{ clearTimeout(vwBackT); $('vwRcBack').hidden=true; await VB.remember(); await vwRecents(); }); V.rcUndo=back; $('vwRcBack').hidden=false; clearTimeout(vwBackT); vwBackT=setTimeout(()=>{ $('vwRcBack').hidden=true; },10000); if(!$('vwSet').open) UI.toast(k?'기록을 지웠어요. 사진 파일은 그대로예요':'기록 '+n+'개를 모두 지웠어요. 사진 파일은 그대로예요',{duration:9000,action:{label:'되돌리기',run:back}}); $('vwRcOn').focus({preventScroll:true}); });
+  for(const i of ['vwRcOn','vwRcOn2']) $(i).addEventListener('change', vwTry(async e=>{ await VB.setRecent(e.target.checked); await vwRecents(); }));
+  $('vwRcList').addEventListener('click', vwTry(async e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.rc){ await vwOpen(await VB.reopen(b.dataset.rc)); } else if(b.dataset.rcx) await vwForget(b.dataset.rcx); else { V.rcAll=!V.rcAll; vwRecents(); } }));
+
+  // ── 슬라이드 쇼 · 전체 화면 ──
+  function vwShowStop(){ if(!V.show) return; clearTimeout(V.show); V.show=null; vwBar(); }
+  function vwShowNext(){ V.show=setTimeout(async()=>{ if(!V.show) return; const n=V.items.length; if(V.i>=n-1&&!VP.loop){ vwShowStop(); toast('마지막 사진이에요. 슬라이드 쇼를 마쳤어요'); return; } await vwGo(V.i+1); if(V.show) vwShowNext(); },VP.sec*1000); }
+  async function vwShow(){ if(V.show) return vwShowStop(); if(V.items.length<2) return toast('사진을 두 장 이상 열면 슬라이드 쇼를 볼 수 있어요'); if(!await vwLeave()) return; vwGridOn(false); vwShowNext(); vwBar(); if(!document.fullscreenElement) vwFull(); }
+  function vwFull(){ if(document.fullscreenElement) document.exitFullscreen(); else if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>toast('전체 화면으로 바꾸지 못했어요','error')); else toast('이 브라우저에서는 전체 화면을 쓸 수 없어요','error'); }
+  let vwIdleT=null; const vwWake=()=>{ vw.removeAttribute('data-idle'); clearTimeout(vwIdleT); if(document.fullscreenElement&&V.on) vwIdleT=setTimeout(()=>vw.setAttribute('data-idle',''),2500); };
+  document.addEventListener('fullscreenchange',()=>{ const f=!!document.fullscreenElement; vw.toggleAttribute('data-full',f); if(!f) vwShowStop(); vwWake(); vwBar(); }); vw.addEventListener('pointermove',vwWake); vw.addEventListener('pointerdown',vwWake);
+
+  // ── 편집 화면으로 ──
+  async function vwEdit(){
+    while(V.wait && V.items.length) await new Promise(r=>setTimeout(r,40));      // 여는 중에 누르면 다 열린 뒤에 넘긴다
+    const it=vwNow(); if(!it||!V.base) return vwMode(false); const sig=it.key+'|'+it.mtime;
+    if(!V.ops.length && V.edited===sig && S.loaded) return vwMode(false);
+    const b=V.ops.length?await vwBlob(vwKeepType(it.name)||'image/png'):await VB.blob(it), f=new File([b],it.name,{type:b.type||vwKeepType(it.name)||'image/png',lastModified:it.mtime});
+    if(await loadFileSafe(f)){ V.edited=sig; if(V.ops.length){ V.edited=null; vwApply([]); } }
+  }
+  async function vwTrash(){ const it=vwNow(); if(!it||!it.path||!VB.trash) return; if(!await ask('휴지통으로 옮길까요?','「'+it.name+'」을 휴지통으로 옮겨요. 휴지통에서 되살릴 수 있어요.','휴지통으로 옮기기')) return; await VB.trash(it); V.ops=[]; V.items.splice(V.i,1); if(V.items.length) await vwGo(Math.min(V.i,V.items.length-1),true); else vwClose(); vwSide(); vwLists(); toast('휴지통으로 옮겼어요','ok'); }
+  function vwClose(){ V.src=null; V.items=[]; V.i=-1; V.base=null; V.w=0; V.ops=[]; vw.dataset.empty='1'; $('vwHome').hidden=false; vwChange(); vwBar(); vwSide(); vwRecents(); vwTitle(); }
+  const vwAct={
+    files:async()=>vwOpen(await VB.pickFiles()), folder:async()=>vwOpen(await VB.pickFolder()), edit:vwEdit, prev:()=>vwGo(V.i-1), next:()=>vwGo(V.i+1), zoomIn:()=>vwZoom(V.z*1.25), zoomOut:()=>vwZoom(V.z/1.25), fit:vwFit, one:()=>vwZoom(1),
+    left:()=>vwDo({k:'rot',d:-1}), right:()=>vwDo({k:'rot',d:1}), flip:()=>vwDo({k:'flip'}), crop:()=>V.crop?vwCropEnd():vwCropStart(), cropYes:vwCropYes, cropNo:vwCropEnd, size:vwSizeOpen, undo:()=>V.ops.length&&vwApply(V.ops.slice(0,-1)), save:()=>vwSave(true), saveAs:()=>vwSave(false),
+    add:()=>{ const l=vwPicked(); if(l.length) return vwAddOpen(l); }, newList:()=>vwAddOpen(null), grid:async()=>{ if(V.items.length && (V.grid||await vwLeave())){ if(!V.grid&&!V.ops.length&&V.base&&V.w0) vwApply([]); vwGridOn(!V.grid); } }, show:vwShow, full:vwFull,
+    info:()=>{ $('vwInfo').hidden=!$('vwInfo').hidden; vwBar(); return vwInfo(); }, trash:vwTrash, side:()=>{ VP.side=!VP.side; vwSavePref(); vwBar(); }, home:async()=>{ if(await vwLeave()) vwClose(); },
+    pickAll:()=>{ V.items.forEach(x=>V.sel.add(x.key)); $('vwGrid').querySelectorAll('input').forEach(c=>c.checked=true); vwPicks(); }, pickNone:()=>{ V.sel.clear(); $('vwGrid').querySelectorAll('input').forEach(c=>c.checked=false); vwPicks(); },
+    listDrop:async()=>{ const l=vwPicked(), s=V.src; await VB.listDrop(s.list,l); toast(l.length+'장을 목록에서 뺐어요. 사진 파일은 그대로예요','ok'); await vwOpen(await VB.listOpen(s.list)); if(V.items.length) vwGridOn(true); },
+    rcClear:()=>vwForget(null), rcBack:()=>V.rcUndo&&V.rcUndo(), settings:async()=>{ await vwRecents(); vw.dispatchEvent(new Event('vw:settings')); $('vwSet').showModal(); }
+  };
+  const vwRun=vwTry(async k=>{ if(vwAct[k]) await vwAct[k](); });
+  document.addEventListener('click', e=>{ const b=e.target.closest&&e.target.closest('[data-vw]'); if(b) vwRun(b.dataset.vw); });
+  for(const i of ['viewBtn','viewSeg']) $(i).addEventListener('click',()=>{ document.documentElement.removeAttribute('data-ss-open'); vwMode(true); });
+  $('vwSideBtn').addEventListener('click',()=>vwRun('side')); $('vwPrev').addEventListener('click',()=>vwRun('prev')); $('vwNext').addEventListener('click',()=>vwRun('next'));
+  vw.querySelector('.ss-bar__tool').addEventListener('click',()=>vwRun('home')); vw.querySelector('.ss-bar__tool').title='처음 화면'; vw.querySelector('.ss-bar__tool').style.cursor='pointer';
+  document.querySelectorAll('[data-pref]').forEach(el=>{ const k=el.dataset.pref; if(el.type==='checkbox') el.checked=!!VP[k]; else el.value=VP[k]; el.addEventListener('change',()=>{ VP[k]=el.type==='checkbox'?el.checked:el.value; vwSavePref(); if(k==='sort'&&V.items.length){ const it=vwNow(); vwSort(); V.i=V.items.indexOf(it); vwStrip(); if(V.grid) vwGridDraw(); } vwBar(); }); });
+
+  // 보기 화면이 켜져 있으면 단축키 · 끌어 놓기 · 붙여 넣기를 여기서 먼저 받는다(뒤의 편집 단축키가 움직이지 않게)
+  const VK={ ArrowLeft:'prev', ArrowRight:'next', PageUp:'prev', PageDown:'next', ' ':'next', '+':'zoomIn', '=':'zoomIn', '-':'zoomOut', '_':'zoomOut', '0':'fit', '1':'one', KeyR:'right', KeyH:'flip', KeyX:'crop', KeyZ:'size', KeyB:'add', KeyG:'grid', KeyS:'show', KeyF:'full', KeyI:'info', KeyE:'edit', KeyL:'side', KeyO:'files', Delete:'trash' };
+  const vwFree=()=>V.on&&!document.querySelector('.modal-backdrop.show,dialog[open]');
+  window.addEventListener('keydown', e=>{
+    if(!vwFree()||e.isComposing) return; const a=document.activeElement, tag=a&&a.tagName, box=tag==='INPUT'&&a.type!=='checkbox'||tag==='SELECT'||tag==='TEXTAREA'; if(box||e.key==='Tab'||e.key==='F1'||e.code==='KeyD'&&!e.ctrlKey&&!e.metaKey) return;
+    const stop=()=>{ e.preventDefault(); e.stopImmediatePropagation(); }, mod=e.ctrlKey||e.metaKey;
+    if(mod){ if(e.code==='KeyZ'){ stop(); return void vwRun('undo'); } if(e.code==='KeyS'){ stop(); return void (V.ops.length?vwRun('saveAs'):toast('바꾼 내용이 없어요')); } if(e.code==='KeyC'&&V.base&&!String(getSelection())){ stop(); return void vwCopy(); } e.stopImmediatePropagation(); return; }
+    if((e.key==='Enter'||e.key===' ')&&a&&(tag==='BUTTON'||tag==='A'||tag==='INPUT')&&!V.crop){ e.stopImmediatePropagation(); return; }
+    if(e.key==='Escape'){ stop(); if(V.crop) vwCropEnd(); else if(document.fullscreenElement) document.exitFullscreen(); else if(V.grid) vwRun('grid'); else if(!$('vwInfo').hidden) vwRun('info'); return; }
+    if(e.key==='Enter'){ stop(); return void vwRun(V.crop?'cropYes':'full'); } if(e.altKey) return;
+    if(V.grid&&/^(Arrow|Page|Home|End| )/.test(e.key)){ e.stopImmediatePropagation(); if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); const l=[...$('vwGrid').querySelectorAll('.vw-cell')], c=l[l.indexOf(a)+(e.key==='ArrowRight'?1:-1)]; if(c) c.focus(); } return; }
+    if(e.key==='Home'||e.key==='End'){ stop(); return void vwTry(vwGo)(e.key==='Home'?0:V.items.length-1); }
+    let k=VK[e.key]||VK[e.code]; if(e.shiftKey&&e.code==='KeyR') k='left'; if(e.shiftKey&&e.code==='KeyO') k='folder'; e.stopImmediatePropagation(); if(!k) return; e.preventDefault(); if(V.crop&&k!=='crop') return; if((k==='prev'||k==='next')&&V.show){ clearTimeout(V.show); vwShowNext(); } vwRun(k);
+  }, true);
+  if(PH) window.addEventListener('beforeunload', e=>{ e.stopImmediatePropagation(); }, true);
+  const vwCopy=vwTry(async()=>{ const c=document.createElement('canvas'); c.width=V.w; c.height=V.h; c.getContext('2d').drawImage(vwEl(),0,0,V.w,V.h); await navigator.clipboard.write([new ClipboardItem({'image/png':new Promise(r=>c.toBlob(r,'image/png'))})]); toast('사진을 복사했어요','ok'); });
+  window.addEventListener('dragover', e=>{ if(V.on){ e.preventDefault(); $('vwDrop').setAttribute('data-ss-over',''); } }, true); window.addEventListener('dragleave',()=>$('vwDrop').removeAttribute('data-ss-over'));
+  window.addEventListener('drop', e=>{ if(!V.on) return; e.preventDefault(); e.stopImmediatePropagation(); $('vwDrop').removeAttribute('data-ss-over'); if(!vwFree()||!e.dataTransfer||!e.dataTransfer.files.length) return; const p=VB.drop(e.dataTransfer); vwTry(async()=>vwOpen(await p))(); }, true);
+  window.addEventListener('paste', e=>{ if(!vwFree()) return; const fs=Array.from((e.clipboardData&&e.clipboardData.files)||[]).filter(f=>/^image\//.test(f.type)); if(!fs.length) return; e.preventDefault(); e.stopImmediatePropagation(); vwRun0(()=>vwOpen(VB.files(fs,'붙여 넣은 사진'))); }, true);
+  const vwRun0=fn=>vwTry(fn)();
+  document.addEventListener('ss:image', e=>{ if(e.detail&&e.detail.loaded&&V.on&&V.lastImg!==S.sourceData) vwMode(false); V.lastImg=S.sourceData; });      // 편집 화면에 새 사진이 열리면(다른 랩에서 보낸 것도) 그쪽을 보여 준다
+  window.addEventListener('beforeunload', e=>{ if(V.ops.length&&!PH){ e.preventDefault(); e.returnValue=''; } });
+  $('vwDropNote').textContent=VB.note; if(window.innerWidth<=860) VP.side=false;
+  vwBar(); vwSide(); vwLists(); vwRecents(); vwMode(!/[?&](view=edit|handoff=)/.test(location.search) && (VP.start==='last'?VP.last:VP.start)!=='edit');
+  const PhotoView = { get on(){ return V.on; }, get unsaved(){ return V.ops.length>0||hasUnsaved(); }, ask, open:s=>vwTry(vwOpen)(s), mode:vwMode, run:vwRun, get state(){ return V; } };
+  window.PhotoView = PhotoView;
 
   // ---- 편집 중 실수로 창을 닫는 것 방지 ----
   window.addEventListener('beforeunload', e=>{
